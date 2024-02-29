@@ -5,3 +5,4 @@ Yo hago hanoi y quick
 yo merge y floyd
 
 ### David
+Insercion y burbuja
