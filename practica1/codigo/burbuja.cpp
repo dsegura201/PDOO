@@ -35,12 +35,10 @@ static void burbuja_lims(int T[], int inicial, int final)
             }
 }
 
-int main(int argc, char *argv[])
-{
-    if (argc != 2)
-    {
-        cerr << "Uso: " << argv[0] << " <tamaño del vector>" << endl;
-        return 1;
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        cerr << "Formato " << argv[0] << " <num_elem>" << endl;
+        return -1;
     }
 
     int n = atoi(argv[1]);
@@ -50,14 +48,54 @@ int main(int argc, char *argv[])
 
     srandom(time(0));
 
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         T[i] = random();
-    }
+    };
 
-    burbuja(T, n);
+
+    const int TAM_GRANDE = 2000;
+    const int NUM_VECES = 100;
+
+    if (n > TAM_GRANDE) {
+        clock_t t_antes = clock();
+
+        burbuja(T, n);
+
+        clock_t t_despues = clock();
+
+        cout << n << "  " << ((double) (t_despues - t_antes)) / CLOCKS_PER_SEC
+             << endl;
+    } else {
+        int *U = new int[n];
+        assert(U);
+
+        for (int i = 0; i < n; i++)
+            U[i] = T[i];
+
+        clock_t t_antes_vacio = clock();
+        for (int veces = 0; veces < NUM_VECES; veces++) {
+            for (int i = 0; i < n; i++)
+                U[i] = T[i];
+        }
+        clock_t t_despues_vacio = clock();
+
+        clock_t t_antes = clock();
+        for (int veces = 0; veces < NUM_VECES; veces++) {
+            for (int i = 0; i < n; i++)
+                U[i] = T[i];
+            burbuja(U, n);
+        }
+        clock_t t_despues = clock();
+        cout << n << " \t  "
+             << ((double) ((t_despues - t_antes) -
+                           (t_despues_vacio - t_antes_vacio))) /
+                (CLOCKS_PER_SEC * NUM_VECES)
+             << endl;
+
+        delete[] U;
+    }
 
     delete[] T;
 
     return 0;
-}
+};
