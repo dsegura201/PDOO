@@ -17,7 +17,7 @@ module Irrgarten
         end
 
         def toString
-            puts "W[ " + @power + ", " + @uses + "]"
+            return "W[ " + @power + ", " + @uses + "]"
         end
     end
 end
