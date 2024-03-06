@@ -7,10 +7,33 @@ module Irrgarten
             @labyrinth = labyrinth
             @players = players
             @monsters = monsters
-            @currentPlayer = currentPlayer
+            @current_player = currentPlayer
             @winner = winner
             @log = log
         end
-        # los getters se pueden hacer con atrreader o algo asi, no se
+
+        def getLabyrinth
+            return @labyrinth
+        end
+
+        def getPlayers
+            return @players
+        end
+
+        def getMonsters
+            return @monsters
+        end
+
+        def getCurrent_player
+            return @current_player
+        end
+
+        def getWinner
+            return @winner
+        end
+
+        def getLog
+            return @log
+        end
     end
 end

@@ -3,21 +3,26 @@
 
 module Irrgarten
     class Weapon
-        def initialize (power, uses)
+        def initialize(power, uses)
             @power = power
             @uses = uses
         end
 
         def attack
-
+            if @uses > 0
+                @uses -= 1
+                return @power
+            else
+                return 0
+            end
         end
 
         def discard
-
+            return Dice.discardElement(@uses)
         end
 
-        def toString
-            return "W[ " + @power + ", " + @uses + "]"
+        def to_s
+            return "W[#{@power}, #{@uses}]"
         end
     end
 end

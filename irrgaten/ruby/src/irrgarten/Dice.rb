@@ -13,44 +13,60 @@ module Irrgarten
         @@MAX_ATTACK = 3
         @@MAX_SHIELD = 2
         @@generator = Random.new
-        def randomPos (max)
-            return generator.rand(max)
+
+        def self.random_pos(max)
+            return @@generator.rand(max)
         end
-        def whoStarts (nplayers)
-            return generator.rand(nplayers)
+
+        def self.who_starts(n_players)
+            return @@generator.rand(n_players)
         end
-        def randomIntelligence
-            return generator.rand * MAX_INTELLIGENCE
+
+        def self.random_intelligence
+            return @@generator.rand * @@MAX_INTELLIGENCE
         end
-        def randomStrength
-            return generator.rand * MAX_STRENGTH
+
+        def self.random_strength
+            return @@generator.rand * @@MAX_STRENGTH
         end
-        def resurrectPlayer
-            return generator.rand < RESURRECT_PROB
+
+        def self.resurrect_player
+            return @@generator.rand < @@RESURRECT_PROB
         end
-        def weaponsReward
-            return generator.rand(WEAPONS_REWARD + 1)
+
+        def self.weapons_reward
+            return @@generator.rand(@@WEAPONS_REWARD + 1)
         end
-        def shieldsReward
-            return generator.rand(SHIELDS_REWARD + 1)
+
+        def self.shields_reward
+            return @@generator.rand(@@SHIELDS_REWARD + 1)
         end
-        def healthReward
-            return generator.rand(HEALTH_REWARD + 1)
+
+        def self.health_reward
+            return @@generator.rand(@@HEALTH_REWARD + 1)
         end
-        def weaponPower
-            return generator.rand() * MAX_ATTACK
+
+        def self.weapon_power
+            return @@generator.rand * @@MAX_ATTACK
         end
-        def shieldPower
-            return generator.rand() * MAX_SHIELD
+
+        def self.shield_power
+            return @@generator.rand * @@MAX_SHIELD
         end
-        def usesLeft
-            return generator.rand(MAX_USES + 1)
+
+        def self.uses_left
+            return @@generator.rand(@@MAX_USES + 1)
         end
-        def intensity(competence)
-            return generator.rand() * competence
-        end
-        def discardElement(usesLeft)
-            return true
+
+        def self.discard_element(uses_left)
+            if uses_left == @@MAX_USES
+                return false
+            elsif uses_left == 0
+                return true
+            else
+                probability = 1.0 / uses_left
+                return @@generator.rand < probability
+            end
         end
     end
 end

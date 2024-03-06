@@ -3,22 +3,26 @@
 
 module Irrgarten
     class Shield
-        def initialize (protection, uses)
+        def initialize(protection, uses)
             @protection = protection
             @uses = uses
         end
 
         def protect
-
-
+            if @uses > 0
+                @uses -= 1
+                return @protection
+            else
+                return 0
+            end
         end
 
         def discard
-
+            return Dice.discardElement(@uses)
         end
 
-        def toString
-            puts "S[" + @protection + ", " + @uses + "]";
+        def to_s
+            return "S[#{@protection}, #{@uses}]"
         end
     end
 end
