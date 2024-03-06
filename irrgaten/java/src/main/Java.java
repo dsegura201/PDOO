@@ -16,6 +16,5 @@ public class Java {
             System.out.println(randomPos);
         }
         System.out.println(Dice.discardElement(3));
-        System.out.println("pepe");
     }
 }
