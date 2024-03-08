@@ -9,7 +9,7 @@ module Irrgarten
         end
 
         def protect
-            if @uses > 0
+            if (@uses > 0) then
                 @uses -= 1
                 return @protection
             else
