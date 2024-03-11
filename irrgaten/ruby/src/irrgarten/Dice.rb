@@ -58,6 +58,10 @@ module Irrgarten
             return @@generator.rand(@@MAX_USES + 1)
         end
 
+        def self.intensity (competence)
+            return @@generator.rand * competence
+        end
+
         def self.discard_element(uses_left)
             if uses_left == @@MAX_USES
                 return false

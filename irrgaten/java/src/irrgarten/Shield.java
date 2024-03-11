@@ -32,6 +32,9 @@ public class Shield {
         }
     }
 
+
+
+    // posible a cambiar!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     /**
      * Método para decidir si el escudo debe ser descartado.
      * @return Verdadero si el escudo debe ser descartado, falso en caso contrario.

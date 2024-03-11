@@ -115,6 +115,15 @@ public class Dice {
     }
 
     /**
+     * Método que devuelve la cantidad de competencia aplicada.
+     * @param competence Número de competencia.
+     * @return valor aleatorio entre [0, competence[
+     */
+    public static float intensity (float competence) {
+        return generator.nextFloat() * competence; 
+    }
+
+    /**
      * Método para determinar si un arma o escudo debe ser descartado.
      * @param usesLeft Número de usos restantes del arma o escudo.
      * @return Verdadero si el arma o escudo debe ser descartado, 
