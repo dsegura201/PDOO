@@ -29,7 +29,7 @@ public class Monster {
     public float attack () {
         return Dice.intensity(strength);
     }
-
+ 
     public void setPos (int row, int col) {
         this.row = row;
         this.col = col;

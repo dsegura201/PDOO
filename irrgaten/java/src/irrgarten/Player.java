@@ -93,7 +93,7 @@ public class Player {
         return weapon;
         // return new Weapon (Dice.weaponPower(), Dice.usesLeft());
     }
-
+ 
     private Shield newShield() {
         return new Shield (Dice.shieldPower(), Dice.usesLeft());
     } 

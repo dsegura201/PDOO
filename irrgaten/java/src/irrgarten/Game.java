@@ -8,12 +8,11 @@ public class Game {
     private static final int MAX_ROUNDS = 10;
     private int currentPlayerIndex;
     private String log;
-
-    // arrays!!
-    private ArrayList<Player> currentplayer;
+ 
+    private Player currentPlayer;
     private ArrayList<Player> players;
     private ArrayList<Monster> monsters;
-    private ArrayList<Labyrinth> labyrinth;
+    private Labyrinth labyrinth;
 
     /*
      * En el constructor hay que crear los jugadores y añadirlos 
@@ -28,47 +27,42 @@ public class Game {
      * 
      */
     public Game (int nplayers) {
+        
         players = new ArrayList<>();
         monsters = new ArrayList<>();
-        labyrinth = new ArrayList<>();
-        currentplayer = new ArrayList<>();
-        
-
-        Dice.whoStarts(nplayers);
-
+        currentPlayerIndex = Dice.whoStarts(nplayers);
+        log = "";
 
         for (int i = 0; i < nplayers; i++) {
             
         }
 
-        // llamar a consrtuctor de laberinto
-        Labyrinth.spreadPlayers(players);
+        labyrinth.spreadPlayers(players);
+        configureLabyrinth();
 
     }
 
-    ///////////////////////////////////////////////////
     public boolean finished() {
-        //?? static
-        return Labyrinth.haveAWinner();
+        return labyrinth.haveAWinner();
     }
 
     public boolean nextStep (Directions preferredDirection) {
         throw new UnsupportedOperationException();
     }
 
+    ////////////////////////////////////////////////
     public GameState getGameState () {
-        GameState game = new GameState();
+
     }
 
+    ////////////////////////////////////////////////
     private void configureLabyrinth () {
 
     }
 
+    ////////////////////////////////////////////////
     private void nextPlayer () {
-        currentPlayerIndex++;
-
-
-
+        
     }
 
     private Directions actualDirection (Directions preferredDirection) {
@@ -88,30 +82,31 @@ public class Game {
     }
 
     private void logPlayerWon () {
-
+        log += "El jugador ha ganado la partida!\n";
     }
 
     private void logMonsterWon () {
+        log += "El monstruo ha ganado la partida!\n";
         
     }
 
     private void logResurrected () {
-        
+        log += "El jugador ha resucitado!\n";
     }
 
     private void logPlayerSkipTurn () {
-        
+        log += "El jugador ha perdido el turno por estar muerto!\n";
     }
 
     private void logPlayerNoOrders () {
-        
+        log += "El jugador no ha seguido las instrucciones del jugador humano!\n";
     }
 
     private void logNoMonster () {
-        
+        log += "El jugador se ha movido a una celda vacia o ha sido posible moverse!\n";
     }
 
     private void logRounds (int rounds, int max) {
-        
+        log += "Se han producido un total de " + rounds + " de un maximo de " + max + " rondas\n";
     }
 }
