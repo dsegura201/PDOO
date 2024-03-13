@@ -16,24 +16,21 @@ public class Player {
     private float health;
     private int row;
     private int col;
+    
     private int consecutiveHITS = 0;
-
-    // no lo pone en el esquema, sin embargo en el PDF pone:
-    // inicializar listas de escudos y armas?:
-    ////////////////////////////////////////////////////////////////////
+    ////
     private ArrayList<Shield> shields;
     private ArrayList<Weapon> weapons;
-    ////////////////////////////////////////////////////////////////////
- 
+
     public Player(char number, float intelligence, float strength) {
         this.number = number;
         this.intelligence = intelligence;
         this.strength = strength;
         this.name = "Player #" + number;
-        //this.health = INITIAL_HEALTH;
-    }
+        // lo que falte
+        health = INITIAL_HEALTH;
+    } 
 
-    ////////////////////////////////////////////////////////////////////
     public void resurrect() {
         this.health = INITIAL_HEALTH;
         shields = new ArrayList<>();
@@ -101,7 +98,6 @@ public class Player {
         return new Shield (Dice.shieldPower(), Dice.usesLeft());
     } 
 
-    ////////////////////////////////////////////////////////////////////
     private float sumWeapons() {
         float sum = 0.0f;
         for (int i = 0; i < weapons.size(); i++)
@@ -109,7 +105,6 @@ public class Player {
         return sum;
     }
 
-    ////////////////////////////////////////////////////////////////////
     private float sumShields() {
         float sum = 0.0f;
         for (int i = 0; i < shields.size(); i++)
