@@ -11,11 +11,15 @@ public class Monster {
     private int row;
     private int col;
 
+    //vectores???
+
     public Monster(String name, float intelligence, float strength) {
         this.name = name;
         this.intelligence = intelligence;
         this.strength = strength;
         //this.health = INITIAL_HEALTH;
+        // lo que falte ?
+        this.health = INITIAL_HEALTH;
     } 
 
     public boolean dead () {
@@ -32,7 +36,8 @@ public class Monster {
     }
     ////////////////////////////////////////////////////////
     public String toString () {
-        return "";
+        String str = "";
+        return str;
     }
 
     public void gotWounded () {
