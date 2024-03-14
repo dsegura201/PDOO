@@ -20,7 +20,6 @@ public class Labyrinth {
     private int exitCol;
 
     private Monster[][] monsters;
-    // duda:
     private Player[][] players;
     private char[][] labyrinth;
 
@@ -113,19 +112,20 @@ public class Labyrinth {
         }
     }
 
-    private int[] dir2Pos (int row, int col, Directions direction) {
+    private int[] dir2Pos(int row, int col, Directions direction) {
         int rowPos = row;
         int colPos = col;
         if (direction == Directions.UP)
             rowPos -= 1;
-        if (direction == Directions.DOWN)
+        else if (direction == Directions.DOWN)
             rowPos += 1;
-        if (direction == Directions.RIGHT)
+        else if (direction == Directions.RIGHT)
             colPos += 1;
-        if (direction == Directions.LEFT)
-            colPos -= 1;
+        else if (direction == Directions.LEFT)
+            colPos -= 1;        
         return new int[] {rowPos, colPos};
     }
+    
 
     private int[] randomEmptyPos () {
         int row;
