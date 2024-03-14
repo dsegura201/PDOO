@@ -114,14 +114,23 @@ public class Labyrinth {
     private int[] dir2Pos(int row, int col, Directions direction) {
         int rowPos = row;
         int colPos = col;
-        if (direction == Directions.UP)
-            rowPos -= 1;
-        else if (direction == Directions.DOWN)
-            rowPos += 1;
-        else if (direction == Directions.RIGHT)
-            colPos += 1;
-        else if (direction == Directions.LEFT)
-            colPos -= 1;        
+        if (null != direction)
+            switch (direction) {
+            case UP:
+                rowPos -= 1;
+                break;
+            case DOWN:
+                rowPos += 1;
+                break;        
+            case RIGHT:
+                colPos += 1;
+                break;
+            case LEFT:
+                colPos -= 1;
+                break;
+            default:
+                break;
+        }
         return new int[] {rowPos, colPos};
     }
     
