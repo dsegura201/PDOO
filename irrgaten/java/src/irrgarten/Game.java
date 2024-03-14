@@ -1,3 +1,4 @@
+
 package irrgarten;
 
 import java.util.ArrayList;
@@ -12,19 +13,7 @@ public class Game {
     private ArrayList<Player> players;
     private ArrayList<Monster> monsters;
     private Labyrinth labyrinth;
-
-    /*
-     * En el constructor hay que crear los jugadores y añadirlos 
-     * al contenedor adecuado, determinar quien va a empezar y 
-     * fijar el jugador con el turno. Inicializa también el atributo 
-     * contenedor de monstruos de instancia un laberinto para inicializar 
-     * el atributo labyrinth. 
-     * Inicializa el resto de atributos con los
-     * valores iniciales que consideres apropiados. 
-     * Para finalizar, se debe llamar al método que configura
-     * el laberinto y al que reparte los jugadores por el mismo.
-     * 
-     */
+    
     public Game (int nplayers) {
         
         players = new ArrayList<>();
@@ -49,10 +38,9 @@ public class Game {
         throw new UnsupportedOperationException();
     }
 
-    ////////////////////////////////////////////////
-    //public GameState getGameState () {
-
-    //}
+    public GameState getGameState () {
+        return new GameState(labyrinth.toString(), players.toString(), monsters.toString(), currentPlayerIndex, finished(), log);
+    }
 
     ////////////////////////////////////////////////
     //private void configureLabyrinth () {
