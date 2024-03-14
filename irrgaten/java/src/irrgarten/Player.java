@@ -16,18 +16,17 @@ public class Player {
     private float health;
     private int row;
     private int col;
-    
     private int consecutiveHITS = 0;
-    ////
     private ArrayList<Shield> shields;
     private ArrayList<Weapon> weapons;
-
+ 
     public Player(char number, float intelligence, float strength) {
         this.number = number;
         this.intelligence = intelligence;
         this.strength = strength;
         this.name = "Player #" + number;
-        // lo que falte
+        shields = new ArrayList<>();
+        weapons = new ArrayList<>();
         health = INITIAL_HEALTH;
     } 
 
@@ -75,11 +74,16 @@ public class Player {
         throw new UnsupportedOperationException();
     }
     
-    ////////////////////////////////////////////////////////////////////
     public String toString() {
-        return "";
+        String str = "";
+        str += "Intelligence: " + intelligence + " , ";
+        str += "strength: " + strength + " , ";
+        str += "health: " + health + " , ";
+        str += "weapons: " + weapons.toString() + " , ";
+        str += "shields: " + shields.toString() + "\n";
+        return str;
     }
-     
+    
     private void receiveWeapon(Weapon w) {
         throw new UnsupportedOperationException();
     }

@@ -8,26 +8,27 @@ public class Game {
     private static final int MAX_ROUNDS = 10;
     private int currentPlayerIndex;
     private String log;
- 
     private Player currentPlayer;
     private ArrayList<Player> players;
     private ArrayList<Monster> monsters;
     private Labyrinth labyrinth;
     
     public Game (int nplayers) {
-        
         players = new ArrayList<>();
         monsters = new ArrayList<>();
         currentPlayerIndex = Dice.whoStarts(nplayers);
         log = "";
-
         for (int i = 0; i < nplayers; i++) {
-            
+            Player player = new Player ((char) (i + '0'), 
+            Dice.randomIntelligence(), Dice.randomStrength());
+            players.add(i, player); 
         }
+        currentPlayer = players.get(currentPlayerIndex);
+        labyrinth = new Labyrinth(10, 10, 2, 3);
+        configureLabyrinth();
 
+        // el tio pone en el esquema que spread players recibe un
         //labyrinth.spreadPlayers(players);
-        //configureLabyrinth();
-
     }
 
     public boolean finished() {
@@ -43,14 +44,17 @@ public class Game {
     }
 
     ////////////////////////////////////////////////
-    //private void configureLabyrinth () {
+    private void configureLabyrinth () {
 
-    //}
+    }
 
-    ////////////////////////////////////////////////
-    //private void nextPlayer () {
-        
-    //}
+    private void nextPlayer () {
+        if (currentPlayerIndex == players.size()-1)
+            currentPlayerIndex = 0;
+        else
+            currentPlayerIndex++;
+        currentPlayer = players.get(currentPlayerIndex);
+    }
 
     private Directions actualDirection (Directions preferredDirection) {
         throw new UnsupportedOperationException();

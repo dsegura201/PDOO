@@ -37,7 +37,8 @@ public class Labyrinth {
         labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
 
-    public void spreadPlayers (Player[] players) {
+    // el tio pone en el esquema que spread players recibe un
+    public void spreadPlayers (ArrayList<Player> players) {
         throw new UnsupportedOperationException();
     }
 
@@ -47,9 +48,15 @@ public class Labyrinth {
         return false;
     }
 
-    ///////////////////////////////////////////////////////////////
     public String toString () {
         String str = "";
+        for (int i = 0; i < nRows; i++) {
+            for (int j = 0; j < nCols; j++) {
+                str += labyrinth[i][j];
+                str += " ";
+            }
+            str += "\n";
+        }
         return str;
     }
 
@@ -113,7 +120,7 @@ public class Labyrinth {
     }
 
     private int[] dir2Pos(int row, int col, Directions direction) {
-        if (null != direction)
+        if (direction != null)
             switch (direction) {
             case UP:
                 row -= 1;
