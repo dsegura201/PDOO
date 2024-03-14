@@ -112,26 +112,24 @@ public class Labyrinth {
     }
 
     private int[] dir2Pos(int row, int col, Directions direction) {
-        int rowPos = row;
-        int colPos = col;
         if (null != direction)
             switch (direction) {
             case UP:
-                rowPos -= 1;
+                row -= 1;
                 break;
             case DOWN:
-                rowPos += 1;
+                row += 1;
                 break;        
             case RIGHT:
-                colPos += 1;
+                col += 1;
                 break;
             case LEFT:
-                colPos -= 1;
+                col -= 1;
                 break;
             default:
                 break;
         }
-        return new int[] {rowPos, colPos};
+        return new int[] {row, col};
     }
     
 
@@ -148,4 +146,4 @@ public class Labyrinth {
     private Monster putPlayer2D (int oldRow, int oldCol, int row, int col, Player player) {
         throw new UnsupportedOperationException(); 
     }
-}
+}    
