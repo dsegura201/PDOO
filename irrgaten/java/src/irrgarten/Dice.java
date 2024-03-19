@@ -83,7 +83,8 @@ public class Dice {
     }
 
     /**
-     * Método para determinar la cantidad de salud que recibe el jugador como recompensa.
+     * Método para determinar la cantidad de salud que recibe 
+     * el jugador como recompensa.
      * @return La cantidad de salud recibida.
      */
     public static int healthReward() {

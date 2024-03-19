@@ -3,25 +3,35 @@ package irrgarten;
 
 import java.util.ArrayList;
 
+/**
+ * @brief Clase que representa un laberinto con jugadores y monstruos.
+ */
 public class Labyrinth {
      
-    private static final char BLOCK_CHAR = 'X';
-    private static final char EMPTY_CHAR = '-';
-    private static final char MONSTER_CHAR = 'M';
-    private static final char COMBAT_CHAR = 'C';
-    private static final char EXIT_CHAR = 'E';
-    private static final int ROW = 0;
-    private static final int COL = 1; 
+    private static final char BLOCK_CHAR = 'X'; /**< Carácter para representar un bloque. */
+    private static final char EMPTY_CHAR = '-'; /**< Carácter para representar una casilla vacía. */
+    private static final char MONSTER_CHAR = 'M'; /**< Carácter para representar un monstruo. */
+    private static final char COMBAT_CHAR = 'C'; /**< Carácter para representar una casilla de combate. */
+    private static final char EXIT_CHAR = 'E'; /**< Carácter para representar la salida del laberinto. */
+    private static final int ROW = 0; /**< Índice para la fila en la matriz. */
+    private static final int COL = 1; /**< Índice para la columna en la matriz. */ 
 
-    private int nRows;
-    private int nCols;
-    private int exitRow;
-    private int exitCol;
+    private int nRows; /**< Número de filas del laberinto. */
+    private int nCols; /**< Número de columnas del laberinto. */
+    private int exitRow; /**< Fila de la salida del laberinto. */
+    private int exitCol; /**< Columna de la salida del laberinto. */
 
-    private Monster[][] monsters;
-    private Player[][] players;
-    private char[][] labyrinth;
+    private Monster[][] monsters; /**< Matriz para almacenar monstruos en el laberinto. */
+    private Player[][] players; /**< Matriz para almacenar jugadores en el laberinto. */
+    private char[][] labyrinth; /**< Matriz que representa el laberinto. */
 
+    /**
+     * @brief Constructor de la clase Labyrinth.
+     * @param nRows Número de filas del laberinto.
+     * @param nCols Número de columnas del laberinto.
+     * @param exitRow Fila de la salida del laberinto.
+     * @param exitCol Columna de la salida del laberinto.
+     */
     public Labyrinth(int nRows, int nCols, int exitRow, int exitCol) {
         this.nRows = nRows;
         this.nCols = nCols;
@@ -36,17 +46,29 @@ public class Labyrinth {
         labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
 
-    public void spreadPlayers (ArrayList<Player> players) {
+    /**
+     * @brief Método para esparcir jugadores en el laberinto.
+     * @param players Lista de jugadores a esparcir.
+     */
+    public void spreadPlayers(ArrayList<Player> players) {
         throw new UnsupportedOperationException();
     }
 
-    public boolean haveAWinner () {
+    /**
+     * @brief Verifica si hay un ganador en el laberinto.
+     * @return true si hay un ganador, false en caso contrario.
+     */
+    public boolean haveAWinner() {
         if (players[exitRow][exitCol] != null)
             return true;
         return false;
     }
-
-    public String toString () {
+ 
+    /**
+     * @brief Representación del laberinto en forma de cadena.
+     * @return Cadena que representa el laberinto.
+     */
+    public String toString() {
         String str = "";
         for (int i = 0; i < nRows; i++) {
             for (int j = 0; j < nCols; j++) {
@@ -58,7 +80,13 @@ public class Labyrinth {
         return str;
     }
 
-    public void addMonster (int row, int col, Monster monster) {
+    /**
+     * @brief Método para agregar un monstruo en una posición específica.
+     * @param row Fila donde agregar el monstruo.
+     * @param col Columna donde agregar el monstruo.
+     * @param monster El monstruo a agregar.
+     */
+    public void addMonster(int row, int col, Monster monster) {
         if (posOK(row, col)) 
             if (labyrinth[row][col] == EMPTY_CHAR) {
                 labyrinth[row][col] = MONSTER_CHAR;
@@ -67,47 +95,117 @@ public class Labyrinth {
             }
     }
 
-    public Monster putPlayer (Directions direction, Player player) {
+    /**
+     * @brief Método para colocar un jugador en el laberinto en una dirección específica.
+     * @param direction Dirección en la que colocar al jugador.
+     * @param player El jugador a colocar.
+     * @return El monstruo que estaba en la posición si había uno.
+     */
+    public Monster putPlayer(Directions direction, Player player) {
         throw new UnsupportedOperationException();
     }
 
-    public void addBlock (Orientation orientation, int startRow, int startCol, int length) {
+    /**
+     * @brief Método para agregar un bloque en el laberinto.
+     * @param orientation Orientación del bloque.
+     * @param startRow Fila de inicio del bloque.
+     * @param startCol Columna de inicio del bloque.
+     * @param length Longitud del bloque.
+     */
+    public void addBlock(Orientation orientation, int startRow, int startCol, int length) {
         throw new UnsupportedOperationException();
     }
 
-    public Directions[] validMoves (int row, int col) {
+    /**
+     * @brief Obtiene las direcciones válidas desde una posición dada en el laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return Arreglo de direcciones válidas desde la posición dada.
+     */
+    public Directions[] validMoves(int row, int col) {
         throw new UnsupportedOperationException();
     }
 
-    private boolean posOK (int row, int col) {
+    // Métodos auxiliares privados
+
+    /**
+     * @brief Verifica si una posición dada está dentro de los 
+     * límites del laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si la posición está dentro de los límites, 
+     * false en caso contrario.
+     */
+    private boolean posOK(int row, int col) {
         return (row >= 0 && row < nRows) && (col >= 0 && col < nCols);
     }
 
-    private boolean emptyPos (int row, int col) {
+    /**
+     * @brief Verifica si una posición dada está vacía en el laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si la posición está vacía, false en caso contrario.
+     */
+    private boolean emptyPos(int row, int col) {
         return posOK(row, col) && labyrinth[row][col] == EMPTY_CHAR;
     }
 
-    private boolean monsterPos (int row, int col) {
+    /**
+     * @brief Verifica si una posición dada contiene 
+     * un monstruo en el laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si la posición contiene un monstruo, 
+     * false en caso contrario.
+     */
+    private boolean monsterPos(int row, int col) {
         return posOK(row, col) && labyrinth[row][col] == MONSTER_CHAR;
         // o bien // monsters[row][col] != null
     }
     
-    private boolean exitPos (int row, int col) {
+    /**
+     * @brief Verifica si una posición dada es la salida 
+     * del laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si la posición es la salida, 
+     * false en caso contrario.
+     */
+    private boolean exitPos(int row, int col) {
         return posOK(row, col) && labyrinth[row][col] == EXIT_CHAR;
     }
 
-    private boolean combatPos (int row, int col) {
+    /**
+     * @brief Verifica si una posición dada es una casilla 
+     * de combate en el laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si la posición es una casilla de combate, 
+     * false en caso contrario.
+     */
+    private boolean combatPos(int row, int col) {
         return posOK(row, col) && labyrinth[row][col] == COMBAT_CHAR;
-
     }
 
-    private boolean canStepOn (int row, int col) {
+    /**
+     * @brief Verifica si es posible pisar una posición 
+     * dada en el laberinto.
+     * @param row Fila de la posición.
+     * @param col Columna de la posición.
+     * @return true si es posible pisar la posición, 
+     * false en caso contrario.
+     */
+    private boolean canStepOn(int row, int col) {
         return posOK(row, col) && emptyPos(row, col) 
         || monsterPos(row, col) || exitPos(row, col);
     }
 
-
-    private void updateOldPos (int row, int col) {
+    /**
+     * @brief Actualiza la posición anterior de un jugador o monstruo.
+     * @param row Fila de la posición anterior.
+     * @param col Columna de la posición anterior.
+     */
+    private void updateOldPos(int row, int col) {
         if (posOK(row, col)) {
             if (combatPos(row, col))
                 labyrinth[row][col] = MONSTER_CHAR;
@@ -116,6 +214,13 @@ public class Labyrinth {
         }
     }
 
+    /**
+     * @brief Calcula la nueva posición en función de la dirección dada.
+     * @param row Fila de la posición actual.
+     * @param col Columna de la posición actual.
+     * @param direction Dirección en la que moverse.
+     * @return Arreglo de dos elementos con la nueva fila y columna.
+     */
     private int[] dir2Pos(int row, int col, Directions direction) {
         switch (direction) {
             case UP:
@@ -136,8 +241,12 @@ public class Labyrinth {
         return new int[] {row, col};
     }
     
-
-    private int[] randomEmptyPos () {
+    /**
+     * @brief Encuentra una posición vacía aleatoria en el laberinto.
+     * @return Arreglo de dos elementos con la fila 
+     * y columna de la posición vacía.
+     */
+    private int[] randomEmptyPos() {
         int row;
         int col;
         do {
@@ -147,7 +256,16 @@ public class Labyrinth {
         return new int[] {row, col};
     }
 
-    private Monster putPlayer2D (int oldRow, int oldCol, int row, int col, Player player) {
+    /**
+     * @brief Coloca un jugador en el laberinto en una posición específica.
+     * @param oldRow Fila de la posición anterior del jugador.
+     * @param oldCol Columna de la posición anterior del jugador.
+     * @param row Fila de la nueva posición del jugador.
+     * @param col Columna de la nueva posición del jugador.
+     * @param player El jugador a colocar.
+     * @return El monstruo que estaba en la posición si había uno.
+     */
+    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player) {
         throw new UnsupportedOperationException(); 
     }
-}    
+}

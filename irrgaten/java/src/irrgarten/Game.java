@@ -143,14 +143,16 @@ public class Game {
     }
 
     /**
-     * Registra que el jugador no ha seguido las instrucciones del jugador humano.
+     * Registra que el jugador no ha seguido las 
+     * instrucciones del jugador humano.
      */
     private void logPlayerNoOrders () {
         log += "El jugador no ha seguido las instrucciones del jugador humano!\n";
     }
 
     /**
-     * Registra que el jugador se ha movido a una celda vacía o no ha sido posible moverse.
+     * Registra que el jugador se ha movido a una celda 
+     * vacía o no ha sido posible moverse.
      */
     private void logNoMonster () {
         log += "El jugador se ha movido a una celda vacía o no ha sido posible moverse!\n";

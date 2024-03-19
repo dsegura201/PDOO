@@ -1,4 +1,12 @@
 
 package irrgarten;
 
-public enum Orientation {VERTICAL, HORIZONTAL}
+/**
+  * @enum Orientation
+  * @brief Enum que representa la orientación de un 
+  elemento en el laberinto.
+  */
+public enum Orientation {
+    VERTICAL, /**< Orientación vertical. */
+    HORIZONTAL /**< Orientación horizontal. */
+} 

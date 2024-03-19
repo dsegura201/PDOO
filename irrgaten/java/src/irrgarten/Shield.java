@@ -21,23 +21,21 @@ public class Shield {
 
     /**
      * Método para proteger al jugador.
-     * @return La protección del escudo si hay usos restantes, 0 en caso contrario.
+     * @return La protección del escudo si hay usos restantes, 
+     * 0 en caso contrario.
      */
     public float protect() {
         if (uses > 0) {
             uses--;            
             return protection;  
-        } else {
+        } else 
             return 0;          
-        }
     }
 
-
-
-    // posible a cambiar!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     /**
      * Método para decidir si el escudo debe ser descartado.
-     * @return Verdadero si el escudo debe ser descartado, falso en caso contrario.
+     * @return Verdadero si el escudo debe ser descartado, 
+     * falso en caso contrario.
      */
     public boolean discard() {
         return Dice.discardElement(uses);  
