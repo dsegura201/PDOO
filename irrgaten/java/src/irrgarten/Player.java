@@ -35,7 +35,7 @@ public class Player {
         shields = new ArrayList<>();
         weapons = new ArrayList<>();
         consecutiveHITS = 0;
-    }
+    } 
 
     public int getRow() {
         return row;

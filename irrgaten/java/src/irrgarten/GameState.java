@@ -1,19 +1,4 @@
 
-
-
-
-
-// attr_read/writer
-
-
-
-
-
-
-
-
-
-
 package irrgarten;
 
 /**

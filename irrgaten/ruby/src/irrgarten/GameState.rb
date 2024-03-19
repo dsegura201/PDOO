@@ -11,29 +11,6 @@ module Irrgarten
             @winner = winner
             @log = log
         end
-
-        def getLabyrinth
-            return @labyrinth
-        end
-
-        def getPlayers
-            return @players
-        end
-
-        def getMonsters
-            return @monsters
-        end
-
-        def getCurrent_player
-            return @current_player
-        end
-
-        def getWinner
-            return @winner
-        end
-
-        def getLog
-            return @log
-        end
+        attr_reader :labyrinth, :players, :monsters, :current_player, :winner, :log
     end
 end

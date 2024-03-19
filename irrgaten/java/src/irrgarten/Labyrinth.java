@@ -5,14 +5,13 @@ import java.util.ArrayList;
 
 public class Labyrinth {
      
-    // revisar static
     private static final char BLOCK_CHAR = 'X';
     private static final char EMPTY_CHAR = '-';
     private static final char MONSTER_CHAR = 'M';
     private static final char COMBAT_CHAR = 'C';
     private static final char EXIT_CHAR = 'E';
     private static final int ROW = 0;
-    private static final int COL = 1;
+    private static final int COL = 1; 
 
     private int nRows;
     private int nCols;
@@ -37,7 +36,6 @@ public class Labyrinth {
         labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
 
-    // el tio pone en el esquema que spread players recibe un
     public void spreadPlayers (ArrayList<Player> players) {
         throw new UnsupportedOperationException();
     }
@@ -103,7 +101,6 @@ public class Labyrinth {
 
     }
 
-    /////////////////////////////////////////////////////////
     private boolean canStepOn (int row, int col) {
         return posOK(row, col) && emptyPos(row, col) 
         || monsterPos(row, col) || exitPos(row, col);
@@ -120,8 +117,7 @@ public class Labyrinth {
     }
 
     private int[] dir2Pos(int row, int col, Directions direction) {
-        if (direction != null)
-            switch (direction) {
+        switch (direction) {
             case UP:
                 row -= 1;
                 break;
