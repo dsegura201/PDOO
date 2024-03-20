@@ -174,7 +174,7 @@ public class Labyrinth {
     private boolean exitPos(int row, int col) {
         return posOK(row, col) && labyrinth[row][col] == EXIT_CHAR;
     }
-
+ 
     /**
      * @brief Verifica si una posición dada es una casilla 
      * de combate en el laberinto.
