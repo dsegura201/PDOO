@@ -47,6 +47,15 @@ module Irrgarten
         end
 
         def defend (receivedAttack)
+            isDead = dead
+            if !isDead
+                defensiveEnergy = Dice.intensity(@intelligence)
+                if defensiveEnergy < receivedAttack
+                    gotWounded
+                    isDead = dead
+                end
+            end
+            isDead;
         end
     end
 end
