@@ -1,11 +1,4 @@
 
-
-
-// falta last doc
-
-
-
-
 package irrgarten;
 
 import java.util.ArrayList;
@@ -93,7 +86,8 @@ public class Player {
 
     /**
      * @brief Verifica si el jugador está muerto.
-     * @return true si el jugador está muerto, false en caso contrario.
+     * @return true si el jugador está muerto, 
+     * false en caso contrario.
      */
     public boolean dead() {
         return health <= 0;
@@ -169,6 +163,10 @@ public class Player {
         return str;
     }
         
+    /**
+     * @brief Recibe un arma y la gestiona según las reglas del juego.
+     * @param w Arma recibida.
+     */
     private void receiveWeapon(Weapon w) {
         for (int i = 0; i < weapons.size(); i++) {
             Weapon wi = weapons.get(i);
@@ -181,6 +179,10 @@ public class Player {
             weapons.add(w);
     }
 
+    /**
+     * @brief Recibe un escudo y lo gestiona según las reglas del juego.
+     * @param w Escudo recibido.
+     */
     private void receiveShields(Shield s) {
         for (int i = 0; i < shields.size(); i++) {
             Shield si = shields.get(i);
@@ -193,16 +195,28 @@ public class Player {
                 shields.add(s);
     }
 
+    /**
+     * @brief Crea un nuevo objeto de tipo Weapon con valores aleatorios.
+     * @return Nuevo objeto de tipo Weapon.
+     */
     private Weapon newWeapon() {
         Weapon weapon = new Weapon(Dice.weaponPower(), Dice.usesLeft());
         return weapon;
         // return new Weapon (Dice.weaponPower(), Dice.usesLeft());
     }
  
+    /**
+     * @brief Crea un nuevo objeto de tipo Shield con valores aleatorios.
+     * @return Nuevo objeto de tipo Shield.
+     */
     private Shield newShield() {
         return new Shield(Dice.shieldPower(), Dice.usesLeft());
     } 
  
+    /**
+     * @brief Calcula la suma de los ataques de todas las armas del personaje.
+     * @return Suma de los ataques de las armas.
+     */
     private float sumWeapons() {
         float sum = 0.0f;
         for (int i = 0; i < weapons.size(); i++)
@@ -210,6 +224,10 @@ public class Player {
         return sum;
     }
 
+    /**
+     * @brief Calcula la suma todos los escudos del personaje.
+     * @return Suma de los escudos.
+     */
     private float sumShields() {
         float sum = 0.0f;
         for (int i = 0; i < shields.size(); i++)
@@ -217,6 +235,11 @@ public class Player {
         return sum;
     }
 
+    /**
+     * @brief Gestiona el golpe recibido por el personaje.
+     * @param receivedAttack Valor del ataque recibido.
+     * @return Indica si el personaje perdió el juego después del golpe.
+     */
     private boolean manageHit(float receivedAttack) {
         float defense = defensiveEnergy();
         if (defense < receivedAttack) {
@@ -235,18 +258,34 @@ public class Player {
         return lose;
     }
 
+    /**
+     * @brief Calcula la energía defensiva del personaje.
+     * @return Energía defensiva del personaje.
+     */
     private float defensiveEnergy () {
         return intelligence + sumShields(); 
     }
 
+    /**
+     * @brief Reinicia el contador de golpes consecutivos 
+     * recibidos por el personaje.
+     */
     private void resetHits() {
         consecutiveHITS = 0;
     }
 
+    /**
+     * @brief Reduce la salud del personaje 
+     * después de recibir un golpe.
+     */
     private void getWounded() {
         --health;
     }
 
+    /**
+     * @brief Incrementa el contador de golpes consecutivos r
+     * ecibidos por el personaje.
+     */
     private void inConquested() {
         ++consecutiveHITS;
     }

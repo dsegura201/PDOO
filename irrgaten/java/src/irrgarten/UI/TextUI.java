@@ -7,19 +7,19 @@ import java.util.Scanner;
 
 public class TextUI {
     private static Scanner in = new Scanner(System.in);
-     
+
     private char readChar() {
-        String s = in.nextLine();     
+        String s = in.nextLine();
         return s.charAt(0);
     }
-    
+
     public Directions nextMove() {
         System.out.print("Where? ");
         Directions direction = Directions.DOWN;
         boolean gotInput = false;
         while (!gotInput) {
             char c = readChar();
-            switch(c) {
+            switch (c) {
                 case 'w':
                     System.out.print(" UP\n");
                     direction = Directions.UP;
@@ -38,15 +38,15 @@ public class TextUI {
                 case 'a':
                     System.out.print(" LEFT\n");
                     direction = Directions.LEFT;
-                    gotInput = true;    
+                    gotInput = true;
                     break;
             }
-        }    
+        }
         return direction;
     }
-    
-    public void showGame(GameState gameState) {   
+
+    public void showGame(GameState gameState) {
         System.out.println(gameState.getLabyrinth() + "\n" + gameState.getPlayers() + "\n"
-        + gameState.getMonsters() + "\n" + gameState.getLog() + "\n" + gameState.getCurrentPlayer());
+                + gameState.getMonsters() + "\n" + gameState.getLog() + "\n" + gameState.getCurrentPlayer());
     }
 }

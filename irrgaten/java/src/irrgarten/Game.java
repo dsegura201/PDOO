@@ -7,7 +7,6 @@ import java.util.ArrayList;
  * Clase que representa un juego en un laberinto.
  */
 public class Game {
-
     private static final int MAX_ROUNDS = 10; /// < Número máximo de rondas
     private int currentPlayerIndex; /// < Índice del jugador actual
     private String log; /// < Registro de eventos del juego
@@ -32,7 +31,7 @@ public class Game {
             players.add(i, player);
         }
         currentPlayer = players.get(currentPlayerIndex);
-        labyrinth = new Labyrinth(12, 12, 2, 3);
+        labyrinth = new Labyrinth(12, 12, 2, 10);
         configureLabyrinth();
         labyrinth.spreadPlayers(players);
     }
@@ -59,7 +58,6 @@ public class Game {
             Directions direction = actualDirection(preferredDirection);
             if (direction != preferredDirection)
                 logPlayerNoOrders();
-            // en el esquema hay una flecha a la clase laberyntinh
             Monster monster = labyrinth.putPlayer(direction, currentPlayer);
             if (monster == null)
                 logNoMonster();
@@ -81,29 +79,30 @@ public class Game {
      * @return Estado actual del juego.
      */
     public GameState getGameState() {
-        return new GameState(labyrinth.toString(), players.toString(), monsters.toString(),
-                currentPlayerIndex, finished(), log);
+        return new GameState(labyrinth.toString(), players.toString(),
+                monsters.toString(), currentPlayerIndex, finished(), log);
     }
 
     /**
      * Configura el laberinto para el juego.
      */
     private void configureLabyrinth() {
-        labyrinth.addBlock(Orientation.VERTICAL, 1, 2, 3);
-        labyrinth.addBlock(Orientation.HORIZONTAL, 5, 1, 3);
-        labyrinth.addBlock(Orientation.VERTICAL, 1, 7, 2);
-        
-        Monster monster1 = new Monster("Monster1", Dice.randomIntelligence(), 
-        Dice.randomStrength());
-        Monster monster2 = new Monster("Monster2", Dice.randomIntelligence(), 
-        Dice.randomStrength());
-        
+        labyrinth.addBlock(Orientation.VERTICAL, 2, 2, 1);
+        labyrinth.addBlock(Orientation.HORIZONTAL, 3, 1, 2);
+        labyrinth.addBlock(Orientation.HORIZONTAL, 5, 0, 1);
+        labyrinth.addBlock(Orientation.VERTICAL, 0, 4, 1);
+        Monster monster1 = new Monster("Monster1", Dice.randomIntelligence(),
+                Dice.randomStrength());
+        Monster monster2 = new Monster("Monster2", Dice.randomIntelligence(),
+                Dice.randomStrength());
+        Monster monster3 = new Monster("Monster3", Dice.randomIntelligence(),
+                Dice.randomStrength());
         monsters.add(monster1);
         monsters.add(monster2);
-
-
-        labyrinth.addMonster(2, 2, monster1);
-        labyrinth.addMonster(4, 6, monster2);
+        monsters.add(monster2);
+        labyrinth.addMonster(3, 6, monster1);
+        labyrinth.addMonster(1, 1, monster2);
+        labyrinth.addMonster(1, 5, monster3);
     }
 
     /**
@@ -234,6 +233,7 @@ public class Game {
      * @param max    Número máximo de rondas permitidas.
      */
     private void logRounds(int rounds, int max) {
-        log += "Se han producido un total de " + rounds + " de un máximo de " + max + " rondas\n";
+        log += "Se han producido un total de "
+                + rounds + " de un máximo de " + max + " rondas\n";
     }
 }

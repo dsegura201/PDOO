@@ -6,6 +6,6 @@ package irrgarten;
  * @brief Enum que representa los jugadores del juego.
  */
 public enum GameCharacter {
-    PLAYER, ///< Jugador.
-    MONSTER ///< Monstruo.
+    PLAYER, /// < Jugador.
+    MONSTER /// < Monstruo.
 }
