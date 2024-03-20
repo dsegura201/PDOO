@@ -108,14 +108,14 @@ module Irrgarten
         ##############################################################
         def dir2Pos(row, col, direction)
             case direction
-            when :UP
-                row -= 1
-            when :DOWN
-                row += 1
-            when :RIGHT
-                col += 1
-            when :LEFT
-                col -= 1
+                when :UP
+                    row -= 1
+                when :DOWN
+                    row += 1
+                when :RIGHT
+                    col += 1
+                when :LEFT
+                    col -= 1
             end
             return [row, col]
         end
