@@ -5,7 +5,7 @@ import irrgarten.Game;
 import irrgarten.UI.TextUI; 
 import irrgarten.controller.Controller;
 
-public class MainGUI {
+public class Main {
     public static void main(String[] args) {
         int nplayers = 1;
         Game game = new Game(nplayers);
