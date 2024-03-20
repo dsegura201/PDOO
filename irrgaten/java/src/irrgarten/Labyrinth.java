@@ -122,7 +122,7 @@ public class Labyrinth {
      * @param col Columna de la posición.
      * @return Arreglo de direcciones válidas desde la posición dada.
      */
-    public Directions[] validMoves(int row, int col) {
+    public ArrayList<Directions> validMoves(int row, int col) {
         throw new UnsupportedOperationException();
     }
 

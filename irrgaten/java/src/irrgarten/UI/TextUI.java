@@ -51,6 +51,14 @@ public class TextUI {
     }
     
     public void showGame(GameState gameState) {   
+
+
+
+
+        gameState.toString();
+
+
+
     }
     
 }

@@ -47,6 +47,11 @@ module Irrgarten
             manageHit(receivedAttack)
         end
 
+
+        def defensiveEnergy
+            @intelligence + sumShields
+        end
+        
         def receiveReward(r)
         end
 

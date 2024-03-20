@@ -7,7 +7,7 @@ import java.util.Random;
  * Clase que simula un dado para generar valores aleatorios en el juego.
  */
 public class Dice {
-    
+      
     // Atributos de la clase Dice
     private static final int MAX_USES = 5; /**< Número máximo de usos */
     private static final float MAX_INTELLIGENCE = 10.0f; /**< Valor máximo de inteligencia */

@@ -105,7 +105,7 @@ public class Player {
      * @param validMoves Movimientos válidos disponibles.
      * @return La dirección en la que se movió el jugador.
      */
-    public Directions move(Directions direction, Directions[] validMoves) {
+    public Directions move(Directions direction, ArrayList<Directions> validMoves) {
         throw new UnsupportedOperationException();
     }
 
@@ -131,8 +131,19 @@ public class Player {
      * @brief Recibe una recompensa.
      * @param r La recompensa recibida.
      */
-    public void receiveReward(String r) {
-        throw new UnsupportedOperationException();
+    public void receiveReward() {
+        int wReward = Dice.weaponsReward();
+        int sReward = Dice.shieldsReward();
+        for (int i = 0; i < wReward; i++) {
+            Weapon wnew = newWeapon();
+            receiveWeapon(wnew);
+        }
+        for (int i = 0; i < sReward; i++) {
+            Shield snew = newShield();
+            receiveShields(snew);
+        }
+        int extraHealth = Dice.healthReward();
+        health += extraHealth;
     }
     
     /**
@@ -182,7 +193,25 @@ public class Player {
     }
 
     private boolean manageHit(float receivedAttack) {
-        throw new UnsupportedOperationException(); 
+        float defense = defensiveEnergy();
+        if (defense < receivedAttack) {
+            getWounded();
+            inConquested();
+        }
+        else 
+            resetHits();
+        boolean lose;
+        if ((consecutiveHITS == HITS2LOSE) || dead()) {
+            resetHits();
+            lose = true;
+        }
+        else 
+            lose = false;
+        return lose;
+    }
+
+    private float defensiveEnergy () {
+        return intelligence + sumShields(); 
     }
 
     private void resetHits() {

@@ -81,6 +81,14 @@ public class Monster {
      * false en caso contrario.
      */
     public boolean defend(float receivedAttack) {
-        throw new UnsupportedOperationException();
+        boolean isDead = dead();
+        if (!isDead) {
+            float defensiveEnergy = Dice.intensity(intelligence);
+            if (defensiveEnergy < receivedAttack) {
+                gotWounded();
+                isDead = dead();
+            }
+        }
+        return isDead;
     }
 }
