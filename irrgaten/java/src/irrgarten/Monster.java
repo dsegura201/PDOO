@@ -52,6 +52,20 @@ public class Monster {
         this.row = row;
         this.col = col;
     }
+
+    /**
+     * @brief Devuelve la fila del monstruo en el laberinto.
+     */
+    public int getRow () {
+        return row;
+    }
+
+    /**
+     * @brief Devuelve la columna del monstruo en el laberinto.
+     */
+    public int getCol () {
+        return col;
+    }
     
     /**
      * @brief Representación del monstruo en forma de cadena.

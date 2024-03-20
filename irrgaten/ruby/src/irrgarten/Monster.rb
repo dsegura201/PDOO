@@ -25,6 +25,16 @@ module Irrgarten
             @col = col
         end
 
+        ####################################
+        def getRow
+            @row
+        end
+
+        ####################################
+        def getCol
+            @col
+        end
+
         def toString
             str = ""
             str += "Nombre: #{@name}, "
