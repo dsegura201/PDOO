@@ -51,7 +51,11 @@ public class Labyrinth {
      * @param players Lista de jugadores a esparcir.
      */
     public void spreadPlayers(ArrayList<Player> players) {
-        throw new UnsupportedOperationException();
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            int pos [] = randomEmptyPos();
+            putPlayer2D(-1, -1, pos[ROW],pos[COL], p);
+        }
     }
 
     /**

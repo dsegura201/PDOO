@@ -14,7 +14,7 @@ module Irrgarten
             @number = number
             @intelligence = intelligence
             @strength = strength;
-            @player = "Player ##{number}"
+            @name = "Player ##{number}"
             @shields = Array.new
             @weapons = Array.new
             @health = INITIAL_HEALTH
@@ -57,6 +57,8 @@ module Irrgarten
 
         def to_string
             str = ""
+            str += "Nombre: #{@name}, "
+            str += "ID: #{@number}, "
             str += "Inteligencia: #{@intelligence}, "
             str += "Fuerza: #{@strength}, "
             str += "Salud: #{@health}, "

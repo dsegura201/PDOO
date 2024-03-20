@@ -106,7 +106,14 @@ public class Player {
      * @return La dirección en la que se movió el jugador.
      */
     public Directions move(Directions direction, ArrayList<Directions> validMoves) {
-        throw new UnsupportedOperationException();
+        int size = validMoves.size();
+        boolean contained = validMoves.contains(direction);
+        if (size > 0 && !contained) {
+            Directions firstElement = validMoves.get(0);
+            return firstElement;
+        }
+        else 
+            return direction;
     }
 
     /**
@@ -152,6 +159,8 @@ public class Player {
      */
     public String toString() {
         String str = "";
+        str += "Nombre: " + name + " , ";
+        str += "ID: " + number + " , ";
         str += "Inteligencia: " + intelligence + " , ";
         str += "Fuerza: " + strength + " , ";
         str += "Salud: " + health + " , ";
@@ -159,13 +168,29 @@ public class Player {
         str += "Escudos: " + shields.toString() + "\n";
         return str;
     }
-    
+        
     private void receiveWeapon(Weapon w) {
-        throw new UnsupportedOperationException();
+        for (int i = 0; i < weapons.size(); i++) {
+            Weapon wi = weapons.get(i);
+            boolean discard = wi.discard();
+            if (discard)
+                weapons.remove(wi);
+        }
+        int size = weapons.size();
+        if (size < MAX_WEAPONS)
+            weapons.add(w);
     }
-    
+
     private void receiveShields(Shield s) {
-        throw new UnsupportedOperationException();      
+        for (int i = 0; i < shields.size(); i++) {
+            Shield si = shields.get(i);
+            boolean discard = si.discard();
+            if (discard) 
+                shields.remove(si);
+        }
+        int size = shields.size();
+            if (size < MAX_SHIELDS) 
+                shields.add(s);
     }
 
     private Weapon newWeapon() {

@@ -5,9 +5,7 @@ import irrgarten.Directions;
 import irrgarten.GameState;
 import java.util.Scanner;
 
-
 public class TextUI {
-    
     private static Scanner in = new Scanner(System.in);
     
     private char readChar() {
@@ -15,13 +13,10 @@ public class TextUI {
         return s.charAt(0);
     }
     
-
     public Directions nextMove() {
         System.out.print("Where? ");
-        
         Directions direction = Directions.DOWN;
         boolean gotInput = false;
-        
         while (!gotInput) {
             char c = readChar();
             switch(c) {
@@ -51,14 +46,7 @@ public class TextUI {
     }
     
     public void showGame(GameState gameState) {   
-
-
-
-
-        gameState.toString();
-
-
-
+        System.out.println(gameState.getLabyrinth() + "\n" + gameState.getPlayers() + "\n"
+        + gameState.getMonsters() + "\n" + gameState.getLog() + "\n" + gameState.getCurrentPlayer());
     }
-    
 }
