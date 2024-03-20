@@ -48,13 +48,13 @@ public class Labyrinth {
      * @brief Método para esparcir jugadores en el laberinto.
      * @param players Lista de jugadores a esparcir.
      */
-    public void spreadPlayers(ArrayList<Player> players) {
-        for (int i = 0; i < players.size(); i++) {
+    public void spreadPlayers(ArrayList<Player> players){
+        for (int i=0; i<players.size(); i++){
             Player p = players.get(i);
-            int pos [] = randomEmptyPos();
-            putPlayer2D(-1, -1, pos[ROW],pos[COL], p);
+            int[] pos = this.randomEmptyPos();
+            this.putPlayer2D(-1, -1, pos[ROW], pos[COL], p);
         }
-    }
+    }   
 
     /**
      * @brief Verifica si hay un ganador en el laberinto.
@@ -294,22 +294,22 @@ public class Labyrinth {
      * @param player El jugador a colocar.
      * @return El monstruo que estaba en la posición si había uno.
      */
-    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player) {
+    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){
         Monster output = null;
-        if (canStepOn(row, col)) {
-            if (posOK(row, col)) {
+        if (this.canStepOn(row, col)){
+            if (this.posOK(oldRow, oldCol)){
                 Player p = players[oldRow][oldCol];
-                if (p == player) {
-                    updateOldPos(oldRow, oldCol);
+                if (p == player){
+                    this.updateOldPos(oldRow, oldCol);
                     players[oldRow][oldCol] = null;
                 }
             }
-            boolean monsterPos = monsterPos(row, col);
-            if (monsterPos) {
+            boolean monsterPos = this.monsterPos(row, col);
+            if (monsterPos){
                 labyrinth[row][col] = COMBAT_CHAR;
                 output = monsters[row][col];
             }
-            else {
+            else{
                 char number = player.getNumber();
                 labyrinth[row][col] = number;
             }

@@ -32,7 +32,7 @@ public class Game {
             players.add(i, player);
         }
         currentPlayer = players.get(currentPlayerIndex);
-        labyrinth = new Labyrinth(10, 10, 2, 3);
+        labyrinth = new Labyrinth(12, 12, 2, 3);
         configureLabyrinth();
         labyrinth.spreadPlayers(players);
     }

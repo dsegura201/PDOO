@@ -1,6 +1,8 @@
 
 #encoding: UTF-8
 
+require_relative 'Player'
+
 module Irrgarten
     class Labyrinth
         @@BLOCK_CHAR = 'X'

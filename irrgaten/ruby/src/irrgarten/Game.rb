@@ -1,6 +1,14 @@
 
 #encoding: UTF-8
 
+require_relative 'Dice'
+require_relative 'Player'
+require_relative 'Labyrinth'
+require_relative 'GameState'
+require_relative 'Monster'
+require_relative 'Player'
+require_relative 'GameCharacter'
+
 module Irrgarten
     class Game
         @@MAX_ROUNDS = 10
@@ -8,11 +16,11 @@ module Irrgarten
         def initialize (nplayers)
             @players = Array.new
             @monsters = Array.new
-            @currentPlayerIndex = Dice.whoStarts(nplayers)
+            @currentPlayerIndex = Dice.who_starts(nplayers)
             log = ""
             #################################################################################
             (0..nplayers).each do |i|
-                player = Player.new(i, Dice.randomintelligence, Dice.randomstrength)
+                player = Player.new(i, Dice.random_intelligence, Dice.random_strength)
                 @players << player
             end
             #################################################################################
@@ -34,8 +42,10 @@ module Irrgarten
             monster = ""
             (0..@players.length).each do |i|
                 player += @players[i].to_s
+            end
             (0..@monsters.length).each do |i|
                 monster += @monsters[i].to_s
+            end
             GameState.new(@labyrinth.toString, player, monster, @currentPlayerIndex,
             @labyrinth.haveAWinner, @log)
         end
@@ -47,10 +57,11 @@ module Irrgarten
             if @currentPlayerIndex == @players.size-1
                 @currentPlayerIndex = 0
             else
-                @currentPlayerIndex++
+                @currentPlayerIndex += 1
             end
             @currentPlayer = @players[@currentPlayerIndex]
         end
+
 
         def actualDirection (preferredDirection)
         end

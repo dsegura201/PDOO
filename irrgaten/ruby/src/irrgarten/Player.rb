@@ -1,6 +1,9 @@
 
 #encoding: UTF-8
 
+require_relative 'Weapon'
+require_relative 'Shield'
+
 module Irrgarten
     class Player
 
@@ -17,7 +20,7 @@ module Irrgarten
             @name = "Player ##{number}"
             @shields = Array.new
             @weapons = Array.new
-            @health = INITIAL_HEALTH
+            @health = @@INITIAL_HEALTH
         end
 
         def resurrect()
@@ -51,7 +54,7 @@ module Irrgarten
         def defensiveEnergy
             @intelligence + sumShields
         end
-        
+
         def receiveReward(r)
         end
 
@@ -87,7 +90,7 @@ module Irrgarten
         end
 
         ###################################################################
-        def Shield newShield()
+        def newShield
             Shield.new(Dice.shieldPower(), Dice.usesLeft())
         end
 

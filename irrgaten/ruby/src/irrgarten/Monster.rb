@@ -50,4 +50,5 @@ module Irrgarten
 
         def defend (receivedAttack)
         end
+    end
 end

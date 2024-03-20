@@ -1,6 +1,8 @@
 
 #encoding: UTF-8
 
+require_relative 'Orientation'
+
 module Irrgarten
     class Dice
         @@MAX_USES = 5
