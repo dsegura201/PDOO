@@ -12,21 +12,22 @@ module Irrgarten
         @@COL = 1
 
         def initialize(nRows, nCols, exitRow, exitCol)
-            @nRows = nRows;
-            @nCols = nCols;
-            @exitCol = exitCol;
-            @exitRow = exitRow;
-            @labyrinth = Array.new(@nrows) {
-                Array.new(@ncols, @@EMPTY_CHAR)
+            @nRows = nRows
+            @nCols = nCols
+            @exitCol = exitCol
+            @exitRow = exitRow
+            @labyrinth = Array.new(@nRows) {
+                Array.new(@nCols, @@EMPTY_CHAR)
             }
-            @monsters = Array.new(@nrows) {
-                Array.new(@ncols, nil)
+            @monsters = Array.new(@nRows) {
+                Array.new(@nCols, nil)
             }
-            @players = Array.new(@nrows) {
-                Array.new(@ncols, nil)
+            @players = Array.new(@nRows) {
+                Array.new(@nCols, nil)
             }
-            @labyrinth[exitRow][exitCol] = @@EXIT_CHAR;
+            @labyrinth[exitRow][exitCol] = @@EXIT_CHAR
         end
+
 
         def spreadPlayers (players)
         end
