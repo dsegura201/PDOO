@@ -107,16 +107,15 @@ module Irrgarten
             end
         end
 
-        ##############################################################
         def dir2Pos(row, col, direction)
             case direction
-                when Directions::UP
+                when Directions::UP # si fuera otro module haria module::class::UP
                     row -= 1
-                when Directions::DOWN
+                when Directions::DOWN # los :: son de ruby, el . de java(ver main)
                     row += 1
-                when Directions::RIGHT
+                when Directions::RIGHT # Irrgarten::Directions::RIGHT si otro module
                     col += 1
-                when Directions::LEFT
+                when Directions::LEFT # ojo! con el require
                     col -= 1
             end
             return [row, col]

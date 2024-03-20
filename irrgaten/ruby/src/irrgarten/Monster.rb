@@ -25,12 +25,10 @@ module Irrgarten
             @col = col
         end
 
-        ####################################
         def getRow
             @row
         end
 
-        ####################################
         def getCol
             @col
         end

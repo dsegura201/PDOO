@@ -18,32 +18,52 @@ module Irrgarten
             @monsters = Array.new
             @currentPlayerIndex = Dice.who_starts(nplayers)
             log = ""
-            #################################################################################
-            (0..nplayers).each do |i|
+            (0...nplayers).each do |i|
                 player = Player.new(i, Dice.random_intelligence, Dice.random_strength)
                 @players << player
             end
-            #################################################################################
             @currentPlayer = @players[@currentPlayerIndex]
-            @labyrinth = Labyrinth.new(10, 10, 2, 3)
-            configureLabyrinth()
+            @labyrinth = Labyrinth.new(12, 12, 2, 3)
+            configureLabyrinth
             @labyrinth.spreadPlayers(@players)
         end
 
-        def finished()
-            @labyrinth.haveAWinner;
+        def finished
+            @labyrinth.haveAWinner
         end
 
-        def nextStep (preferredDirection)
+        def nextStep(preferredDirection)
+            log = ""
+            dead = @currentPlayer.dead
+            if !dead
+                direction = actualDirection(preferredDirection)
+                if direction != preferredDirection
+                    logPlayerNoOrders
+                end
+                @monster = @labyrinth.putPlayer(direction, @currentPlayer)
+                if @monster.nil?
+                    logNoMonster
+                else
+                    winner = combat(@monster)
+                    manageReward(winner)
+                end
+            else
+                manageResurrection
+            end
+            endGame = finished
+            if !endGame
+                nextPlayer
+            end
+            endGame
         end
 
         def getGameState
             player = ""
             monster = ""
-            (0..@players.length).each do |i|
+            (0...@players.length).each do |i|
                 player += @players[i].to_s
             end
-            (0..@monsters.length).each do |i|
+            (0...@monsters.length).each do |i|
                 monster += @monsters[i].to_s
             end
             GameState.new(@labyrinth.toString, player, monster, @currentPlayerIndex,
@@ -51,6 +71,19 @@ module Irrgarten
         end
 
         def configureLabyrinth
+            @labyrinth.addBlock(Orientation::VERTICAL, 2, 2, 1)
+            @labyrinth.addBlock(Orientation::VERTICAL, 3, 1, 2)
+            @labyrinth.addBlock(Orientation::HORIZONTAL, 5, 0, 1)
+            @labyrinth.addBlock(Orientation::HORIZONTAL, 0, 4, 1)
+            monster1 = Monster.new("Monster1", Dice.randomIntelligence, Dice.randomStrength)
+            monster2 = Monster.new("Monster2", Dice.randomIntelligence, Dice.randomStrength)
+            monster3 = Monster.new("Monster3", Dice.randomIntelligence, Dice.randomStrength)
+            @monsters.add(monster1)
+            @monsters.add(monster2)
+            @monsters.add(monster3)
+            @labyrinth.addMonster(3, 6, monster1)
+            @labyrinth.addMonster(1, 1, monster2)
+            @labyrinth.addMonster(1, 5, monster3)
         end
 
         def nextPlayer
@@ -62,40 +95,74 @@ module Irrgarten
             @currentPlayer = @players[@currentPlayerIndex]
         end
 
-
         def actualDirection (preferredDirection)
+            currentRow = @currentPlayer.getRow
+            currentCol = @currentPlayer.getCol
+            validMoves = @labyrinth.validMoves(currentRow, currentCol)
+            output = @currentPlayer.move(preferredDirection, validMoves)
+            output
         end
 
         def combat (monster)
+            rounds = 0
+            winner = GameCharacter::PLAYER
+            playerAttack = @currentPlayer.attack
+            lose = monster.defend(playerAttack)
+            while !lose && (rounds < @@MAX_ROUNDS)
+                winner = GameCharacter::MONSTER
+                rounds += 1
+                monsterAttack = monster.attack
+                lose = @currentPlayer.defend(monsterAttack)
+                if !lose
+                    playerAttack = @currentPlayer.attack
+                    winner = GameCharacter::PLAYER
+                    lose = monster.defend(playerAttack)
+                end
+            end
+            logRounds(rounds, @@MAX_ROUNDS)
+            winner
         end
 
         def manageReward (winner)
+            if winner == GameCharacter::PLAYER
+                @currentPlayer.receiveReward
+                logPlayerWon
+            else
+                logMonsterWon
+            end
         end
 
-        def manageResurrection ()
+        def manageResurrection
+            resurrect = Dice.resurrectPlayer
+            if resurrect
+                @currentPlayer.resurrect
+                logResurrected
+            else
+                logPlayerSkipTurn
+            end
         end
 
-        def logPlayerWon ()
+        def logPlayerWon
             @log += "El jugador ha ganado la partida!\n"
         end
 
-        def logMonsterWon ()
+        def logMonsterWon
             @log += "El monstruo ha ganado la partida!\n"
         end
 
-        def logResurrected ()
+        def logResurrected
             @log += "El jugador ha resucitado!\n"
         end
 
-        def logPlayerSkipTurn ()
+        def logPlayerSkipTurn
             @log += "El jugador ha perdido el turno por estar muerto!\n"
         end
 
-        def logPlayerNoOrders ()
+        def logPlayerNoOrders
             @log += "El jugador no ha seguido las instrucciones del jugador humano!\n"
         end
 
-        def logNoMonster ()
+        def logNoMonster
             @log += "El jugador se ha movido a una celda vacia o ha sido posible moverse!\n"
         end
 
@@ -106,7 +173,7 @@ module Irrgarten
         ##cambiar orden
         private :configureLabyrinth,:nextPlayer,:actualDirection,
                          :combat,:manageReward,:manageResurrection,:logPlayerWon,
-                         :logMonsterWon,:logResurrected,:logPlayerSkipTurn,:logPlayerNoOrders,
-                         :logNoMonster,:log_rounds
+                         :logMonsterWon,:logResurrected,:logPlayerSkipTurn,
+                         :logPlayerNoOrders, :logNoMonster,:log_rounds
     end
 end

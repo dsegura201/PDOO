@@ -256,7 +256,7 @@ public class Player {
             lose = false;
         return lose;
     }
-
+    
     /**
      * @brief Calcula la energía defensiva del personaje.
      * @return Energía defensiva del personaje.
@@ -264,7 +264,7 @@ public class Player {
     private float defensiveEnergy () {
         return intelligence + sumShields(); 
     }
-
+ 
     /**
      * @brief Reinicia el contador de golpes consecutivos 
      * recibidos por el personaje.

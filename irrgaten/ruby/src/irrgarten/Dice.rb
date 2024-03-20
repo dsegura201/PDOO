@@ -17,23 +17,23 @@ module Irrgarten
         @@generator = Random.new
 
         def self.random_pos(max)
-            return @@generator.rand(max)
+            @@generator.rand(max)
         end
 
         def self.who_starts(n_players)
-            return @@generator.rand(n_players)
+            @@generator.rand(n_players)
         end
 
         def self.random_intelligence
-            return @@generator.rand * @@MAX_INTELLIGENCE
+            @@generator.rand * @@MAX_INTELLIGENCE
         end
 
         def self.random_strength
-            return @@generator.rand * @@MAX_STRENGTH
+            @@generator.rand * @@MAX_STRENGTH
         end
 
         def self.resurrect_player
-            return @@generator.rand < @@RESURRECT_PROB
+            @@generator.rand < @@RESURRECT_PROB
         end
 
         def self.weapons_reward
@@ -41,37 +41,37 @@ module Irrgarten
         end
 
         def self.shields_reward
-            return @@generator.rand(@@SHIELDS_REWARD + 1)
+            @@generator.rand(@@SHIELDS_REWARD + 1)
         end
 
         def self.health_reward
-            return @@generator.rand(@@HEALTH_REWARD + 1)
+            @@generator.rand(@@HEALTH_REWARD + 1)
         end
 
         def self.weapon_power
-            return @@generator.rand * @@MAX_ATTACK
+            @@generator.rand * @@MAX_ATTACK
         end
 
         def self.shield_power
-            return @@generator.rand * @@MAX_SHIELD
+            @@generator.rand * @@MAX_SHIELD
         end
 
         def self.uses_left
-            return @@generator.rand(@@MAX_USES + 1)
+            @@generator.rand(@@MAX_USES + 1)
         end
 
         def self.intensity (competence)
-            return @@generator.rand * competence
+            @@generator.rand * competence
         end
 
         def self.discard_element(uses_left)
             if uses_left == @@MAX_USES
-                return false
+                false
             elsif uses_left == 0
-                return true
+                true
             else
                 probability = 1.0 / uses_left
-                return @@generator.rand < probability
+                @@generator.rand < probability
             end
         end
     end

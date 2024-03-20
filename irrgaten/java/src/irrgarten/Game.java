@@ -35,7 +35,7 @@ public class Game {
         configureLabyrinth();
         labyrinth.spreadPlayers(players);
     }
-
+ 
     /**
      * Comprueba si el juego ha terminado.
      * 
@@ -99,11 +99,11 @@ public class Game {
                 Dice.randomStrength());
         monsters.add(monster1);
         monsters.add(monster2);
-        monsters.add(monster2);
+        monsters.add(monster3);
         labyrinth.addMonster(3, 6, monster1);
         labyrinth.addMonster(1, 1, monster2);
         labyrinth.addMonster(1, 5, monster3);
-    }
+    } 
 
     /**
      * Cambia al siguiente jugador.

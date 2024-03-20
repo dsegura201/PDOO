@@ -6,7 +6,6 @@ require_relative 'Shield'
 
 module Irrgarten
     class Player
-
         @@MAX_WEAPONS = 2
         @@MAX_SHIELDS = 3
         @@INITIAL_HEALTH = 10
@@ -23,7 +22,7 @@ module Irrgarten
             @health = @@INITIAL_HEALTH
         end
 
-        def resurrect()
+        def resurrect
             @health = @@INITIAL_HEALTH
             @shields = Array.new
             @weapons = Array.new
@@ -35,14 +34,23 @@ module Irrgarten
             @col = col
         end
 
-        def dead()
+        def dead
             @health <= 0
         end
 
         def move(direction, validMoves)
+            size = validMoves.size
+            ##########################contains##########################
+            contained = validMoves.include?(direction)
+            if size > 0 && !contained
+                firstElement = validMoves[0]
+                firstElement
+            else
+                direction
+            end
         end
 
-        def attack()
+        def attack
             @strength + sumWeapons
         end
 
@@ -55,7 +63,19 @@ module Irrgarten
             @intelligence + sumShields
         end
 
-        def receiveReward(r)
+        def receiveReward
+            wReward = Dice.weaponsReward
+            sReward = Dice.shieldsReward
+            (0...wReward).each do |i|
+                wnew = newWeapon
+                receiveWeapon(wnew)
+            end
+            (0...sReward).each do |i|
+                snew = newShield
+                receiveShields(snew)
+            end
+            extraHealth = Dice.healthReward
+            @health += extraHealth
         end
 
         def to_string
@@ -79,40 +99,73 @@ module Irrgarten
         end
 
         def receiveWeapon(w)
+            (0...@weapons.size).each do |i|
+                wi = @weapons[i]
+                discard = wi.discard
+                if discard
+                    @weapons.remove(wi)
+                end
+            end
+            size = @weapons.size
+            if size < @@MAX_WEAPONS
+                @weapons << w
+            end
         end
 
         def receiveShields(s)
+            (0...@shields.size).each do |i|
+                si = @weapons[i]
+                discard = si.discard
+                if discard
+                    @shields.remove(si)
+                end
+            end
+            size = @shields.size
+            if size < @@MAX_SHIELDS
+                @shields << s
+            end
         end
 
-        ###################################################################
         def newWeapon
-            Weapon.new(Dice.weaponPower(), Dice.usesLeft())
+            Weapon.new(Dice.weaponPower, Dice.usesLeft)
         end
 
-        ###################################################################
         def newShield
-            Shield.new(Dice.shieldPower(), Dice.usesLeft())
+            Shield.new(Dice.shieldPower, Dice.usesLeft)
         end
 
-        ###################################################################
         def sumWeapons
             sum = 0
-            (0..@weapons.length).each do |i|
+            (0...@weapons.length).each do |i|
                 sum += @weapons[i].attack
             end
             return sum;
         end
 
-        ###################################################################
         def sumShields
             sum = 0
-            (0..@shields.length).each do |i|
+            (0...@shields.length).each do |i|
                 sum += @shields[i].protect
             end
             return sum;
         end
 
         def managehit(receivedAttack)
+            defense = defensiveEnergy
+            if defense < receivedAttack
+                getWounded
+                inConquested
+            else
+                resetHits
+            end
+            lose;
+            if @consecutiveHITS == @@HITS2LOSE || dead
+                resetHits
+                lose = true
+            else
+                lose = false
+            end
+            lose
         end
 
         def resetHits
@@ -130,7 +183,7 @@ module Irrgarten
         attr_writer :col,:row,:number
 
         ##cambiar orden
-        private :receiveWeapon,:receiveShields,:newWeapon,:newShield, :sumWeapons,:sumShields,:managehit,
-        :resetHits,:getWounded,:inConquested
+        private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
+        :sumWeapons,:sumShields,:managehit,:resetHits,:getWounded,:inConquested
     end
 end
