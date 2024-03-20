@@ -89,7 +89,21 @@ public class Game {
      * Configura el laberinto para el juego.
      */
     private void configureLabyrinth() {
-        throw new UnsupportedOperationException();
+        labyrinth.addBlock(Orientation.VERTICAL, 1, 2, 3);
+        labyrinth.addBlock(Orientation.HORIZONTAL, 5, 1, 3);
+        labyrinth.addBlock(Orientation.VERTICAL, 1, 7, 2);
+        
+        Monster monster1 = new Monster("Monster1", Dice.randomIntelligence(), 
+        Dice.randomStrength());
+        Monster monster2 = new Monster("Monster2", Dice.randomIntelligence(), 
+        Dice.randomStrength());
+        
+        monsters.add(monster1);
+        monsters.add(monster2);
+
+
+        labyrinth.addMonster(2, 2, monster1);
+        labyrinth.addMonster(4, 6, monster2);
     }
 
     /**
