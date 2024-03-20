@@ -7,21 +7,20 @@ import java.util.ArrayList;
  * @brief Clase que representa un jugador en el juego.
  */
 public class Player {
-   
-    private static final int MAX_WEAPONS = 2; /**< Máximo número de armas que puede tener el jugador. */
-    private static final int MAX_SHIELDS = 3; /**< Máximo número de escudos que puede tener el jugador. */
-    private static final int INITIAL_HEALTH = 10; /**< Salud inicial del jugador. */
-    private static final int HITS2LOSE = 3; /**< Número de golpes consecutivos para perder el juego. */
-    private String name; /**< Nombre del jugador. */
-    private char number; /**< Número de identificación del jugador. */
-    private float intelligence; /**< Inteligencia del jugador. */
-    private float strength; /**< Fuerza del jugador. */
-    private float health; /**< Salud actual del jugador. */
-    private int row; /**< Fila en la que se encuentra el jugador. */
-    private int col; /**< Columna en la que se encuentra el jugador. */
-    private int consecutiveHITS = 0; /**< Golpes consecutivos recibidos por el jugador. */
-    private ArrayList<Shield> shields; /**< Lista de escudos del jugador. */
-    private ArrayList<Weapon> weapons; /**< Lista de armas del jugador. */
+    private static final int MAX_WEAPONS = 2; /// < Máximo número de armas que puede tener el jugador. 
+    private static final int MAX_SHIELDS = 3; /// < Máximo número de escudos que puede tener el jugador.
+    private static final int INITIAL_HEALTH = 10; /// < Salud inicial del jugador. 
+    private static final int HITS2LOSE = 3; /// < Número de golpes consecutivos para perder el juego. 
+    private String name; /// < Nombre del jugador. 
+    private char number; /// < Número de identificación del jugador. 
+    private float intelligence; /// < Inteligencia del jugador. 
+    private float strength; /// < Fuerza del jugador.
+    private float health; /// < Salud actual del jugador. 
+    private int row; /// < Fila en la que se encuentra el jugador. 
+    private int col; /// < Columna en la que se encuentra el jugador. 
+    private int consecutiveHITS = 0; /// < Golpes consecutivos recibidos por el jugador. 
+    private ArrayList<Shield> shields; /// < Lista de escudos del jugador. 
+    private ArrayList<Weapon> weapons; /// < Lista de armas del jugador. 
  
     /**
      * @brief Constructor de la clase Player.

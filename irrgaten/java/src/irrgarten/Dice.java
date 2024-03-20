@@ -7,22 +7,20 @@ import java.util.Random;
  * Clase que simula un dado para generar valores aleatorios en el juego.
  */
 public class Dice {
-      
-    // Atributos de la clase Dice
-    private static final int MAX_USES = 5; /**< Número máximo de usos */
-    private static final float MAX_INTELLIGENCE = 10.0f; /**< Valor máximo de inteligencia */
-    private static final float MAX_STRENGTH = 10.0f; /**< Valor máximo de fuerza */
-    private static final float RESURRECT_PROB = 0.3f; /**< Probabilidad de resurrección */
-    private static final int WEAPONS_REWARD = 2; /**< Recompensa máxima de armas */
-    private static final int SHIELDS_REWARD = 3; /**< Recompensa máxima de escudos */
-    private static final int HEALTH_REWARD = 5; /**< Recompensa máxima de salud */
-    private static final int MAX_ATTACK = 3; /**< Máxima potencia de ataque */
-    private static final int MAX_SHIELD = 2; /**< Máxima potencia de escudo */
-
-    private static Random generator = new Random(); /**< Generador de números aleatorios */
+    private static final int MAX_USES = 5; /// < Número máximo de usos
+    private static final float MAX_INTELLIGENCE = 10.0f; /// < Valor máximo de inteligencia
+    private static final float MAX_STRENGTH = 10.0f; /// < Valor máximo de fuerza
+    private static final float RESURRECT_PROB = 0.3f; /// < Probabilidad de resurrección
+    private static final int WEAPONS_REWARD = 2; /// < Recompensa máxima de armas
+    private static final int SHIELDS_REWARD = 3; /// < Recompensa máxima de escudos
+    private static final int HEALTH_REWARD = 5; /// < Recompensa máxima de salud
+    private static final int MAX_ATTACK = 3; /// < Máxima potencia de ataque
+    private static final int MAX_SHIELD = 2; /// < Máxima potencia de escudo
+    private static Random generator = new Random(); /// < Generador de números aleatorios
 
     /**
      * Método para generar un número aleatorio entre 0 y max (exclusivo).
+     * 
      * @param max Valor máximo (exclusivo) del número aleatorio.
      * @return El número aleatorio generado.
      */
@@ -32,6 +30,7 @@ public class Dice {
 
     /**
      * Método para determinar qué jugador comienza la partida.
+     * 
      * @param nplayers Número de jugadores en la partida.
      * @return El índice del jugador que comienza.
      */
@@ -41,6 +40,7 @@ public class Dice {
 
     /**
      * Método para generar un valor aleatorio de inteligencia.
+     * 
      * @return Valor aleatorio de inteligencia.
      */
     public static float randomIntelligence() {
@@ -49,6 +49,7 @@ public class Dice {
 
     /**
      * Método para generar un valor aleatorio de fuerza.
+     * 
      * @return Valor aleatorio de fuerza.
      */
     public static float randomStrength() {
@@ -57,16 +58,18 @@ public class Dice {
 
     /**
      * Método para determinar si un jugador debe ser resucitado.
-     * @return Verdadero si el jugador debe ser resucitado, 
-     * falso en caso contrario.
+     * 
+     * @return Verdadero si el jugador debe ser resucitado,
+     *         falso en caso contrario.
      */
     public static boolean resurrectPlayer() {
         return generator.nextFloat() < RESURRECT_PROB;
     }
 
     /**
-     * Método para determinar la cantidad de armas que 
+     * Método para determinar la cantidad de armas que
      * recibe el jugador como recompensa.
+     * 
      * @return La cantidad de armas recibidas.
      */
     public static int weaponsReward() {
@@ -74,8 +77,9 @@ public class Dice {
     }
 
     /**
-     * Método para determinar la cantidad de escudos que 
+     * Método para determinar la cantidad de escudos que
      * recibe el jugador como recompensa.
+     * 
      * @return La cantidad de escudos recibidos.
      */
     public static int shieldsReward() {
@@ -83,16 +87,18 @@ public class Dice {
     }
 
     /**
-     * Método para determinar la cantidad de salud que recibe 
+     * Método para determinar la cantidad de salud que recibe
      * el jugador como recompensa.
+     * 
      * @return La cantidad de salud recibida.
      */
     public static int healthReward() {
         return generator.nextInt(HEALTH_REWARD + 1);
     }
-    
+
     /**
      * Método para generar un valor aleatorio de la potencia de un arma.
+     * 
      * @return Valor aleatorio de la potencia del arma.
      */
     public static float weaponPower() {
@@ -101,6 +107,7 @@ public class Dice {
 
     /**
      * Método para generar un valor aleatorio de la potencia de un escudo.
+     * 
      * @return Valor aleatorio de la potencia del escudo.
      */
     public static float shieldPower() {
@@ -109,6 +116,7 @@ public class Dice {
 
     /**
      * Método para determinar el número de usos restantes de un arma o escudo.
+     * 
      * @return El número de usos restantes.
      */
     public static int usesLeft() {
@@ -117,27 +125,29 @@ public class Dice {
 
     /**
      * Método que devuelve la cantidad de competencia aplicada.
+     * 
      * @param competence Número de competencia.
      * @return valor aleatorio entre [0, competence[
      */
-    public static float intensity (float competence) {
-        return generator.nextFloat() * competence; 
+    public static float intensity(float competence) {
+        return generator.nextFloat() * competence;
     }
 
     /**
      * Método para determinar si un arma o escudo debe ser descartado.
+     * 
      * @param usesLeft Número de usos restantes del arma o escudo.
-     * @return Verdadero si el arma o escudo debe ser descartado, 
-     * falso en caso contrario.
+     * @return Verdadero si el arma o escudo debe ser descartado,
+     *         falso en caso contrario.
      */
     public static boolean discardElement(int usesLeft) {
-        if (usesLeft == MAX_USES) 
-             return false;
-        else if (usesLeft == 0) 
-             return true;
-        else { 
-             float probability = 1.0f / usesLeft;
-             return generator.nextFloat() < probability;
+        if (usesLeft == MAX_USES)
+            return false;
+        else if (usesLeft == 0)
+            return true;
+        else {
+            float probability = 1.0f / usesLeft;
+            return generator.nextFloat() < probability;
         }
     }
 }

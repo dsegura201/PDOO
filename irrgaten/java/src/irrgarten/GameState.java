@@ -5,14 +5,12 @@ package irrgarten;
  * Clase que representa el estado del juego.
  */
 public class GameState {
-      
-    // Atributos de la clase GameState
-    private String labyrinth;       /**< Estado del laberinto */
-    private String players;         /**< Estado de los jugadores */
-    private String monsters;        /**< Estado de los monstruos */
-    private int currentPlayer;      /**< Índice del jugador actual */
-    private boolean winner;         /**< Indicador de si hay un ganador */
-    private String log;             /**< Registro de eventos */
+    private String labyrinth;       /// < Estado del laberinto 
+    private String players;         /// < Estado de los jugadores 
+    private String monsters;        /// < Estado de los monstruos 
+    private int currentPlayer;      /// < Índice del jugador actual 
+    private boolean winner;         /// < Indicador de si hay un ganador 
+    private String log;             /// < Registro de eventos 
  
     /**
      * Constructor de la clase GameState.

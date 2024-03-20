@@ -7,21 +7,20 @@ import java.util.ArrayList;
  * @brief Clase que representa un laberinto con jugadores y monstruos.
  */
 public class Labyrinth {
-     
-    private static final char BLOCK_CHAR = 'X'; /**< Carácter para representar un bloque. */
-    private static final char EMPTY_CHAR = '-'; /**< Carácter para representar una casilla vacía. */
-    private static final char MONSTER_CHAR = 'M'; /**< Carácter para representar un monstruo. */
-    private static final char COMBAT_CHAR = 'C'; /**< Carácter para representar una casilla de combate. */
-    private static final char EXIT_CHAR = 'E'; /**< Carácter para representar la salida del laberinto. */
-    private static final int ROW = 0; /**< Índice para la fila en la matriz. */
-    private static final int COL = 1; /**< Índice para la columna en la matriz. */ 
-    private int nRows; /**< Número de filas del laberinto. */
-    private int nCols; /**< Número de columnas del laberinto. */
-    private int exitRow; /**< Fila de la salida del laberinto. */
-    private int exitCol; /**< Columna de la salida del laberinto. */
-    private Monster[][] monsters; /**< Matriz para almacenar monstruos en el laberinto. */
-    private Player[][] players; /**< Matriz para almacenar jugadores en el laberinto. */
-    private char[][] labyrinth; /**< Matriz que representa el laberinto. */
+    private static final char BLOCK_CHAR = 'X'; /// < Carácter para representar un bloque. 
+    private static final char EMPTY_CHAR = '-'; /// < Carácter para representar una casilla vacía. 
+    private static final char MONSTER_CHAR = 'M'; /// < Carácter para representar un monstruo. 
+    private static final char COMBAT_CHAR = 'C'; /// < Carácter para representar una casilla de combate. 
+    private static final char EXIT_CHAR = 'E'; /// < Carácter para representar la salida del laberinto. 
+    private static final int ROW = 0; /// < Índice para la fila en la matriz. 
+    private static final int COL = 1; /// < Índice para la columna en la matriz. 
+    private int nRows; /// < Número de filas del laberinto. 
+    private int nCols; /// < Número de columnas del laberinto. 
+    private int exitRow; /// < Fila de la salida del laberinto.
+    private int exitCol; /// < Columna de la salida del laberinto. 
+    private Monster[][] monsters; /// < Matriz para almacenar monstruos en el laberinto. 
+    private Player[][] players; /// < Matriz para almacenar jugadores en el laberinto. 
+    private char[][] labyrinth; /// < Matriz que representa el laberinto. 
 
     /**
      * @brief Constructor de la clase Labyrinth.

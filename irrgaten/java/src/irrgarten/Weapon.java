@@ -5,10 +5,8 @@ package irrgarten;
  * Clase que representa un arma en el juego.
  */
 public class Weapon {
-    
-    // Atributos de la clase Weapon
-    private float power; /**< Potencia del arma */
-    private int uses;    /**< Usos restantes del arma */
+    private float power; /// < Potencia del arma 
+    private int uses;    /// < Usos restantes del arma 
 
     /**
      * Constructor de la clase Weapon.

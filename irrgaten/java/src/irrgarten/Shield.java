@@ -5,9 +5,8 @@ package irrgarten;
  * Clase que representa un escudo en el juego.
  */
 public class Shield {
-    
-    private float protection; /**< Nivel de protección del escudo */
-    private int uses;         /**< Usos restantes del escudo */
+    private float protection; /// < Nivel de protección del escudo 
+    private int uses;         /// < Usos restantes del escudo 
 
     /**
      * Constructor de la clase Shield.

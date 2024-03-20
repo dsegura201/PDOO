@@ -5,14 +5,13 @@ package irrgarten;
  * @brief Clase que representa un monstruo en el juego.
  */
 public class Monster {
- 
-    private static final int INITIAL_HEALTH = 5; /**< Salud inicial del monstruo. */
-    private String name; /**< Nombre del monstruo. */
-    private float intelligence; /**< Inteligencia del monstruo. */
-    private float strength; /**< Fuerza del monstruo. */
-    private float health; /**< Salud actual del monstruo. */
-    private int row; /**< Fila en la que se encuentra el monstruo. */
-    private int col; /**< Columna en la que se encuentra el monstruo. */
+    private static final int INITIAL_HEALTH = 5; /// < Salud inicial del monstruo. 
+    private String name; /// < Nombre del monstruo. 
+    private float intelligence; /// < Inteligencia del monstruo. 
+    private float strength; /// < Fuerza del monstruo. 
+    private float health; /// < Salud actual del monstruo. 
+    private int row; /// < Fila en la que se encuentra el monstruo. 
+    private int col; /// < Columna en la que se encuentra el monstruo. 
  
     /**
      * @brief Constructor de la clase Monster.
