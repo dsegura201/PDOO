@@ -36,7 +36,7 @@ module Irrgarten
 
         def haveAWinner
             winner = false
-            if @players[@exitRow][@exitCol] != nill
+            if @players[@exitRow][@exitCol] != nil
                 winner = true
             end
             winner
@@ -44,8 +44,8 @@ module Irrgarten
 
         def toString
             str = ""
-            (0...@nrows).each do |i|
-                (0...@ncols).each do |j|
+            (0...@nRows).each do |i|
+                (0...@nCols).each do |j|
                     str += @labyrinth[i][j]
                     str += " "
                 end
