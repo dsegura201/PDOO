@@ -19,7 +19,7 @@ public class Game {
     /**
      * Constructor de la clase Game.
      * @param nplayers Número de jugadores en el juego.
-     */
+     */ 
     public Game (int nplayers) {
         players = new ArrayList<>();
         monsters = new ArrayList<>();

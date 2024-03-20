@@ -20,41 +20,41 @@ module Irrgarten
             @health = INITIAL_HEALTH
         end
 
-        def resurrect() 
+        def resurrect()
             @health = @@INITIAL_HEALTH
             @shields = Array.new
             @weapons = Array.new
             @consecutiveHITS = 0
-        end 
+        end
 
-        def setPos(row, col) 
+        def setPos(row, col)
             @row = row
             @col = col
         end
-    
-        def dead() 
+
+        def dead()
             @health <= 0
         end
-    
-        def move(direction, validMoves) 
+
+        def move(direction, validMoves)
         end
-    
-        def attack() 
+
+        def attack()
             @strength + sumWeapons
         end
-        
-        def defend(receivedAttack) 
+
+        def defend(receivedAttack)
             manageHit(receivedAttack)
         end
-        
-        def receiveReward(r) 
+
+        def receiveReward(r)
         end
-        
+
         def to_string
             str = ""
-            str += "Intelligence: #{@intelligence}, "
-            str += "Strength: #{@strength}, "
-            str += "Health: #{@health}, "
+            str += "Inteligencia: #{@intelligence}, "
+            str += "Fuerza: #{@strength}, "
+            str += "Salud: #{@health}, "
             weapons = ""
             shields = ""
             (0..@weapons.length).each do |i|
@@ -65,25 +65,25 @@ module Irrgarten
             end
             str += "Weapons: #{weapons}, "
             str += "Shields: #{shields}\n"
-            return str
+            str
         end
-          
-        def receiveWeapon(w) 
+
+        def receiveWeapon(w)
         end
-        
-        def receiveShields(s) 
+
+        def receiveShields(s)
         end
-    
+
         ###################################################################
         def newWeapon
             Weapon.new(Dice.weaponPower(), Dice.usesLeft())
         end
-     
+
         ###################################################################
-        def Shield newShield() 
+        def Shield newShield()
             Shield.new(Dice.shieldPower(), Dice.usesLeft())
         end
-    
+
         ###################################################################
         def sumWeapons
             sum = 0
@@ -92,7 +92,7 @@ module Irrgarten
             end
             return sum;
         end
-    
+
         ###################################################################
         def sumShields
             sum = 0
@@ -101,26 +101,26 @@ module Irrgarten
             end
             return sum;
         end
-    
-        def managehit(receivedAttack) 
+
+        def managehit(receivedAttack)
         end
-    
+
         def resetHits
             @consecutivehits=0
         end
-    
+
         def getWounded
             @health-=1
         end
-    
+
         def inConquested
             @consecutivehits+=1
         end
 
         attr_writer :col,:row,:number
-       
+
         ##cambiar orden
-        private :receiveWeapon,:receiveShields,:newWeapon,:newShield, :sumWeapons,:sumShields,:managehit, 
+        private :receiveWeapon,:receiveShields,:newWeapon,:newShield, :sumWeapons,:sumShields,:managehit,
         :resetHits,:getWounded,:inConquested
     end
 end

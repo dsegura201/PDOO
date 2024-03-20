@@ -12,33 +12,38 @@ module Irrgarten
             log = ""
             #################################################################################
             (0..nplayers).each do |i|
-                player = Player.new(i, Dice.randomintelligence, Dice.randomstrength)  
+                player = Player.new(i, Dice.randomintelligence, Dice.randomstrength)
                 @players << player
             end
+            #################################################################################
+            @currentPlayer = @players[@currentPlayerIndex]
+            @labyrinth = Labyrinth.new(10, 10, 2, 3)
+            configureLabyrinth()
+            @labyrinth.spreadPlayers(@players)
         end
 
-        def finished() 
+        def finished()
             @labyrinth.haveAWinner;
         end
-    
-        def nextStep (preferredDirection) 
+
+        def nextStep (preferredDirection)
         end
-    
-        def getGameState 
+
+        def getGameState
             player = ""
             monster = ""
             (0..@players.length).each do |i|
                 player += @players[i].to_s
             (0..@monsters.length).each do |i|
                 monster += @monsters[i].to_s
-            GameState.new(@labyrinth.toString, player, monster, @currentPlayerIndex, 
+            GameState.new(@labyrinth.toString, player, monster, @currentPlayerIndex,
             @labyrinth.haveAWinner, @log)
         end
-    
-        def configureLabyrinth 
+
+        def configureLabyrinth
         end
-    
-        def nextPlayer 
+
+        def nextPlayer
             if @currentPlayerIndex == @players.size-1
                 @currentPlayerIndex = 0
             else
@@ -46,47 +51,47 @@ module Irrgarten
             end
             @currentPlayer = @players[@currentPlayerIndex]
         end
-    
-        def actualDirection (preferredDirection) 
+
+        def actualDirection (preferredDirection)
         end
-    
-        def combat (monster) 
+
+        def combat (monster)
         end
-    
-        def manageReward (winner) 
+
+        def manageReward (winner)
         end
-    
-        def manageResurrection () 
+
+        def manageResurrection ()
         end
-    
-        def logPlayerWon () 
+
+        def logPlayerWon ()
             @log += "El jugador ha ganado la partida!\n"
         end
-    
-        def logMonsterWon () 
+
+        def logMonsterWon ()
             @log += "El monstruo ha ganado la partida!\n"
         end
-    
-        def logResurrected () 
+
+        def logResurrected ()
             @log += "El jugador ha resucitado!\n"
         end
-    
-        def logPlayerSkipTurn () 
+
+        def logPlayerSkipTurn ()
             @log += "El jugador ha perdido el turno por estar muerto!\n"
         end
-    
-        def logPlayerNoOrders () 
+
+        def logPlayerNoOrders ()
             @log += "El jugador no ha seguido las instrucciones del jugador humano!\n"
         end
-    
-        def logNoMonster () 
+
+        def logNoMonster ()
             @log += "El jugador se ha movido a una celda vacia o ha sido posible moverse!\n"
         end
-    
+
         def log_rounds(rounds, max)
             @log += "Se han producido un total de #{rounds} de un máximo de #{max} rondas\n"
-        end 
-        
+        end
+
         ##cambiar orden
         private :configureLabyrinth,:nextPlayer,:actualDirection,
                          :combat,:manageReward,:manageResurrection,:logPlayerWon,

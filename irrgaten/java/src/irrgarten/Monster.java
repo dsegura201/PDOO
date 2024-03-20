@@ -13,7 +13,7 @@ public class Monster {
     private float health; /**< Salud actual del monstruo. */
     private int row; /**< Fila en la que se encuentra el monstruo. */
     private int col; /**< Columna en la que se encuentra el monstruo. */
-
+ 
     /**
      * @brief Constructor de la clase Monster.
      * @param name Nombre del monstruo.

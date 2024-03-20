@@ -16,22 +16,22 @@ module Irrgarten
             @nCols = nCols;
             @exitCol = exitCol;
             @exitRow = exitRow;
-            @labyrinth = Array.new(@nrows) { 
-                Array.new(@ncols, @@EMPTY_CHAR) 
+            @labyrinth = Array.new(@nrows) {
+                Array.new(@ncols, @@EMPTY_CHAR)
             }
-            @monsters = Array.new(@nrows) { 
-                Array.new(@ncols, nil) 
+            @monsters = Array.new(@nrows) {
+                Array.new(@ncols, nil)
             }
-            @players = Array.new(@nrows) { 
-                Array.new(@ncols, nil) 
+            @players = Array.new(@nrows) {
+                Array.new(@ncols, nil)
             }
             @labyrinth[exitRow][exitCol] = @@EXIT_CHAR;
         end
-        
-        def spreadPlayers (players) 
+
+        def spreadPlayers (players)
         end
 
-        def haveAWinner 
+        def haveAWinner
             winner = false
             if @players[@exitRow][@exitCol] != nill
                 winner = true
@@ -39,7 +39,7 @@ module Irrgarten
             winner
         end
 
-        def toString 
+        def toString
             str = ""
             (0...@nrows).each do |i|
                 (0...@ncols).each do |j|
@@ -51,7 +51,7 @@ module Irrgarten
             str
         end
 
-        def addMonster (row, col, monster) 
+        def addMonster (row, col, monster)
             if posOK(row, col)
                 if @labyrinth[row][col] == @@EMPTY_CHAR
                     @labyrinth[row][col] = @@MONSTER_CHAR
@@ -61,40 +61,40 @@ module Irrgarten
             end
         end
 
-        def putPlayer (direction, player) 
+        def putPlayer (direction, player)
         end
 
-        def addBlock (orientation, startRow, startCol, length) 
+        def addBlock (orientation, startRow, startCol, length)
         end
 
-        def validMoves (row, col) 
+        def validMoves (row, col)
         end
 
-        def posOK (row, col) 
+        def posOK (row, col)
             (row >= 0 && row < @nRows) && (col >= 0 && col < @nCols)
         end
 
-        def emptyPos (row, col) 
+        def emptyPos (row, col)
             posOK(row, col) && @labyrinth[row][col] == @@EMPTY_CHAR
         end
 
-        def monsterPos (row, col) 
+        def monsterPos (row, col)
             posOK(row, col) && @labyrinth[row][col] == @@MONSTER_CHAR
         end
 
-        def exitPos (row, col) 
+        def exitPos (row, col)
             posOK(row, col) && @labyrinth[row][col] == @@EXIT_CHAR
         end
 
-        def combatPos (row, col) 
+        def combatPos (row, col)
             return posOK(row, col) && labyrinth[row][col] == @@COMBAT_CHAR
         end
 
-        def canStepOn (row, col) 
+        def canStepOn (row, col)
             return posOK(row, col) && emptyPos(row, col) || monsterPos(row, col) || exitPos(row, col)
         end
 
-        def updateOldPos (row, col) 
+        def updateOldPos (row, col)
             if posOK(row, col)
                 if combatPos(row, col)
                     @labyrinth[row][col] = @@MONSTER_CHAR
@@ -119,7 +119,7 @@ module Irrgarten
             return [row, col]
         end
 
-        def randomEmptyPos 
+        def randomEmptyPos
             begin
                 row = Dice.randomPos(@nrows)
                 col = Dice.randomPos(@ncols)
@@ -127,7 +127,7 @@ module Irrgarten
             [row, col]
         end
 
-        def putPlayer2D (oldRow, oldCol, row, col, player) 
+        def putPlayer2D (oldRow, oldCol, row, col, player)
         end
 
         ##cambiar orden

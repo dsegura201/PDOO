@@ -41,7 +41,7 @@ public class Labyrinth {
         monsters = new Monster[nRows][nCols];
         players = new Player[nRows][nCols];
         for (int i = 0; i < nRows; i++)
-            for (int j = 0; j++ < nCols; j++)
+            for (int j = 0; j < nCols; j++)
                 labyrinth[i][j] = EMPTY_CHAR;
         labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
