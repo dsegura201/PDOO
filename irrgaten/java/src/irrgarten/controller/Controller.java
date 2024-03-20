@@ -5,9 +5,7 @@ import irrgarten.Directions;
 import irrgarten.Game;
 import irrgarten.UI.TextUI;
 
-
 public class Controller {
-    
     private Game game;
     private TextUI view;
     
@@ -23,7 +21,7 @@ public class Controller {
             Directions direction = view.nextMove(); 
             endOfGame = game.nextStep(direction);
         }
-      view.showGame(game.getGameState());        
+        view.showGame(game.getGameState());
+        System.out.println("Ganador: " + game.getGameState().getCurrentPlayer());       
     }
-    
 }
