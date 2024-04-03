@@ -159,7 +159,7 @@ module Irrgarten
             else
                 resetHits
             end
-            lose;
+            lose
             if @consecutiveHITS == @@HITS2LOSE || dead
                 resetHits
                 lose = true
