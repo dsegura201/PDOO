@@ -6,10 +6,10 @@ module Irrgarten
         @@INITIAL_HEALTH = 5
 
         def initialize(name, intelligence, strength)
-            @name = name;
-            @intelligence = intelligence;
-            @strength = strength;
-            @health = @@INITIAL_HEALTH;
+            @name = name
+            @intelligence = intelligence
+            @strength = strength
+            @health = @@INITIAL_HEALTH
         end
 
         def dead
@@ -17,7 +17,7 @@ module Irrgarten
         end
 
         def attack
-            Dice.intensity(@strength);
+            Dice.intensity(@strength)
         end
 
         def setPos (row, col)
@@ -55,7 +55,7 @@ module Irrgarten
                     isDead = dead
                 end
             end
-            isDead;
+            isDead
         end
     end
 end

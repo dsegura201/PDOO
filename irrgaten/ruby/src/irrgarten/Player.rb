@@ -10,12 +10,12 @@ module Irrgarten
         @@MAX_SHIELDS = 3
         @@INITIAL_HEALTH = 10
         @@HITS2LOSE = 3
-        @consecutiveHITS = 0;
+        @consecutiveHITS = 0
 
         def initialize (number, intelligence, strength)
             @number = number
             @intelligence = intelligence
-            @strength = strength;
+            @strength = strength
             @name = "Player ##{number}"
             @shields = Array.new
             @weapons = Array.new
@@ -140,7 +140,7 @@ module Irrgarten
             (0...@weapons.length).each do |i|
                 sum += @weapons[i].attack
             end
-            return sum;
+            return sum
         end
 
         def sumShields
@@ -148,7 +148,7 @@ module Irrgarten
             (0...@shields.length).each do |i|
                 sum += @shields[i].protect
             end
-            return sum;
+            return sum
         end
 
         def managehit(receivedAttack)
