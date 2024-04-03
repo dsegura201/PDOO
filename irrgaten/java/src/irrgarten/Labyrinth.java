@@ -50,8 +50,8 @@ public class Labyrinth {
     public void spreadPlayers(ArrayList<Player> players){
         for (int i=0; i<players.size(); i++){
             Player p = players.get(i);
-            int[] pos = this.randomEmptyPos();
-            this.putPlayer2D(-1, -1, pos[ROW], pos[COL], p);
+            int[] pos = randomEmptyPos();
+            putPlayer2D(-1, -1, pos[ROW], pos[COL], p);
         }
     }   
 
@@ -295,15 +295,15 @@ public class Labyrinth {
      */
     private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){
         Monster output = null;
-        if (this.canStepOn(row, col)){
-            if (this.posOK(oldRow, oldCol)){
+        if (canStepOn(row, col)){
+            if (posOK(oldRow, oldCol)){
                 Player p = players[oldRow][oldCol];
                 if (p == player){
-                    this.updateOldPos(oldRow, oldCol);
+                    updateOldPos(oldRow, oldCol);
                     players[oldRow][oldCol] = null;
                 }
             }
-            boolean monsterPos = this.monsterPos(row, col);
+            boolean monsterPos = monsterPos(row, col);
             if (monsterPos){
                 labyrinth[row][col] = COMBAT_CHAR;
                 output = monsters[row][col];

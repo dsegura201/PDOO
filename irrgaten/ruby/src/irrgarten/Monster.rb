@@ -20,7 +20,7 @@ module Irrgarten
             Dice.intensity(@strength);
         end
 
-        def setPos
+        def setPos (row, col)
             @row = row
             @col = col
         end

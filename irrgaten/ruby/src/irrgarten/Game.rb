@@ -75,12 +75,12 @@ module Irrgarten
             @labyrinth.addBlock(Orientation::VERTICAL, 3, 1, 2)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 5, 0, 1)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 0, 4, 1)
-            monster1 = Monster.new("Monster1", Dice.randomIntelligence, Dice.randomStrength)
-            monster2 = Monster.new("Monster2", Dice.randomIntelligence, Dice.randomStrength)
-            monster3 = Monster.new("Monster3", Dice.randomIntelligence, Dice.randomStrength)
-            @monsters.add(monster1)
-            @monsters.add(monster2)
-            @monsters.add(monster3)
+            monster1 = Monster.new("Monster1", Dice.random_intelligence, Dice.random_strength)
+            monster2 = Monster.new("Monster2", Dice.random_intelligence, Dice.random_strength)
+            monster3 = Monster.new("Monster3", Dice.random_intelligence, Dice.random_strength)
+            @monsters << monster1
+            @monsters << monster2
+            @monsters << monster3
             @labyrinth.addMonster(3, 6, monster1)
             @labyrinth.addMonster(1, 1, monster2)
             @labyrinth.addMonster(1, 5, monster3)

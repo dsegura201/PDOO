@@ -75,7 +75,8 @@ module Irrgarten
                 receiveShields(snew)
             end
             extraHealth = Dice.healthReward
-            @health += extraHealth
+            #############################################################
+            @health += extraHealth # en ruby no hay ++
         end
 
         def to_string
