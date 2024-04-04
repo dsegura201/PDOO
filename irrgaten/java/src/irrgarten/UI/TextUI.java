@@ -47,6 +47,7 @@ public class TextUI {
 
     public void showGame(GameState gameState) {
         System.out.println(gameState.getLabyrinth() + "\n" + gameState.getPlayers() + "\n"
-                + gameState.getMonsters() + "\n" + gameState.getLog() + "\n" + gameState.getCurrentPlayer());
+                + gameState.getMonsters() + "\n" + gameState.getLog() + "\n" + 
+                gameState.getCurrentPlayer());
     }
 }

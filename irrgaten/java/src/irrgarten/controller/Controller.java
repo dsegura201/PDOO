@@ -22,6 +22,6 @@ public class Controller {
             endOfGame = game.nextStep(direction);
         }
         view.showGame(game.getGameState());
-        System.out.println("Ganador: " + game.getGameState().getCurrentPlayer());
+        System.out.println("Ha ganado el jugador nº: " + game.getGameState().getCurrentPlayer());
     }
 }

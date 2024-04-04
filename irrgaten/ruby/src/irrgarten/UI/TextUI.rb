@@ -57,10 +57,9 @@ module UI
       output
     end
 
+    ############################################################
     def show_game(game_state)
-
+      puts "#{game_state.labyrinth}\n#{game_state.players}\n#{game_state.monsters}\n#{game_state.log}\n#{game_state.current_player}"
     end
-
-  end # class
-
-end # module
+  end
+end
