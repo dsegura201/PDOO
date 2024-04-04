@@ -17,13 +17,13 @@ module Irrgarten
             @players = Array.new
             @monsters = Array.new
             @currentPlayerIndex = Dice.who_starts(nplayers)
-            log = ""
+            @log = nill
             (0...nplayers).each do |i|
                 player = Player.new(i, Dice.random_intelligence, Dice.random_strength)
                 @players << player
             end
             @currentPlayer = @players[@currentPlayerIndex]
-            @labyrinth = Labyrinth.new(12, 12, 2, 3)
+            @labyrinth = Labyrinth.new(10, 10, 2, 2)
             configureLabyrinth
             @labyrinth.spreadPlayers(@players)
         end
@@ -33,18 +33,18 @@ module Irrgarten
         end
 
         def nextStep(preferredDirection)
-            log = ""
             dead = @currentPlayer.dead
+            @log = ""
             if !dead
                 direction = actualDirection(preferredDirection)
                 if direction != preferredDirection
                     logPlayerNoOrders
                 end
-                @monster = @labyrinth.putPlayer(direction, @currentPlayer)
-                if @monster.nil?
+                monster = @labyrinth.putPlayer(direction, @currentPlayer)
+                if monster == nil
                     logNoMonster
                 else
-                    winner = combat(@monster)
+                    winner = combat(monster)
                     manageReward(winner)
                 end
             else
