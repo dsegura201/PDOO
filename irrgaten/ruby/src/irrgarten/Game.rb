@@ -17,7 +17,7 @@ module Irrgarten
             @players = Array.new
             @monsters = Array.new
             @currentPlayerIndex = Dice.who_starts(nplayers)
-            @log = nill
+            @log = nil
             (0...nplayers).each do |i|
                 player = Player.new(i, Dice.random_intelligence, Dice.random_strength)
                 @players << player
@@ -78,12 +78,12 @@ module Irrgarten
             monster1 = Monster.new("Monster1", Dice.random_intelligence, Dice.random_strength)
             monster2 = Monster.new("Monster2", Dice.random_intelligence, Dice.random_strength)
             monster3 = Monster.new("Monster3", Dice.random_intelligence, Dice.random_strength)
-            @monsters << monster1
-            @monsters << monster2
-            @monsters << monster3
             @labyrinth.addMonster(3, 6, monster1)
             @labyrinth.addMonster(1, 1, monster2)
             @labyrinth.addMonster(1, 5, monster3)
+            @monsters << monster1
+            @monsters << monster2
+            @monsters << monster3
         end
 
         def nextPlayer

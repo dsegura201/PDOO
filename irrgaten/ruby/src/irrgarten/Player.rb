@@ -181,7 +181,11 @@ module Irrgarten
             @consecutivehits+=1
         end
 
-        attr_writer :col,:row,:number
+        def getNumber
+            @number
+        end
+
+        attr_reader :number
 
         ##cambiar orden
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
