@@ -132,8 +132,7 @@ module Irrgarten
         end
 
         def canStepOn (row, col)
-            return posOK(row, col) && emptyPos(row, col)
-            || monsterPos(row, col) || exitPos(row, col)
+            return posOK(row, col) && emptyPos(row, col) || monsterPos(row, col) || exitPos(row, col)
         end
 
         def updateOldPos (row, col)
