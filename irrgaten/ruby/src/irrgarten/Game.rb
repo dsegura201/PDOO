@@ -96,8 +96,8 @@ module Irrgarten
         end
 
         def actualDirection (preferredDirection)
-            currentRow = @currentPlayer.getRow
-            currentCol = @currentPlayer.getCol
+            currentRow = @currentPlayer.row
+            currentCol = @currentPlayer.col
             validMoves = @labyrinth.validMoves(currentRow, currentCol)
             output = @currentPlayer.move(preferredDirection, validMoves)
             output

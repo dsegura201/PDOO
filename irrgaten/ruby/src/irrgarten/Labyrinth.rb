@@ -97,16 +97,16 @@ module Irrgarten
         def validMoves (row, col)
             output = Array.new
             if canStepOn(row+1, col)
-                output.add(Directions::DOWN)
+                output << (Directions::DOWN)
             end
             if canStepOn(row-1, col)
-                output.add(Directions::UP)
+                output << (Directions::UP)
             end
             if canStepOn(row, col+1)
-                output.add(Directions::RIGHT)
+                output << (Directions::RIGHT)
             end
             if canStepOn(row, col-1)
-                output.add(Directions::LEFT)
+                output << (Directions::LEFT)
             end
             output
         end
@@ -128,7 +128,7 @@ module Irrgarten
         end
 
         def combatPos (row, col)
-            return posOK(row, col) && labyrinth[row][col] == @@COMBAT_CHAR
+            return posOK(row, col) && @labyrinth[row][col] == @@COMBAT_CHAR
         end
 
         def canStepOn (row, col)
@@ -171,7 +171,7 @@ module Irrgarten
             output = nil
             if canStepOn(row, col)
                 if posOK(oldRow, oldCol)
-                    Player p = @players[oldRow][oldCol]
+                    p = @players[oldRow][oldCol]
                     if (p == player)
                         updateOldPos(oldRow, oldCol)
                         @players[oldRow][oldCol] = nil

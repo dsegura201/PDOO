@@ -183,7 +183,7 @@ module Irrgarten
             @number
         end
 
-        attr_reader :number
+        attr_reader :number, :row, :col
 
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
         :sumWeapons,:sumShields,:managehit,:resetHits,:getWounded,:inConquested
