@@ -40,7 +40,6 @@ module Irrgarten
 
         def move(direction, validMoves)
             size = validMoves.size
-            ##########################contains##########################
             contained = validMoves.include?(direction)
             if size > 0 && !contained
                 firstElement = validMoves[0]
@@ -75,8 +74,7 @@ module Irrgarten
                 receiveShields(snew)
             end
             extraHealth = Dice.healthReward
-            #############################################################
-            @health += extraHealth # en ruby no hay ++
+            @health += extraHealth
         end
 
         def to_string
@@ -187,7 +185,6 @@ module Irrgarten
 
         attr_reader :number
 
-        ##cambiar orden
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
         :sumWeapons,:sumShields,:managehit,:resetHits,:getWounded,:inConquested
     end

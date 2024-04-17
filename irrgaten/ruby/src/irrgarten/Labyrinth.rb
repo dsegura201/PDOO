@@ -132,7 +132,8 @@ module Irrgarten
         end
 
         def canStepOn (row, col)
-            return posOK(row, col) && emptyPos(row, col) || monsterPos(row, col) || exitPos(row, col)
+            return posOK(row, col) && emptyPos(row, col)
+            || monsterPos(row, col) || exitPos(row, col)
         end
 
         def updateOldPos (row, col)
@@ -147,13 +148,13 @@ module Irrgarten
 
         def dir2Pos(row, col, direction)
             case direction
-                when Directions::UP # si fuera otro module haria module::class::UP
+                when Directions::UP
                     row -= 1
-                when Directions::DOWN # los :: son de ruby, el . de java(ver main)
+                when Directions::DOWN
                     row += 1
-                when Directions::RIGHT # Irrgarten::Directions::RIGHT si otro module
+                when Directions::RIGHT
                     col += 1
-                when Directions::LEFT # ojo! con el require
+                when Directions::LEFT
                     col -= 1
             end
             return [row, col]
@@ -163,7 +164,7 @@ module Irrgarten
             begin
                 row = Dice.random_pos(@nRows)
                 col = Dice.random_pos(@nCols)
-            end until emptyPos(row, col) ## until es la negacion de while(!...)
+            end until emptyPos(row, col)
             [row, col]
         end
 
@@ -191,7 +192,6 @@ module Irrgarten
             output
         end
 
-        ##cambiar orden
         private :posOK,:emptyPos,:monsterPos,:exitPos,:combatPos,
                          :canStepOn,:updateOldPos,:dir2Pos,:randomEmptyPos,
                          :putPlayer2D

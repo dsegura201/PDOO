@@ -170,7 +170,6 @@ module Irrgarten
             @log += "Se han producido un total de #{rounds} de un máximo de #{max} rondas\n"
         end
 
-        ##cambiar orden
         private :configureLabyrinth,:nextPlayer,:actualDirection,
                          :combat,:manageReward,:manageResurrection,:logPlayerWon,
                          :logMonsterWon,:logResurrected,:logPlayerSkipTurn,
