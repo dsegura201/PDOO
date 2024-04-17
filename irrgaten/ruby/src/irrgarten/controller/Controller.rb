@@ -16,7 +16,7 @@ module Control
         end_of_game = @game.nextStep(direction)
       end
       @view.show_game(@game.getGameState)
-      puts "Ha ganado el jugador nº: "+@game.getGameState.getCurrentPlayer
+      puts "Ha ganado el jugador nº: #{@game.getGameState.current_player}"
     end
   end # class
 end # module

@@ -166,13 +166,13 @@ module Irrgarten
             @log += "El jugador se ha movido a una celda vacia o ha sido posible moverse!\n"
         end
 
-        def log_rounds(rounds, max)
+        def logRounds(rounds, max)
             @log += "Se han producido un total de #{rounds} de un máximo de #{max} rondas\n"
         end
 
         private :configureLabyrinth,:nextPlayer,:actualDirection,
                          :combat,:manageReward,:manageResurrection,:logPlayerWon,
                          :logMonsterWon,:logResurrected,:logPlayerSkipTurn,
-                         :logPlayerNoOrders, :logNoMonster,:log_rounds
+                         :logPlayerNoOrders, :logNoMonster,:logRounds
     end
 end

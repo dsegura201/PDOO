@@ -10,12 +10,12 @@ module Irrgarten
         @@MAX_SHIELDS = 3
         @@INITIAL_HEALTH = 10
         @@HITS2LOSE = 3
-        @consecutiveHITS = 0
 
         def initialize (number, intelligence, strength)
             @number = number
             @intelligence = intelligence
             @strength = strength
+            @consecutiveHITS = 0
             @name = "Player ##{number}"
             @shields = Array.new
             @weapons = Array.new
@@ -63,8 +63,8 @@ module Irrgarten
         end
 
         def receiveReward
-            wReward = Dice.weaponsReward
-            sReward = Dice.shieldsReward
+            wReward = Dice.weapons_reward
+            sReward = Dice.shields_reward
             (0...wReward).each do |i|
                 wnew = newWeapon
                 receiveWeapon(wnew)
@@ -73,7 +73,7 @@ module Irrgarten
                 snew = newShield
                 receiveShields(snew)
             end
-            extraHealth = Dice.healthReward
+            extraHealth = Dice.health_reward
             @health += extraHealth
         end
 
@@ -100,9 +100,9 @@ module Irrgarten
         def receiveWeapon(w)
             (0...@weapons.size).each do |i|
                 wi = @weapons[i]
-                discard = wi.discard
+                discard = wi&.discard
                 if discard
-                    @weapons.remove(wi)
+                    @weapons.delete(wi)
                 end
             end
             size = @weapons.size
@@ -113,10 +113,10 @@ module Irrgarten
 
         def receiveShields(s)
             (0...@shields.size).each do |i|
-                si = @weapons[i]
-                discard = si.discard
+                si = @shields[i]
+                discard = si&.discard
                 if discard
-                    @shields.remove(si)
+                    @shields.delete(si)
                 end
             end
             size = @shields.size
@@ -126,11 +126,11 @@ module Irrgarten
         end
 
         def newWeapon
-            Weapon.new(Dice.weaponPower, Dice.usesLeft)
+            Weapon.new(Dice.weapon_power, Dice.uses_left)
         end
 
         def newShield
-            Shield.new(Dice.shieldPower, Dice.usesLeft)
+            Shield.new(Dice.shield_power, Dice.uses_left)
         end
 
         def sumWeapons
@@ -149,7 +149,7 @@ module Irrgarten
             return sum
         end
 
-        def managehit(receivedAttack)
+        def manageHit(receivedAttack)
             defense = defensiveEnergy
             if defense < receivedAttack
                 getWounded
@@ -157,7 +157,7 @@ module Irrgarten
             else
                 resetHits
             end
-            lose
+            lose = false
             if @consecutiveHITS == @@HITS2LOSE || dead
                 resetHits
                 lose = true
@@ -168,7 +168,7 @@ module Irrgarten
         end
 
         def resetHits
-            @consecutivehits=0
+            @consecutiveHITS = 0
         end
 
         def getWounded
@@ -176,7 +176,7 @@ module Irrgarten
         end
 
         def inConquested
-            @consecutivehits+=1
+            @consecutiveHITS += 1
         end
 
         def getNumber
@@ -186,6 +186,6 @@ module Irrgarten
         attr_reader :number, :row, :col
 
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
-        :sumWeapons,:sumShields,:managehit,:resetHits,:getWounded,:inConquested
+        :sumWeapons,:sumShields,:manageHit,:resetHits,:getWounded,:inConquested
     end
 end

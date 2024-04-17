@@ -18,7 +18,7 @@ module Irrgarten
         end
 
         def discard
-            return Dice.discardElement(@uses)
+            return Dice.discard_element(@uses)
         end
 
         def to_s
