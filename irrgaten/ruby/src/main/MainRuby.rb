@@ -17,4 +17,4 @@ module Main
   end
 end
 
-Main::MainGUI.new
+Main::MainRuby.new
