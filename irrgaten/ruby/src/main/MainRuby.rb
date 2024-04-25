@@ -8,7 +8,7 @@ require_relative '../irrgarten/controller/Controller'
 module Main
   class MainRuby
     def initialize
-      nplayers = 1
+      nplayers = 2
       game = Irrgarten::Game.new(nplayers)
       text_ui = UI::TextUI.new
       controller = Control::Controller.new(game, text_ui)

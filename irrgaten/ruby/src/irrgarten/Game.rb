@@ -133,7 +133,7 @@ module Irrgarten
         end
 
         def manageResurrection
-            resurrect = Dice.resurrectPlayer
+            resurrect = Dice.resurrect_player
             if resurrect
                 @currentPlayer.resurrect
                 logResurrected
