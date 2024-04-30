@@ -74,5 +74,15 @@ module Irrgarten
                 @@generator.rand < probability
             end
         end
+
+        def self.next_step(preference, validMoves, intelligence)
+            if @@generator.rand(@@MAX_INTELLIGENCE) < intelligence
+                direccion = preference
+            else
+                mov = @@generator.rand(validmoves.size)
+                direccion = validmoves[mov]
+            end
+            direccion
+        end
     end
 end
