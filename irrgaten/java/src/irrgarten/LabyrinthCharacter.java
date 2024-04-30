@@ -10,14 +10,14 @@ public abstract class LabyrinthCharacter {
   private int row;
   private int col;
 
-  public LabyrinthCharacter(String name, float intelligence, float strength, float health){
+  public LabyrinthCharacter(String name, float intelligence, float strength, float health) {
     this.name = name;
     this.intelligence = intelligence;
     this.strength = strength;
     this.health = health;
   }
   
-  public LabyrinthCharacter(LabyrinthCharacter other){
+  public LabyrinthCharacter(LabyrinthCharacter other) {
     this(other.name, other.intelligence, other.strength, other.health);
     this.row = other.row;
     this.col = other.col;
