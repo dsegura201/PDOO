@@ -29,9 +29,3 @@ public abstract class CombatElement {
         return effect + ", " + uses;
   }
 }
-
-
-
-
-
-}
