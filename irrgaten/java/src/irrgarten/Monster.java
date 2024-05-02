@@ -23,7 +23,7 @@ public class Monster extends LabyrinthCharacter {
      */
     @Override
     public float attack() {
-        return Dice.intensity(strength);
+        return Dice.intensity(getStrength());
     }
     
     /**
@@ -36,7 +36,7 @@ public class Monster extends LabyrinthCharacter {
     public boolean defend(float receivedAttack) {
         boolean isDead = dead();
         if (!isDead) {
-            float defensiveEnergy = Dice.intensity(intelligence);
+            float defensiveEnergy = Dice.intensity(getIntelligence());
             if (defensiveEnergy < receivedAttack) {
                 gotWounded();
                 isDead = dead();
