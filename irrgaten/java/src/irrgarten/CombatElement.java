@@ -24,7 +24,7 @@ public abstract class CombatElement {
         return Dice.discardElement(uses);
   }
 
-  //@Override
+  @Override
     public String toString() {
         return effect + ", " + uses;
   }

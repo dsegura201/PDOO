@@ -8,6 +8,7 @@ require_relative 'GameState'
 require_relative 'Monster'
 require_relative 'Player'
 require_relative 'GameCharacter'
+require_relative 'FuzzyPlayer'
 
 module Irrgarten
     class Game
@@ -132,10 +133,14 @@ module Irrgarten
             end
         end
 
+        ##########################################################
+        ##########################################################
         def manageResurrection
             resurrect = Dice.resurrect_player
             if resurrect
                 @currentPlayer.resurrect
+                p = FuzzyPlayer.new
+                @currentPlayer = p.copy(@currentPlayer)
                 logResurrected
             else
                 logPlayerSkipTurn

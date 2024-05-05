@@ -3,39 +3,41 @@
 
 require_relative 'Weapon'
 require_relative 'Shield'
+require_relative 'CombatElement'
+require_relative 'LabyrinthCharacter'
 
 module Irrgarten
-    class Player
+    class Player < LabyrinthCharacter
         @@MAX_WEAPONS = 2
         @@MAX_SHIELDS = 3
         @@INITIAL_HEALTH = 10
         @@HITS2LOSE = 3
 
         def initialize (number, intelligence, strength)
+            super("Player#" + number.to_s, intelligence, strength, @@INITIAL_HEALTH)
             @number = number
-            @intelligence = intelligence
-            @strength = strength
             @consecutiveHITS = 0
-            @name = "Player ##{number}"
             @shields = Array.new
             @weapons = Array.new
-            @health = @@INITIAL_HEALTH
+        end
+
+        def copy (other)
+            super(other)
+            @consecutiveHITS = other.consecutiveHITS
+            @weapons = other.weapons
+            @shields = other.shields
+            @number = other.number
         end
 
         def resurrect
-            @health = @@INITIAL_HEALTH
+            setHealth(@@INITIAL_HEALTH)
             @shields = Array.new
             @weapons = Array.new
             @consecutiveHITS = 0
         end
 
-        def setPos(row, col)
-            @row = row
-            @col = col
-        end
-
-        def dead
-            @health <= 0
+        def getNumber
+            @number
         end
 
         def move(direction, validMoves)
@@ -50,18 +52,35 @@ module Irrgarten
         end
 
         def attack
-            @strength + sumWeapons
+            getStrength + sumWeapons
         end
 
         def defend(receivedAttack)
             manageHit(receivedAttack)
         end
 
-
+        protected
         def defensiveEnergy
             @intelligence + sumShields
         end
 
+        def sumWeapons
+            sum = 0
+            (0...@weapons.length).each do |i|
+                sum += @weapons[i].attack
+            end
+            return sum
+        end
+
+        def sumShields
+            sum = 0
+            (0...@shields.length).each do |i|
+                sum += @shields[i].protect
+            end
+            return sum
+        end
+
+        public
         def receiveReward
             wReward = Dice.weapons_reward
             sReward = Dice.shields_reward
@@ -78,23 +97,15 @@ module Irrgarten
         end
 
         def to_string
-            str = ""
-            str += "Nombre: #{@name}, "
-            str += "ID: #{@number}, "
-            str += "Inteligencia: #{@intelligence}, "
-            str += "Fuerza: #{@strength}, "
-            str += "Salud: #{@health}, "
             weapons = ""
             shields = ""
-            (0..@weapons.length).each do |i|
+            (0...@weapons.size).each do |i|
                 weapons += @weapons[i].to_s
             end
-            (0..@shields.length).each do |i|
+            (0...@shields.size).each do |i|
                 shields += @shields[i].to_s
             end
-            str += "Weapons: #{weapons}, "
-            str += "Shields: #{shields}\n"
-            str
+            super.to_string + "\n[" + weapons + "]\n[" + shields + "]" + "\n"
         end
 
         def receiveWeapon(w)
@@ -133,26 +144,10 @@ module Irrgarten
             Shield.new(Dice.shield_power, Dice.uses_left)
         end
 
-        def sumWeapons
-            sum = 0
-            (0...@weapons.length).each do |i|
-                sum += @weapons[i].attack
-            end
-            return sum
-        end
-
-        def sumShields
-            sum = 0
-            (0...@shields.length).each do |i|
-                sum += @shields[i].protect
-            end
-            return sum
-        end
-
         def manageHit(receivedAttack)
             defense = defensiveEnergy
             if defense < receivedAttack
-                getWounded
+                gotWounded
                 inConquested
             else
                 resetHits
@@ -171,21 +166,11 @@ module Irrgarten
             @consecutiveHITS = 0
         end
 
-        def getWounded
-            @health-=1
-        end
-
         def inConquested
             @consecutiveHITS += 1
         end
 
-        def getNumber
-            @number
-        end
-
-        attr_reader :number, :row, :col
-
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
-        :sumWeapons,:sumShields,:manageHit,:resetHits,:getWounded,:inConquested
+        :manageHit,:resetHits,:inConquested
     end
 end

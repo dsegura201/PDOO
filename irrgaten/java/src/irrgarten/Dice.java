@@ -154,9 +154,11 @@ public class Dice {
 
     /**
      * Este método devolverá la dirección de movimiento preferente (primer parámetro) 
-     * con una probabilidad proporcional al valor de inteligencia suministrado (tercer parámetro). 
-     * En el caso de no generar como resultado la dirección indicada por el primer parámetro, se elegirá 
-     * una al azar de las válidas (contenidas en el segundo parámetro).
+     * con una probabilidad proporcional al valor de inteligencia suministrado 
+     * (tercer parámetro). 
+     * En el caso de no generar como resultado la dirección indicada por el 
+     * primer parámetro, se elegirá una al azar de las válidas 
+     * (contenidas en el segundo parámetro).
      * 
      * @param preference La dirección preferida.
      * @param validMoves Lista de direcciones válidas.
@@ -171,4 +173,4 @@ public class Dice {
             return validMoves.get(mov);
         }
     }
-}
+} 

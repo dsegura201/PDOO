@@ -9,7 +9,7 @@ public abstract class LabyrinthCharacter {
   private float health;
   private int row;
   private int col;
-
+ 
   public LabyrinthCharacter(String name, float intelligence, float strength, float health) {
     this.name = name;
     this.intelligence = intelligence;
@@ -56,7 +56,7 @@ public abstract class LabyrinthCharacter {
     this.col = col;
   }
 
-  // @Override
+  @Override
   public String toString(){
     return "nombre: " + name + ", vida: " + health + ", inteligencia: " + intelligence + ", fuerza: " + strength + ", fila: " + row + ", columna: " + col;
   }

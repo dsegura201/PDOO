@@ -172,10 +172,12 @@ public class Game {
     /**
      * Gestiona la resurrección del jugador.
      */
-    private void manageResurrection() {
+    private void manageResurrection() { 
         boolean resurrect = Dice.resurrectPlayer();
         if (resurrect) {
             currentPlayer.resurrect();
+            FuzzyPlayer p = new FuzzyPlayer(currentPlayer);
+            currentPlayer = p;
             logResurrected();
         } else
             logPlayerSkipTurn();

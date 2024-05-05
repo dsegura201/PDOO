@@ -6,7 +6,7 @@ package irrgarten;
  */
 public class Monster extends LabyrinthCharacter {
     private static final int INITIAL_HEALTH = 5; /// < Salud inicial del monstruo. 
-    
+      
     /**
      * @brief Constructor de la clase Monster.
      * @param name Nombre del monstruo.
