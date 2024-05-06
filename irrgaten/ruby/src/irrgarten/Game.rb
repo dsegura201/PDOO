@@ -139,8 +139,7 @@ module Irrgarten
             resurrect = Dice.resurrect_player
             if resurrect
                 @currentPlayer.resurrect
-                p = FuzzyPlayer.new
-                @currentPlayer = p.copy(@currentPlayer)
+                @currentPlayer = FuzzyPlayer.copy(@currentPlayer)
                 logResurrected
             else
                 logPlayerSkipTurn

@@ -12,7 +12,7 @@ module Irrgarten
       @col = nil
     end
 
-    def copy(other)
+    def self.copy(other)
       new(other.name, other.intelligence, other.strength, other.health)
       @row = other.row
       @col = other.col

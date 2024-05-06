@@ -21,7 +21,7 @@ module Irrgarten
             @weapons = Array.new
         end
 
-        def copy (other)
+        def self.copy (other)
             super(other)
             @consecutiveHITS = other.consecutiveHITS
             @weapons = other.weapons

@@ -4,7 +4,7 @@
 module Irrgarten
   class FuzzyPlayer < Player
 
-    def copy(other)
+    def self.copy(other)
       #super(other)
     end
 
