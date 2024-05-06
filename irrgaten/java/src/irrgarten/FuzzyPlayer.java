@@ -16,12 +16,12 @@ public class FuzzyPlayer extends Player {
 
     @Override
     public float attack () {
-        return Dice.intensity(getStrength() + sumWeapons());
+        return Dice.intensity(getStrength()) + sumWeapons();
     }
 
     @Override
     protected float defensiveEnergy() {
-        return Dice.intensity(getIntelligence() + sumShields()); 
+        return Dice.intensity(getIntelligence()) + sumShields(); 
     }    
 
     @Override
