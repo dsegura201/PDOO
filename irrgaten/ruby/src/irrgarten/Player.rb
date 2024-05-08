@@ -21,7 +21,7 @@ module Irrgarten
             @weapons = Array.new
         end
 
-        def self.copy (other)
+        def copy (other)
             super(other)
             @consecutiveHITS = other.consecutiveHITS
             @weapons = other.weapons
@@ -168,6 +168,10 @@ module Irrgarten
 
         def inConquested
             @consecutiveHITS += 1
+        end
+
+        def number
+            @number
         end
 
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,

@@ -1,6 +1,6 @@
 
 package irrgarten;
-
+ 
 public abstract class CombatElement {
 
   private float effect;
@@ -25,7 +25,7 @@ public abstract class CombatElement {
   }
 
   @Override
-    public String toString() {
+  public String toString() {
         return effect + ", " + uses;
   }
 }

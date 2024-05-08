@@ -1,5 +1,29 @@
 
-en ruby no hay abstract ni proecetd?
+#encoding: UTF-8
 
+module Irrgarten
+  class CombatElement
+    def initialize(effect, uses)
+      @effect = effect
+      @uses = uses
+    end
 
-faltan shield y weapon
+    def discard
+      Dice.discard_element(@uses)
+    end
+
+    def to_string
+      "#{@effect}, #{@uses}"
+    end
+
+    protected
+    def produceEffect
+      if @uses > 0
+        @uses -=1
+        @effect
+      else
+        0
+      end
+    end
+  end
+end

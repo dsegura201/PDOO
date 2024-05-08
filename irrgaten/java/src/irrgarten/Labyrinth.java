@@ -1,8 +1,10 @@
 
+// añadir mas metodos para hacer el de game
+
 package irrgarten;
 
 import java.util.ArrayList;
-
+ 
 /**
  * @brief Clase que representa un laberinto con jugadores y monstruos.
  */
@@ -316,5 +318,12 @@ public class Labyrinth {
             player.setPos(row, col);
         }
         return output;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////
+    public void updatePlayers(Player oldPlayer) {
+        players[oldPlayer.getRow()][oldPlayer.getCol()] = oldPlayer;
     }
 }

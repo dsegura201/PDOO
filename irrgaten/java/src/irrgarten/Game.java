@@ -1,6 +1,11 @@
 
-package irrgarten;
 
+// añadir mas metodos para hacer el de game
+
+
+
+package irrgarten;
+ 
 import java.util.ArrayList;
 
 /**
@@ -91,18 +96,10 @@ public class Game {
         labyrinth.addBlock(Orientation.HORIZONTAL, 3, 1, 2);
         labyrinth.addBlock(Orientation.HORIZONTAL, 5, 0, 1);
         labyrinth.addBlock(Orientation.VERTICAL, 0, 4, 1);
-        Monster monster1 = new Monster("Monster1", Dice.randomIntelligence(),
-                Dice.randomStrength());
-        Monster monster2 = new Monster("Monster2", Dice.randomIntelligence(),
-                Dice.randomStrength());
-        Monster monster3 = new Monster("Monster3", Dice.randomIntelligence(),
-                Dice.randomStrength());
+        Monster monster1 = new Monster("Monster1", 10.0f,
+                10.0f);
         monsters.add(monster1);
-        monsters.add(monster2);
-        monsters.add(monster3);
         labyrinth.addMonster(3, 6, monster1);
-        labyrinth.addMonster(1, 1, monster2);
-        labyrinth.addMonster(1, 5, monster3);
     } 
 
     /**
@@ -176,8 +173,9 @@ public class Game {
         boolean resurrect = Dice.resurrectPlayer();
         if (resurrect) {
             currentPlayer.resurrect();
-            FuzzyPlayer p = new FuzzyPlayer(currentPlayer);
-            currentPlayer = p;
+            currentPlayer = new FuzzyPlayer(currentPlayer);
+            players.set(currentPlayerIndex, currentPlayer);
+            labyrinth.updatePlayers(currentPlayer);
             logResurrected();
         } else
             logPlayerSkipTurn();

@@ -12,8 +12,8 @@ module Irrgarten
       @col = nil
     end
 
-    def self.copy(other)
-      new(other.name, other.intelligence, other.strength, other.health)
+    def copy(other)
+      initialize(other.name, other.intelligence, other.strength, other.health)
       @row = other.row
       @col = other.col
     end
@@ -44,8 +44,9 @@ module Irrgarten
     end
 
     public
-    def setPos(health)
-      @health = health
+    def setPos(row, col)
+      @row = row
+      @col = col
     end
 
     def to_string

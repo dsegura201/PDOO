@@ -46,7 +46,7 @@ module Irrgarten
             winner
         end
 
-        def toString
+        def to_string
             str = ""
             (0...@nRows).each do |fila|
                 (0...@nCols).each do |col|
@@ -191,9 +191,12 @@ module Irrgarten
             output
         end
 
+        def updatePlayers(oldPlayer)
+            @players[oldPlayer.getRow][oldPlayer.getCol] = oldPlayer
+        end
+
         private :posOK,:emptyPos,:monsterPos,:exitPos,:combatPos,
                          :canStepOn,:updateOldPos,:dir2Pos,:randomEmptyPos,
                          :putPlayer2D
-
     end
 end

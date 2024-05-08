@@ -13,7 +13,7 @@ public class FuzzyPlayer extends Player {
         Directions dir = super.move(direction, validMoves);
         return Dice.nextStep(dir, validMoves, getIntelligence());
     }
-
+ 
     @Override
     public float attack () {
         return Dice.intensity(getStrength()) + sumWeapons();
@@ -23,7 +23,7 @@ public class FuzzyPlayer extends Player {
     protected float defensiveEnergy() {
         return Dice.intensity(getIntelligence()) + sumShields(); 
     }    
-
+ 
     @Override
     public String toString() {
         return "Fuzzy" + super.toString();

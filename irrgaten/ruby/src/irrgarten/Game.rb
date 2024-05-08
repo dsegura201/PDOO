@@ -67,7 +67,7 @@ module Irrgarten
             (0...@monsters.length).each do |i|
                 monster += @monsters[i].to_s
             end
-            GameState.new(@labyrinth.toString, player, monster, @currentPlayerIndex,
+            GameState.new(@labyrinth.to_string, player, monster, @currentPlayerIndex,
             @labyrinth.haveAWinner, @log)
         end
 
@@ -76,15 +76,9 @@ module Irrgarten
             @labyrinth.addBlock(Orientation::VERTICAL, 3, 1, 2)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 5, 0, 1)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 0, 4, 1)
-            monster1 = Monster.new("Monster1", Dice.random_intelligence, Dice.random_strength)
-            monster2 = Monster.new("Monster2", Dice.random_intelligence, Dice.random_strength)
-            monster3 = Monster.new("Monster3", Dice.random_intelligence, Dice.random_strength)
+            monster1 = Monster.new("Monster1", 9.0, 9.0)
             @labyrinth.addMonster(3, 6, monster1)
-            @labyrinth.addMonster(1, 1, monster2)
-            @labyrinth.addMonster(1, 5, monster3)
             @monsters << monster1
-            @monsters << monster2
-            @monsters << monster3
         end
 
         def nextPlayer
@@ -139,7 +133,9 @@ module Irrgarten
             resurrect = Dice.resurrect_player
             if resurrect
                 @currentPlayer.resurrect
-                @currentPlayer = FuzzyPlayer.copy(@currentPlayer)
+                @currentPlayer = FuzzyPlayer.new(@currentPlayer)
+                @players[@currentPlayerIndex] = @currentPlayer
+                @labyrinth.updatePlayers(@currentPlayer)
                 logResurrected
             else
                 logPlayerSkipTurn

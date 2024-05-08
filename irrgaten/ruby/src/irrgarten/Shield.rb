@@ -2,27 +2,17 @@
 #encoding: UTF-8
 
 module Irrgarten
-    class Shield
+    class Shield < CombatElement
         def initialize(protection, uses)
-            @protection = protection
-            @uses = uses
+            super(protection, uses)
         end
 
         def protect
-            if (@uses > 0) then
-                @uses -= 1
-                return @protection
-            else
-                return 0
-            end
-        end
-
-        def discard
-            return Dice.discard_element(@uses)
+            produceEffect
         end
 
         def to_s
-            return "S[#{@protection}, #{@uses}]"
+            "S[" + super.to_s + "]"
         end
     end
 end

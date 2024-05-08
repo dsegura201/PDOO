@@ -50,12 +50,12 @@ public abstract class LabyrinthCharacter {
   protected void setHealth(float health){
     this.health = health;
   }
-  
+   
   public void setPos(int row, int col){
     this.row = row;
     this.col = col;
   }
-
+ 
   @Override
   public String toString(){
     return "nombre: " + name + ", vida: " + health + ", inteligencia: " + intelligence + ", fuerza: " + strength + ", fila: " + row + ", columna: " + col;
@@ -63,7 +63,7 @@ public abstract class LabyrinthCharacter {
   
   protected void gotWounded() {
     health--;
-  }
+  } 
     
   public abstract float attack();
   public abstract boolean defend(float attack);
