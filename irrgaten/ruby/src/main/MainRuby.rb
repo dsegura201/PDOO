@@ -4,7 +4,7 @@
 require_relative '../irrgarten/Game'
 require_relative '../irrgarten/UI/TextUI'
 require_relative '../irrgarten/controller/Controller'
-
+ 
 module Main
   class MainRuby
     def initialize

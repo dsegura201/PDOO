@@ -76,11 +76,11 @@ module Irrgarten
         end
 
         def self.next_step(preference, validMoves, intelligence)
-            if @@generator.rand(@@MAX_INTELLIGENCE) < intelligence
+            if @@generator.rand(@@MAX_INTELLIGENCE) < intelligence  
                 direccion = preference
             else
-                mov = @@generator.rand(validmoves.size)
-                direccion = validmoves[mov]
+                mov = @@generator.rand(validMoves.size)
+                direccion = validMoves[mov]
             end
             direccion
         end
