@@ -2,7 +2,7 @@
 package irrgarten;
  
 public abstract class CombatElement {
-
+ 
   private float effect;
   private int uses;
 

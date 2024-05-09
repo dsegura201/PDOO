@@ -59,16 +59,7 @@ module Irrgarten
         end
 
         def getGameState
-            player = ""
-            monster = ""
-            (0...@players.length).each do |i|
-                player += @players[i].to_s
-            end
-            (0...@monsters.length).each do |i|
-                monster += @monsters[i].to_s
-            end
-            GameState.new(@labyrinth.to_string, player, monster, @currentPlayerIndex,
-            @labyrinth.haveAWinner, @log)
+            GameState.new(@labyrinth.to_string, @players.to_s, @monsters.to_s, @currentPlayerIndex, finished, @log)
         end
 
         def configureLabyrinth
@@ -127,8 +118,6 @@ module Irrgarten
             end
         end
 
-        ##########################################################
-        ##########################################################
         def manageResurrection
             resurrect = Dice.resurrect_player
             if resurrect

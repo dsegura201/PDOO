@@ -4,7 +4,7 @@ package irrgarten.controller;
 import irrgarten.Directions;
 import irrgarten.Game;
 import irrgarten.UI.UI;
-
+ 
 
 public class Controller {
     private Game game;

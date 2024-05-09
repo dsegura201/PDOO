@@ -7,7 +7,7 @@ public class FuzzyPlayer extends Player {
     public FuzzyPlayer(Player other) {
         super(other);
     }
- 
+  
     @Override
     public Directions move(Directions direction, ArrayList<Directions> validMoves) {
         Directions dir = super.move(direction, validMoves);

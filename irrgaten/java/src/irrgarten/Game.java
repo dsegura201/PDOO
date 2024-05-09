@@ -1,9 +1,4 @@
 
-
-// añadir mas metodos para hacer el de game
-
-
-
 package irrgarten;
  
 import java.util.ArrayList;
@@ -87,7 +82,7 @@ public class Game {
         return new GameState(labyrinth.toString(), players.toString(),
                 monsters.toString(), currentPlayerIndex, finished(), log);
     }
-
+ 
     /**
      * Configura el laberinto para el juego.
      */
