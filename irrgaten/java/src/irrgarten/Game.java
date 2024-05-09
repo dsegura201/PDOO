@@ -96,8 +96,8 @@ public class Game {
         labyrinth.addBlock(Orientation.HORIZONTAL, 3, 1, 2);
         labyrinth.addBlock(Orientation.HORIZONTAL, 5, 0, 1);
         labyrinth.addBlock(Orientation.VERTICAL, 0, 4, 1);
-        Monster monster1 = new Monster("Monster1", 10.0f,
-                10.0f);
+        Monster monster1 = new Monster("Monster1", Dice.randomIntelligence(),
+                Dice.randomStrength());
         monsters.add(monster1);
         labyrinth.addMonster(3, 6, monster1);
     } 
