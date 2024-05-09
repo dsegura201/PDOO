@@ -1,5 +1,5 @@
 
-#encoding: UTF-8
+#encoding: UTF-8 
 
 require_relative '../irrgarten/Game'
 require_relative '../irrgarten/UI/TextUI'

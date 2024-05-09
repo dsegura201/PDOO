@@ -11,9 +11,13 @@ module Irrgarten
       @row = nil
       @col = nil
     end
-
+ 
+    ###############################################################
     def copy(other)
-      initialize(other.name, other.intelligence, other.strength, other.health)
+      @name = other.name
+      @intelligence = other.intelligence
+      @strength = other.strength
+      @health = other.health
       @row = other.row
       @col = other.col
     end
@@ -53,6 +57,6 @@ module Irrgarten
       "Nombre: " + @nombre.to_s + ", inteligencia: " + @intelligence.to_s + ", fuerza: " + @strength.to_s + ", salud: " + @health.to_s
     end
 
-    attr_reader :name, :row, :col
+    attr_reader :name, :row, :col, :intelligence, :strength, :health
   end
 end

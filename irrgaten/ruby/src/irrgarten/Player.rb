@@ -1,6 +1,6 @@
 
 #encoding: UTF-8
-
+ 
 require_relative 'Weapon'
 require_relative 'Shield'
 require_relative 'CombatElement'
@@ -20,7 +20,8 @@ module Irrgarten
             @shields = Array.new
             @weapons = Array.new
         end
-
+ 
+        ###############################################################
         def copy (other)
             super(other)
             @consecutiveHITS = other.consecutiveHITS
@@ -171,8 +172,10 @@ module Irrgarten
         end
 
         def number
-            @number
+            @number 
         end
+
+        attr_reader :consecutiveHITS, :weapons, :shields, :number, :row, :col
 
         private :receiveWeapon,:receiveShields,:newWeapon,:newShield,
         :manageHit,:resetHits,:inConquested

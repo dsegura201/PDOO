@@ -192,7 +192,7 @@ module Irrgarten
         end
 
         def updatePlayers(oldPlayer)
-            @players[oldPlayer.getRow][oldPlayer.getCol] = oldPlayer
+            @players[oldPlayer.row][oldPlayer.col] = oldPlayer
         end
 
         private :posOK,:emptyPos,:monsterPos,:exitPos,:combatPos,

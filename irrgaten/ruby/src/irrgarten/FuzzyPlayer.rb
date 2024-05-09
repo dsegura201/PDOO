@@ -1,14 +1,17 @@
 
 #encoding: UTF-8
 
+require_relative 'Player'
+ 
 module Irrgarten
+  ###############################################################
   class FuzzyPlayer < Player
     def initialize(other)
       copy(other)
-    end
-
+    end 
+ 
     def move(direction, validmoves)
-      dir = super.move(direction, validmoves)
+      dir = super(direction, validmoves)
       Dice.next_step(dir, validmoves, getIntelligence)
     end
 

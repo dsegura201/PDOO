@@ -20,7 +20,7 @@ module Irrgarten
             @currentPlayerIndex = Dice.who_starts(nplayers)
             @log = nil
             (0...nplayers).each do |i|
-                player = Player.new(i, Dice.random_intelligence, Dice.random_strength)
+                player = Player.new(i, 0.1, 0.1) ######################
                 @players << player
             end
             @currentPlayer = @players[@currentPlayerIndex]
@@ -67,7 +67,7 @@ module Irrgarten
             @labyrinth.addBlock(Orientation::VERTICAL, 3, 1, 2)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 5, 0, 1)
             @labyrinth.addBlock(Orientation::HORIZONTAL, 0, 4, 1)
-            monster1 = Monster.new("Monster1", 9.0, 9.0)
+            monster1 = Monster.new("Monster1", 10.0, 10.0) ######################
             @labyrinth.addMonster(3, 6, monster1)
             @monsters << monster1
         end
