@@ -73,6 +73,7 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
         players.setRows(5);
         jScrollPane2.setViewportView(players);
 
+        winner.setEditable(false);
         winner.setColumns(20);
         winner.setRows(5);
         jScrollPane4.setViewportView(winner);
@@ -80,7 +81,7 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
         jLabel3.setForeground(new java.awt.Color(102, 102, 255));
         jLabel3.setText("Ganador:");
 
-        jLabel4.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel4.setForeground(new java.awt.Color(102, 102, 255));
         jLabel4.setText("Logs:");
 
         jLabel5.setForeground(new java.awt.Color(102, 102, 255));
