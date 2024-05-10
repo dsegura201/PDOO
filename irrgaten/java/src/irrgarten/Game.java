@@ -34,7 +34,7 @@ public class Game {
         labyrinth = new Labyrinth(12, 12, 2, 10);
         configureLabyrinth();
         labyrinth.spreadPlayers(players);
-    }
+    }  
  
     /**
      * Comprueba si el juego ha terminado.
