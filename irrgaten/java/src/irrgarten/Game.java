@@ -39,7 +39,8 @@ public class Game {
     /**
      * Comprueba si el juego ha terminado.
      * 
-     * @return Verdadero si el juego ha terminado, falso en caso contrario.
+     * @return Verdadero si el juego ha terminado, 
+     * falso en caso contrario.
      */
     public boolean finished() {
         return labyrinth.haveAWinner();
@@ -49,7 +50,8 @@ public class Game {
      * Realiza el siguiente paso en el juego.
      * 
      * @param preferredDirection Dirección preferida para el siguiente paso.
-     * @return Verdadero si el paso se realizó con éxito, falso en caso contrario.
+     * @return Verdadero si el paso se realizó con éxito, 
+     * falso en caso contrario.
      */
     public boolean nextStep(Directions preferredDirection) {
         log = "";
