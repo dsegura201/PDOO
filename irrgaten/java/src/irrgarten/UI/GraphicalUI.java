@@ -63,10 +63,10 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
         setBackground(new java.awt.Color(51, 51, 51));
 
         jLabel1.setBackground(new java.awt.Color(255, 255, 51));
-        jLabel1.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel1.setForeground(new java.awt.Color(102, 102, 255));
         jLabel1.setText("Turno:");
 
-        jLabel2.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel2.setForeground(new java.awt.Color(102, 102, 255));
         jLabel2.setText("Jugadores:");
 
         players.setColumns(20);
@@ -77,16 +77,16 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
         winner.setRows(5);
         jScrollPane4.setViewportView(winner);
 
-        jLabel3.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel3.setForeground(new java.awt.Color(102, 102, 255));
         jLabel3.setText("Ganador:");
 
         jLabel4.setForeground(new java.awt.Color(255, 51, 51));
         jLabel4.setText("Logs:");
 
-        jLabel5.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel5.setForeground(new java.awt.Color(102, 102, 255));
         jLabel5.setText("Monstruos:");
 
-        jLabel7.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel7.setForeground(new java.awt.Color(102, 102, 255));
         jLabel7.setText("Laberinto:");
 
         monsters.setColumns(20);
@@ -158,7 +158,7 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
                     .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
                     .addComponent(jLabel5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
