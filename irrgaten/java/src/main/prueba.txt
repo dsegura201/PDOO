@@ -1,4 +1,0 @@
-// ver en ruvby en el constructor de copia defierencia entre llamar a new() en copy 
-// y llamar a new  OJO!!!!!!!!!!!!!!!!!!!!!!
-
-//         System.out.println(animal instanceof Dog);    // Output: true

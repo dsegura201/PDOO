@@ -9,6 +9,7 @@ public abstract class CarDeck <T> {
     private ArrayList<T> carDeck;
 
     public CarDeck() {
+        // mirarlo en los apuntes
         carDeck = new ArrayList<>(); // ver en las transp. no se pone el T otra vez?
     }
 
