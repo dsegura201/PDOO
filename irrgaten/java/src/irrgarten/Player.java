@@ -33,9 +33,7 @@ public class Player extends LabyrinthCharacter {
         shields = new ArrayList<>();
         weapons = new ArrayList<>();
         carDeckShield = new CardDeckShield();
-        carDeckShield.addCards();
         carDeckWeapon = new CardDeckWeapon();
-        carDeckWeapon.addCards();
     } 
 
     public Player (Player other) {
@@ -105,7 +103,6 @@ public class Player extends LabyrinthCharacter {
     
     /**
      * @brief Recibe una recompensa.
-     * @param r La recompensa recibida.
      */
     public void receiveReward() {
         int wReward = Dice.weaponsReward();
@@ -149,7 +146,7 @@ public class Player extends LabyrinthCharacter {
 
     /**
      * @brief Recibe un escudo y lo gestiona según las reglas del juego.
-     * @param w Escudo recibido.
+     * @param s Escudo recibido.
      */
     private void receiveShields(Shield s) {
         for (int i = 0; i < shields.size(); i++) {
@@ -168,7 +165,7 @@ public class Player extends LabyrinthCharacter {
      * @return Nuevo objeto de tipo Weapon.
      */
     private Weapon newWeapon() {
-        return new Weapon (Dice.weaponPower(), Dice.usesLeft());
+        return carDeckWeapon.nextCard();
     }
  
     /**
@@ -176,7 +173,7 @@ public class Player extends LabyrinthCharacter {
      * @return Nuevo objeto de tipo Shield.
      */
     private Shield newShield() {
-        return new Shield(Dice.shieldPower(), Dice.usesLeft());
+        return carDeckShield.nextCard();
     } 
   
     /**

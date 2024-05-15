@@ -1,5 +1,3 @@
-// ver en ruvby en el constructor de copia defierencia entre llamar a new() en copy 
-// y llamar a new  OJO!!!!!!!!!!!!!!!!!!!!!!
 
 package main;
 
