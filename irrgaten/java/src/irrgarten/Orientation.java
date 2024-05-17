@@ -1,3 +1,7 @@
+/**
+ * @file Orientation.java
+ * @brief Enumeración que representa las distintas orientaciones.
+ */
 
 package irrgarten;
 

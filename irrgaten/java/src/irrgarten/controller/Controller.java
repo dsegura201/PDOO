@@ -1,20 +1,51 @@
+/**
+ * @file Controller.java
+ * @brief Controlador principal del juego de Irrgarten.
+ *
+ * Este archivo contiene la clase Controller que maneja la lógica principal del juego.
+ */
 
 package irrgarten.controller;
 
 import irrgarten.Directions;
 import irrgarten.Game;
-import irrgarten.UI.UI;
- 
+import irrgarten.UI.TextUI;
 
+/**
+ * @class Controller
+ * @brief Clase que controla el flujo principal del juego.
+ *
+ *        La clase Controller es responsable de interactuar con la vista (UI) y
+ *        el modelo (Game) para
+ *        manejar el flujo del juego.
+ */
 public class Controller {
     private Game game;
-    private UI view;
+    /** < Instancia del juego */
+    private TextUI view;
 
-    public Controller(Game game, UI view) {
+    /** < Instancia de la interfaz de usuario */
+
+    /**
+     * @brief Constructor de la clase Controller.
+     * 
+     * @param game Instancia del juego.
+     * @param view Instancia de la interfaz de usuario.
+     */
+    public Controller(Game game, TextUI view) {
         this.game = game;
         this.view = view;
     }
 
+    /**
+     * @brief Método principal para iniciar y controlar el flujo del juego.
+     *
+     *        Este método contiene el bucle principal del juego donde se muestra el
+     *        estado del juego,
+     *        se solicita el próximo movimiento del jugador, y se actualiza el
+     *        estado del juego hasta
+     *        que el juego termine.
+     */
     public void play() {
         boolean endOfGame = false;
         while (!endOfGame) {

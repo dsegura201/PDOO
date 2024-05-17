@@ -1,5 +1,5 @@
 
-package irrgarten;
+package main;
 
 public enum CombatEffectiveness {
     FUERTE, 

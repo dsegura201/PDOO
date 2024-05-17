@@ -1,5 +1,11 @@
+/**
+ * @file GameState.java
+ * @brief Clase que representa el estado del juego en Irrgarten.
+ *
+ * Este archivo contiene la clase GameState que representa el estado del juego en el juego Irrgarten.
+ */
 
-package irrgarten;
+ package irrgarten;
 
 /**
  * Clase que representa el estado del juego.

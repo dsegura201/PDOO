@@ -1,3 +1,7 @@
+/**
+ * @file Shield.java
+ * @brief Contiene la definición de la clase Shield.
+ */
 
 package irrgarten;
 

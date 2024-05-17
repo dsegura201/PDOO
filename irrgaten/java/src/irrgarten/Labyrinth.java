@@ -1,5 +1,7 @@
-
-// añadir mas metodos para hacer el de game
+/**
+ * @file Labyrinth.java
+ * @brief Clase que representa el laberinto.
+ */
 
 package irrgarten;
 
@@ -320,9 +322,10 @@ public class Labyrinth {
         return output;
     }
 
-    ////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////
+    /**
+     * @brief Actualiza la posición de un jugador en la matriz de jugadores.
+     * @param oldPlayer El jugador con la posición anterior.
+     */
     public void updatePlayers(Player oldPlayer) {
         players[oldPlayer.getRow()][oldPlayer.getCol()] = oldPlayer;
     }

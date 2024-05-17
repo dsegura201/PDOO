@@ -1,3 +1,7 @@
+/**
+ * @file Weapon.java
+ * @brief Contiene la definición de la clase Weapon.
+ */
 
 package irrgarten;
 

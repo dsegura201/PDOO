@@ -1,23 +1,30 @@
+/**
+ * @file Dice.java
+ * @brief Clase que simula un dado para generar valores aleatorios en el juego Irrgarten.
+ *
+ * Este archivo contiene la clase Dice que proporciona métodos para generar valores aleatorios
+ * utilizados en el juego, como la inteligencia, la fuerza, las recompensas, etc.
+ */
 
-package irrgarten;
+ package irrgarten;
 
-import java.util.ArrayList;
-import java.util.Random;
+ import java.util.ArrayList;
+ import java.util.Random;
 
 /**
  * Clase que simula un dado para generar valores aleatorios en el juego.
  */
 public class Dice {
-    private static final int MAX_USES = 5; /// < Número máximo de usos
-    private static final float MAX_INTELLIGENCE = 10.0f; /// < Valor máximo de inteligencia
-    private static final float MAX_STRENGTH = 10.0f; /// < Valor máximo de fuerza
-    private static final float RESURRECT_PROB = 0.3f; /// < Probabilidad de resurrección
-    private static final int WEAPONS_REWARD = 2; /// < Recompensa máxima de armas
-    private static final int SHIELDS_REWARD = 3; /// < Recompensa máxima de escudos
-    private static final int HEALTH_REWARD = 5; /// < Recompensa máxima de salud
-    private static final int MAX_ATTACK = 3; /// < Máxima potencia de ataque
-    private static final int MAX_SHIELD = 2; /// < Máxima potencia de escudo
-    private static Random generator = new Random(); /// < Generador de números aleatorios
+    private static final int MAX_USES = 5; /**< Número máximo de usos */
+    private static final float MAX_INTELLIGENCE = 10.0f; /**< Valor máximo de inteligencia */
+    private static final float MAX_STRENGTH = 10.0f; /**< Valor máximo de fuerza */
+    private static final float RESURRECT_PROB = 0.3f; /**< Probabilidad de resurrección */
+    private static final int WEAPONS_REWARD = 2; /**< Recompensa máxima de armas */
+    private static final int SHIELDS_REWARD = 3; /**< Recompensa máxima de escudos */
+    private static final int HEALTH_REWARD = 5; /**< Recompensa máxima de salud */
+    private static final int MAX_ATTACK = 3; /**< Máxima potencia de ataque */
+    private static final int MAX_SHIELD = 2; /**< Máxima potencia de escudo */
+    private static Random generator = new Random(); /**< Generador de números aleatorios */
 
     /**
      * Método para generar un número aleatorio entre 0 y max (exclusivo).

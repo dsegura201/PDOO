@@ -1,3 +1,7 @@
+/**
+ * @file Monster.java
+ * @brief Contiene la definición de la clase Monster.
+ */
 
 package irrgarten;
 

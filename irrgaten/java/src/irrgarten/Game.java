@@ -1,3 +1,9 @@
+/**
+ * @file Game.java
+ * @brief Clase que representa un juego en un laberinto en el juego Irrgarten.
+ *
+ * Este archivo contiene la clase Game que representa un juego en un laberinto en el juego Irrgarten.
+ */
 
 package irrgarten;
  

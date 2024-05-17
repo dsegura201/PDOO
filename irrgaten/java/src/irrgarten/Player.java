@@ -1,9 +1,11 @@
+/**
+ * @file Player.java
+ * @brief Contiene la definición de la clase Player.
+ */
 
 package irrgarten;
 
 import java.util.ArrayList;
-
-// VER ESQUEMA PARA VER COMO QUEDA DTOOD
 
 /**
  * @brief Clase que representa un jugador en el juego.

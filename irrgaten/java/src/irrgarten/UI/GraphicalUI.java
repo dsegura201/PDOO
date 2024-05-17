@@ -16,7 +16,6 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
     
     @Override
     public void showGame(GameState gameState) {
-        monsters.setText(gameState.getLog());
         tablero.setText(gameState.getLabyrinth());
         turno.setText(Integer.toString(gameState.getCurrentPlayer()));
         logs.setText(gameState.getLog());
