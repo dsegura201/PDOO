@@ -100,14 +100,11 @@ module Irrgarten
         def to_string
             weapons = ""
             shields = ""
-            (0...@weapons.size).each do |i|
-                weapons += @weapons[i].to_s
-            end
-            (0...@shields.size).each do |i|
-                shields += @shields[i].to_s
-            end
-            super.to_string + "\n[" + weapons + "]\n[" + shields + "]" + "\n"
+            @weapons.each { |weapon| weapons += weapon.to_string }
+            @shields.each { |shield| shields += shield.to_string }
+            super + "\n[Weapons: #{weapons}]\n[Shields: #{shields}]"
         end
+        
 
         def receiveWeapon(w)
             (0...@weapons.size).each do |i|

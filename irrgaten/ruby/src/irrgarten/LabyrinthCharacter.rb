@@ -11,8 +11,7 @@ module Irrgarten
       @row = nil
       @col = nil
     end
- 
-    ###############################################################
+    
     def copy(other)
       @name = other.name
       @intelligence = other.intelligence
@@ -54,9 +53,9 @@ module Irrgarten
     end
 
     def to_string
-      "Nombre: " + @nombre.to_s + ", inteligencia: " + @intelligence.to_s + ", fuerza: " + @strength.to_s + ", salud: " + @health.to_s
+      "Nombre: " + @name + ", inteligencia: " + @intelligence.to_s + ", fuerza: " + @strength.to_s + ", salud: " + @health.to_s + "\n"
     end
-
+    
     attr_reader :name, :row, :col, :intelligence, :strength, :health
   end
 end

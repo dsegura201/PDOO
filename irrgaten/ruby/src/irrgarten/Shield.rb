@@ -2,17 +2,17 @@
 #encoding: UTF-8
 
 module Irrgarten
-    class Shield < CombatElement
-        def initialize(protection, uses)
-            super(protection, uses)
-        end
-
-        def protect
-            produceEffect
-        end
-
-        def to_s
-            "S[" + super.to_s + "]"
-        end
+  class Shield < CombatElement
+    def initialize(power, uses)
+      super(power, uses)
     end
-end
+  
+    def protect
+      produceEffect
+    end
+  
+    def to_string
+      "S[#{@effect}, #{@uses}]"
+    end
+  end
+end  

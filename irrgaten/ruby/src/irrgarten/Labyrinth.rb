@@ -56,7 +56,7 @@ module Irrgarten
                 str += "\n"
             end
             str
-        end
+        end        
 
         def addMonster (row, col, monster)
             if posOK(row, col)

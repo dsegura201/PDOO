@@ -59,8 +59,13 @@ module Irrgarten
         end
 
         def getGameState
-            GameState.new(@labyrinth.to_string, @players.to_s, @monsters.to_s, @currentPlayerIndex, finished, @log)
+            player = ""
+            monster = ""
+            @players.each { |p| player += p.to_string }
+            @monsters.each { |m| monster += m.to_string }
+            GameState.new(@labyrinth.to_string, player, monster, @currentPlayerIndex, finished, @log)
         end
+        
 
         def configureLabyrinth
             @labyrinth.addBlock(Orientation::VERTICAL, 2, 2, 1)
