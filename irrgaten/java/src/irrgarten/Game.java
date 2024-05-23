@@ -185,17 +185,17 @@ public class Game {
     }
 
     /**
-     * Registra que el jugador ha ganado la partida.
+     * Registra que el jugador ha ganado el duelo.
      */
     private void logPlayerWon() {
         log += "El jugador ha ganado la partida!\n";
     }
 
     /**
-     * Registra que el monstruo ha ganado la partida.
+     * Registra que el monstruo ha ganado el duelo.
      */
     private void logMonsterWon() {
-        log += "El monstruo ha ganado la partida!\n";
+        log += "El monstruo ha ganado el duelo!\n";
 
     }
 

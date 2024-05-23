@@ -9,7 +9,7 @@ package irrgarten.controller;
 
 import irrgarten.Directions;
 import irrgarten.Game;
-import irrgarten.UI.TextUI;
+import irrgarten.UI.GraphicalUI;
 
 /**
  * @class Controller
@@ -22,7 +22,7 @@ import irrgarten.UI.TextUI;
 public class Controller {
     private Game game;
     /** < Instancia del juego */
-    private TextUI view;
+    private GraphicalUI view;
 
     /** < Instancia de la interfaz de usuario */
 
@@ -32,7 +32,7 @@ public class Controller {
      * @param game Instancia del juego.
      * @param view Instancia de la interfaz de usuario.
      */
-    public Controller(Game game, TextUI view) {
+    public Controller(Game game, GraphicalUI view) {
         this.game = game;
         this.view = view;
     }
