@@ -11,7 +11,7 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
     public GraphicalUI() {
         initComponents();
         setVisible(true);
-        cursors = new Cursors(this, true);
+        cursors = new Cursors(this, true); //////////// para que se vea el cuadro
     }
     
     @Override
