@@ -1,12 +1,37 @@
 
 HAGO METODOS EN LAS CLASES, EJEMPLO: GAME
 
-CURSORS: HAGO UN BOTON Y SI LO PRESIONO ACTIVO BOOLEAN
+CURSORS: HAGO UN BOTON Y SI LO PRESIONO ACTIVO BOOLEAN, boolean de cursors(get)
 
 UI::OVERRIDE::GRAPHICALUI TENGO UNA VARIABLE CURSORS Y PUEDO ACCEDER A BOOLEAN
                           SI SE PRESIONO EN EL BOTON BOOLEAN ES PRIVADA 
                           Y HAGO GETBOOLEAN Y HACER UN METODO PARA RECIBIR LA
                           INFORMACÍON DE CURSORS.GETBOOLEAN
+                            @Override
+                                public boolean change(){
+                                    return cursors.change();
+                            }
 
 EN CONTROLLER TENGO VARIABLES GAME Y VIEW, PUEDO ACCEDER AL METODO ANTERIOR
 DE VIEW PARA VER SI SE ACTIVO EL BOTON Y CON GAME EJECUTO EL METODO
+
+
+jButton1.setText("PULSA PARA COMENZAR");
+jLabel6.setText("Introduce nº jugadores:");
+
+private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    String input = jTextField1.getText();
+    int numeroJugadores;
+    try {
+        numeroJugadores = Integer.parseInt(input); // string a integer
+        if (numeroJugadores <= 0) 
+            JOptionPane.showMessageDialog(this, "El número de jugadores tiene que ser mayor que cero!");
+        else {
+            Game game = new Game(numeroJugadores);
+            Controller controller = new Controller (game, this);
+            controller.play();
+        }
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Introduce un número válido de jugadores!");
+    }
+}  

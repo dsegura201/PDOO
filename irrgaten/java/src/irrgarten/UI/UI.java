@@ -8,5 +8,4 @@ import irrgarten.GameState;
 public interface UI {
     public Directions nextMove();
     public void showGame(GameState gameState);
-    public boolean change();
 }
