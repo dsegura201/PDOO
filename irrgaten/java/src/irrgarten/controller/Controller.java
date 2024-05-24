@@ -49,6 +49,9 @@ public class Controller {
     public void play() {
         boolean endOfGame = false;
         while (!endOfGame) {
+            if (view.change() == true) {
+                game.changeFuzzy();
+            }
             view.showGame(game.getGameState());
             Directions direction = view.nextMove();
             endOfGame = game.nextStep(direction);

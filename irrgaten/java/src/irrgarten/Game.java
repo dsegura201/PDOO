@@ -183,6 +183,19 @@ public class Game {
         } else
             logPlayerSkipTurn();
     }
+    
+    /**
+     * Cambia todos los jugadores a instancias de FuzzyPlayer.
+     */
+    public void changeFuzzy() {
+        for (int i = 0; i < players.size(); i++) {
+            Player player = players.get(i);
+            FuzzyPlayer fuzzyPlayer = new FuzzyPlayer(player);
+            players.set(i, fuzzyPlayer);
+            labyrinth.updatePlayers(fuzzyPlayer);
+        }
+        currentPlayer = players.get(currentPlayerIndex);
+    }
 
     /**
      * Registra que el jugador ha ganado el duelo.

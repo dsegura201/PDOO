@@ -18,6 +18,11 @@ public class GraphicalUI extends javax.swing.JFrame implements UI {
     }
     
     @Override
+    public boolean change(){
+        return cursors.change();
+    }
+    
+    @Override
     public void showGame(GameState gameState) {
         tablero.setText(gameState.getLabyrinth());
         turno.setText(Integer.toString(gameState.getCurrentPlayer()));
