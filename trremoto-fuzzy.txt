@@ -6,6 +6,7 @@ LABYRINTH:
         int randomIndex = Dice.randomPos(moves.size());
         putPlayer(moves.get(randomIndex), p);
     }
+putpkaye2D es para corrdenadas x e y
     
     public ArrayList<Directions> validMoves2(int row, int col) {
         ArrayList<Directions> output = new ArrayList<>();
