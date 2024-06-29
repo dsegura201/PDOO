@@ -4,7 +4,7 @@ player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten
 lab.putPlayer2D(-1, -1, 2, 2, player)
 puts lab.to_string
 
-CONSTRUCTORES
+CONSTRUCTORES y copiaaaaaaaaaaaaaaaaaaaaaaa
 Point (int x, int y, int z)
     ...
 Point (int x, int y)
