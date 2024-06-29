@@ -1,8 +1,8 @@
-
-DIAGRAMAS DE CLASE
-    RECORDAR: +- Y SUBRAYADOS
-    DIBUJO DE ARRAYS EN GAME
-    FLECHAS Y HERENCIA REPASAR HOJA DE ROMBOS
+EX2
+lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
+player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
+lab.putPlayer2D(-1, -1, 2, 2, player)
+puts lab.to_string
 
 CONSTRUCTORES
 Point (int x, int y, int z)
