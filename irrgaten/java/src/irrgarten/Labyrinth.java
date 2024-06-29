@@ -47,6 +47,27 @@ public class Labyrinth {
         labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
 
+    public void earthquake(Player p) {  
+        ArrayList<Directions> moves = validMoves2(p.getRow(), p.getCol());
+        int tam = moves.size();
+        int i = Dice.randomPos(tam);
+        int[] pos = dir2Pos(p.getRow(), p.getCol(), moves.get(i));
+        putPlayer2D(p.getRow(), p.getCol(), pos[0], pos[1], p);
+    }
+    
+    public ArrayList<Directions> validMoves2(int row, int col) {
+        ArrayList<Directions> output = new ArrayList<>();
+        if (canStepOn(row+1, col) && !exitPos(row+1, col))
+            output.add(Directions.DOWN);
+        if (canStepOn(row-1, col) && !exitPos(row-1, col))
+            output.add(Directions.UP);
+        if (canStepOn(row, col+1) && !exitPos(row, col+1))
+            output.add(Directions.RIGHT);
+        if (canStepOn(row, col-1) && !exitPos(row, col-1))
+            output.add(Directions.LEFT);
+        return output;
+    }
+
     /**
      * @brief Método para esparcir jugadores en el laberinto.
      * @param players Lista de jugadores a esparcir.
