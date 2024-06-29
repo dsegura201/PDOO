@@ -1,0 +1,56 @@
+
+LABYRINTH:
+  metodo para terremoto
+
+GAME:
+    cambiar gamestate a this.earthquake = earthquake;
+    private boolean earthquake = false;
+    public void earthquake() {
+        if (!earthquake) {
+            for (int i = 0; i < players.size(); i++){
+                Player p = players.get(i);
+                labyrinth.earthquake(p);
+            }
+        }
+        earthquake = true;
+    }
+    o metodo de fuzzy
+
+MENU2 (igual que cursors):
+  private boolean pressed;
+  public boolean getPressed() {
+        setVisible(true);
+        return pressed;
+  }
+  private void YesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_YesButtonActionPerformed
+        pressed = true;
+        dispose();
+  }
+
+GRAPHICALUI:
+  menu = new Menu2(this, true);
+  @Override
+      public boolean makeEarthquake() {
+          return menu.getPressed();
+  }
+  showgame -> terremoto.setText(Boolean.toString(!gameState.getEarthquake()));
+
+CONTROLLER:
+  public void play() {
+          boolean endOfGame = false;
+          boolean conversion;
+          while (!endOfGame) {
+              view.showGame(game.getGameState()); 
+              if (!game.getGameState().getEarthquake()) { // si no ha habido
+                  conversion = view.makeEarthquake();
+                  if (conversion) { // si presiono si
+                      game.earthquake();
+                      view.showGame(game.getGameState());
+                  }  
+              }
+              Directions direction = view.nextMove();
+              endOfGame = game.nextStep(direction);
+          }
+          view.showGame(game.getGameState());
+          System.out.println("Ha ganado el jugador nº: " + game.getGameState().getCurrentPlayer());
+  }
