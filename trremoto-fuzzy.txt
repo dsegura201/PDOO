@@ -2,6 +2,7 @@
 LABYRINTH:
   public void earthquake(Player p) {  
         ArrayList<Directions> moves = validMoves2(p.getRow(), p.getCol());
+        // en vez de llamar a validmoves puedo llama a randomEmptyPos para pos random :)
         int tam = moves.size();
         int i = Dice.randomPos(tam);
         int[] pos = dir2Pos(p.getRow(), p.getCol(), moves.get(i));
