@@ -1,9 +1,0 @@
-public void earthquake(Player p) {  
-        int playerRow = p.getRow();
-        int playerCol = p.getCol();
-        ArrayList<Directions> moves = validMoves2(playerRow, playerCol);
-        int tam = moves.size();
-        int i = Dice.randomTeleport(tam);
-        int[] pos = dir2Pos(p.getRow(), p.getCol(), moves.get(i));
-        putPlayer2D(p.getRow(), p.getCol(), pos[0], pos[1], p);
-}
