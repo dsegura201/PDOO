@@ -6,7 +6,7 @@ LABYRINTH:
         int tam = moves.size();
         int i = Dice.randomPos(tam);
         int[] pos = dir2Pos(p.getRow(), p.getCol(), moves.get(i));
-        putPlayer2D(p.getRow(), p.getCol(), pos[0], pos[1], p);
+        putPlayer2D(p.getRow(), p.getCol(), pos[0], pos[1], p); // esta mejor ::::::::::::::::::::: pos[0], pos[1],
     }
     
     public ArrayList<Directions> validMoves2(int row, int col) {
