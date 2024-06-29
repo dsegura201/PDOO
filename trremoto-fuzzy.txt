@@ -1,5 +1,6 @@
 
 LABYRINTH:
+// o bien llamar a ranbdomemptypos directamente con pos[ROW] importante!
   public void earthquake(Player p) {  
         ArrayList<Directions> moves = validMoves2(p.getRow(), p.getCol()); // me dice a donde me puedo mover!
         int randomIndex = Dice.randomPos(moves.size());
