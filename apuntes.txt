@@ -3,6 +3,7 @@ putPlayer(Directions direction, Player player) // mueve el jugador A/A/I/D
 dir2Pos                                        // dada una fila, col y direccion (A/A/I/D) me devuelve la nueva fila y col
 private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player) mueve el jugador a una coordenada
 
+para mover al jugador usar cualquiera e insertar el juagdor es mejor 2d solo
 
 EX2
 lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
