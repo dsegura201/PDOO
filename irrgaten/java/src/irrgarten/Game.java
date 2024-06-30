@@ -194,7 +194,7 @@ public class Game {
             players.set(i, fuzzyPlayer);
             labyrinth.updatePlayers(fuzzyPlayer);
         }
-        currentPlayer = players.get(currentPlayerIndex);
+        currentPlayer = players.get(currentPlayerIndex); /****************************************************************************************/
     }
 
     /**
