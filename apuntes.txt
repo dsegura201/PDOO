@@ -15,6 +15,7 @@ ruby::ruby
     Irrgarten::Directions::UP
     Irrgarten::Dice.random_intelligence 
     Irrgarten::FuzzyPlayer.new(player)
+    controller = Control::Controller.new(game, text_ui)
 
 NEXTSTEP, mover un jugador:
     direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
