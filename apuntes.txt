@@ -1,6 +1,12 @@
 REWARDS:
     manageReward(winner); en nextStep de Game que usa receiveReward de Player
 
+ELIMINAR ARMA:
+    public void quitWeapon() {
+        weapons.clear();
+        //weapons.remove(weapons.size() - 1);
+    }
+
 ruby::ruby
     Directions::DOWN 
     Irrgarten::Directions::UP
