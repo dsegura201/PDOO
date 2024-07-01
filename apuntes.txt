@@ -9,6 +9,12 @@ EXAMEN OTRO GRUPO:
             elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
     System.out.println(((Weapon)elementosCombate.get(elementosCombate.size()-1)).attack());
 
+EXAMEN MI GRUPO:
+    lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
+    player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
+    lab.putPlayer2D(-1, -1, 2, 2, player)
+    puts lab.to_string
+
 REWARDS:
     Game::manageReward(winner); 
     en nextStep de Game que usa managerReward y este
@@ -52,12 +58,6 @@ PARA ACTUALIZAR FUZZYPLAYERS:
             currentPlayer = new FuzzyPlayer(currentPlayer);
             players.set(currentPlayerIndex, currentPlayer);
             labyrinth.updatePlayers(currentPlayer);
-
-EX2
-    lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
-    player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
-    lab.putPlayer2D(-1, -1, 2, 2, player)
-    puts lab.to_string
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
