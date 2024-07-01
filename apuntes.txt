@@ -1,6 +1,15 @@
 nextSTEP V2
 
-NO OLVIDAR: CTE!
+NO OLVIDAR: 
+    ->CTE!
+    -> ...
+
+LABYRINTH:
+    -PUTPLAYER
+    -PUTPLAYER2D
+    -VALIDMOVES
+    -DIR2POS
+    -RANDOMEMPTYPOS
 
 EXAMEN OTRO GRUPO:
     ArrayList<CombatElement> elementosCombate = new ArrayList<>();
@@ -20,6 +29,19 @@ REWARDS:
     en nextStep de Game que usa managerReward y este
     usa receiveReward de Player para recibir el arma
 
+NEXTSTEP, mover un jugador:
+    direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
+    labyrinth.putPlayer(direction, currentPlayer);
+
+PARA ACTUALIZAR POS:
+    updateOldPos(oldRow, oldCol);
+    players[oldRow][oldCol] = null;
+
+PARA ACTUALIZAR FUZZYPLAYERS:
+            currentPlayer = new FuzzyPlayer(currentPlayer);
+            players.set(currentPlayerIndex, currentPlayer);
+            labyrinth.updatePlayers(currentPlayer);
+
 ELIMINAR ARMA:
     public void quitWeapon() {
         weapons.clear();
@@ -34,30 +56,10 @@ ruby::ruby
     Irrgarten::FuzzyPlayer.new(player)
     controller = Control::Controller.new(game, text_ui)
 
-NEXTSTEP, mover un jugador:
-    direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
-    labyrinth.putPlayer(direction, currentPlayer);
-
-LABYRINTH:
-    -PUTPLAYER
-    -PUTPLAYER2D
-    -VALIDMOVES
-    -DIR2POS
-    -RANDOMEMPTYPOS
-
 MOVER UN JUGADOR (OPCIONES):
     putPlayer(Directions direction, Player player)                                         // mueve el jugador A/A/I/D
     dir2Pos                                                                                // dada una fila, col y direccion (A/A/I/D) me devuelve la nueva fila y col
     private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player)   // mueve el jugador a una coordenada
-
-PARA ACTUALIZAR POS:
-    updateOldPos(oldRow, oldCol);
-    players[oldRow][oldCol] = null;
-
-PARA ACTUALIZAR FUZZYPLAYERS:
-            currentPlayer = new FuzzyPlayer(currentPlayer);
-            players.set(currentPlayerIndex, currentPlayer);
-            labyrinth.updatePlayers(currentPlayer);
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
