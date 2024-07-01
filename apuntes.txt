@@ -2,6 +2,11 @@ PARA ACTUALIZAR POS:
     updateOldPos(oldRow, oldCol);
     players[oldRow][oldCol] = null;
 
+PARA ACTUALIZAR PLAYERS:
+            currentPlayer = new FuzzyPlayer(currentPlayer);
+            players.set(currentPlayerIndex, currentPlayer);
+            labyrinth.updatePlayers(currentPlayer);
+
 ::
     Directions::DOWN Irrgarten::Directions::UP
     Irrgarten::Dice.random_intelligence Irrgarten::FuzzyPlayer.new(player)
@@ -16,7 +21,6 @@ EX2
     player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
     lab.putPlayer2D(-1, -1, 2, 2, player)
     puts lab.to_string
-
 
 ESQUEMA NUEVO: 
 
