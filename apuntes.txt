@@ -1,3 +1,6 @@
+Directions::DOWN Irrgarten::Directions::UP
+Irrgarten::Dice.random_intelligence Irrgarten::FuzzyPlayer.new(player)
+
 
 putPlayer(Directions direction, Player player) // mueve el jugador A/A/I/D
 dir2Pos                                        // dada una fila, col y direccion (A/A/I/D) me devuelve la nueva fila y col
