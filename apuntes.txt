@@ -1,7 +1,9 @@
 nextSTEP V2
 
 REWARDS:
-    manageReward(winner); en nextStep de Game que usa receiveReward de Player
+    Game::manageReward(winner); 
+    en nextStep de Game que usa managerReward y este
+    usa receiveReward de Player para recibir el arma
 
 ELIMINAR ARMA:
     public void quitWeapon() {
