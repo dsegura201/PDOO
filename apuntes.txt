@@ -1,5 +1,7 @@
 nextSTEP V2
 
+NO OLVIDAR: CTE!
+
 EXAMEN OTRO GRUPO:
     ArrayList<CombatElement> elementosCombate = new ArrayList<>();
             elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
