@@ -25,7 +25,7 @@ putpkaye2D es para corrdenadas x e y
 
 GAME:
     cambiar gamestate a this.earthquake = earthquake;
-    private boolean earthquake = false;
+    EN GMAE: private boolean earthquake = false;
     public void earthquake() {
         if (!earthquake) {
             for (int i = 0; i < players.size(); i++){
