@@ -246,4 +246,15 @@ public class Player extends LabyrinthCharacter {
     private void inConquested() {
         consecutiveHITS += 1;
     }
+
+    /**
+     * @brief Elimina todas las armas del inventario del jugador.
+     *
+     * Este método limpia toda la lista de armas, eliminando efectivamente
+     * todas las armas del inventario del jugador. 
+     */
+    public void quitWeapon() {
+        weapons.clear();
+        //weapons.remove(weapons.size() - 1);
+    }
 }
