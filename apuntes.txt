@@ -7,6 +7,7 @@ ELIMINAR ARMA:
     public void quitWeapon() {
         weapons.clear();
         //weapons.remove(weapons.size() - 1);
+        //para añadir con la baraja
     }
 
 ruby::ruby
