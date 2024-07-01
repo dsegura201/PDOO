@@ -1,5 +1,12 @@
 nextSTEP V2
 
+EXAMEN OTRO GRUPO:
+    ArrayList<CombatElement> elementosCombate = new ArrayList<>();
+            elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
+            elementosCombate.add(new FaultyWeapon(Dice.shieldPower(), Dice.usesLeft()));
+            elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
+    System.out.println(((Weapon)elementosCombate.get(elementosCombate.size()-1)).attack());
+
 REWARDS:
     Game::manageReward(winner); 
     en nextStep de Game que usa managerReward y este
