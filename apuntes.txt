@@ -41,7 +41,7 @@ PARA ACTUALIZAR FUZZYPLAYERS:
             currentPlayer = new FuzzyPlayer(currentPlayer);
             players.set(currentPlayerIndex, currentPlayer);
             labyrinth.updatePlayers(currentPlayer);
-
+******************************************************************************************************
 ELIMINAR ARMA:
     public void quitWeapons() 
         if (!active) {
@@ -49,7 +49,6 @@ ELIMINAR ARMA:
                 Player p = players.get(i); // en vez de recorrer todos, puede ser solo el current!
                 p.quitWeapon();
         active = true;
-    
     public boolean gotWeapons() 
         boolean weapon = false;
         for (int i = 0; i < players.size(); i++) 
@@ -58,7 +57,19 @@ ELIMINAR ARMA:
                 weapon = true;
                 break;
         return weapon;
-
+    public void play() 
+            boolean endOfGame = false;
+            boolean conversion;
+            while (!endOfGame) 
+                view.showGame(game.getGameState());
+                if (!game.getGameState().getActive() && game.gotWeapons()) 
+                    conversion = view.getActive();
+                    if (conversion) 
+                        game.quitWeapons();
+                        view.showGame(game.getGameState());
+                Directions direction = view.nextMove();
+                endOfGame = game.nextStep(direction);
+******************************************************************************************************
 ruby::ruby
     Directions::DOWN 
     Irrgarten::Directions::UP
