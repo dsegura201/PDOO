@@ -43,11 +43,21 @@ PARA ACTUALIZAR FUZZYPLAYERS:
             labyrinth.updatePlayers(currentPlayer);
 
 ELIMINAR ARMA:
-    public void quitWeapon() {
-        weapons.clear();
-        //weapons.remove(weapons.size() - 1);
-        //para añadir con la baraja
-    }
+    public void quitWeapons() 
+        if (!active) {
+            for (int i = 0; i < players.size(); i++) 
+                Player p = players.get(i); // en vez de recorrer todos, puede ser solo el current!
+                p.quitWeapon();
+        active = true;
+    
+    public boolean gotWeapons() 
+        boolean weapon = false;
+        for (int i = 0; i < players.size(); i++) 
+            Player p = players.get(i); // en vez de recorrer todos, puede ser solo el current!
+            if (p.gotWeapon()){
+                weapon = true;
+                break;
+        return weapon;
 
 ruby::ruby
     Directions::DOWN 
