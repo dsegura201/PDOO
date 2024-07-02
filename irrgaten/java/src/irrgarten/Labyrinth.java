@@ -49,10 +49,8 @@ public class Labyrinth {
 
     public void earthquake(Player p) {  
         ArrayList<Directions> moves = validMoves2(p.getRow(), p.getCol());
-        int tam = moves.size();
-        int i = Dice.randomPos(tam);
-        int[] pos = dir2Pos(p.getRow(), p.getCol(), moves.get(i));
-        putPlayer2D(p.getRow(), p.getCol(), pos[0], pos[1], p);
+        int randomIndex = Dice.randomPos(moves.size());
+        putPlayer(moves.get(randomIndex), p);
     }
     
     public ArrayList<Directions> validMoves2(int row, int col) {
