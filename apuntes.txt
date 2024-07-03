@@ -43,7 +43,6 @@ PARA -transformar- PLAYER EN MONSTER:
                     updateOldPos(row, col);   
                 else 
                     players[player.getRow()][player.getCol()] = player;
-
         public void updatePlayers2(Monster monster, int row, int col) 
             if (monster == null) 
                 monsters[row][col] = null;
@@ -53,23 +52,24 @@ PARA -transformar- PLAYER EN MONSTER:
     MONSTER:
         public Monster(Player player) 
             super(String.valueOf(player.getNumber()), player.getIntelligence(), player.getStrength(), player.getHealth());
+        public Player(char number, Monster monster) 
+            this(number, monster.getIntelligence(), monster.getStrength());
     GAME:
         public void transformPlayerToMonster(int playerIndex) 
-        if (playerIndex >= 0 && playerIndex < players.size()) 
-            Player player = players.get(playerIndex);
-            Monster monster = new Monster(player);
-            players.remove(playerIndex);  
-            monsters.add(monster);      
-            labyrinth.updatePlayers2(null, player.getRow(), player.getCol());  
-            labyrinth.addMonster(player.getRow(), player.getCol(), monster);  
-
-        public void transformMonsterToPlayer(int monsterIndex) {
+            if (playerIndex >= 0 && playerIndex < players.size()) 
+                Player player = players.get(playerIndex);
+                Monster monster = new Monster(player);
+                players.remove(playerIndex);  
+                monsters.add(monster);      
+                labyrinth.updatePlayers2(null, player.getRow(), player.getCol());  
+                labyrinth.addMonster(player.getRow(), player.getCol(), monster);  
+        public void transformMonsterToPlayer(int monsterIndex) 
             if (monsterIndex >= 0 && monsterIndex < monsters.size()) 
                 Monster monster = monsters.get(monsterIndex);
                 int row = monster.getRow();
                 int col = monster.getCol();
                 int tam = players.size();
-                Player player = new Player((char) (tam + '0'), monster.getIntelligence(), monster.getStrength());
+                Player player = new Player((char) (tam + '0'), monster);
                 monsters.remove(monsterIndex);  // Eliminar el monstruo de la lista
                 players.add(player);            // Agregar el nuevo jugador a la lista
                 labyrinth.updatePlayers2(null, monster.getRow(), monster.getCol()); // Actualizar el jugador en el laberinto
