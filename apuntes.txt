@@ -29,13 +29,13 @@ NEXTSTEP, mover un jugador:
 PARA ACTUALIZAR POS:
     updateOldPos(oldRow, oldCol);
     players[oldRow][oldCol] = null;
-
+******************************************************************************************************
 PARA ACTUALIZAR FUZZYPLAYERS:
             currentPlayer = new FuzzyPlayer(currentPlayer);
             players.set(currentPlayerIndex, currentPlayer);
             labyrinth.updatePlayers(currentPlayer);
 ******************************************************************************************************
-PARA ACTUALIZAR PLAYER EN MONSTER:
+PARA -transformar- PLAYER EN MONSTER:
     LAB:
         public void updatePlayers2(Player player, int row, int col) 
                 if (player == null) 
