@@ -4,24 +4,6 @@ NO OLVIDAR:
     ->CTE!
     -> ...
 ******************************************************************************************************
-EXAMEN OTRO GRUPO:
-    ArrayList<CombatElement> elementosCombate = new ArrayList<>();
-            elementosCombate.add(new Weapon(Dice.weaponPower(), Dice.usesLeft()));
-            elementosCombate.add(new Shield(Dice.shieldPower(), Dice.usesLeft()));
-            elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
-    System.out.println(((Weapon)elementosCombate.get(elementosCombate.size()-1)).attack());
-
-EXAMEN MI GRUPO:
-    lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
-    player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
-    lab.putPlayer2D(-1, -1, 2, 2, player)
-    puts lab.to_string
-******************************************************************************************************
-REWARDS:
-    Game::manageReward(winner); 
-    en nextStep de Game que usa managerReward y este
-    usa receiveReward de Player para recibir el arma
-******************************************************************************************************
 NEXTSTEP, mover un jugador:
     direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
     labyrinth.putPlayer(direction, currentPlayer);
@@ -82,6 +64,24 @@ PARA -transformar- PLAYER EN MONSTER:
                 players.add(player);            // Agregar el nuevo jugador a la lista
                 labyrinth.updatePlayers2(null, monster.getRow(), monster.getCol()); // Actualizar el jugador en el laberinto
                 labyrinth.putPlayer2D(-1, -1, row, col, player);
+******************************************************************************************************
+EXAMEN OTRO GRUPO:
+    ArrayList<CombatElement> elementosCombate = new ArrayList<>();
+            elementosCombate.add(new Weapon(Dice.weaponPower(), Dice.usesLeft()));
+            elementosCombate.add(new Shield(Dice.shieldPower(), Dice.usesLeft()));
+            elementosCombate.add(new FaultyWeapon(Dice.weaponPower(), Dice.usesLeft()));
+    System.out.println(((Weapon)elementosCombate.get(elementosCombate.size()-1)).attack());
+
+EXAMEN MI GRUPO:
+    lab = Irrgarten::Labyrinth.new(6, 6, 0, 3)
+    player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
+    lab.putPlayer2D(-1, -1, 2, 2, player)
+    puts lab.to_string
+******************************************************************************************************
+REWARDS:
+    Game::manageReward(winner); 
+    en nextStep de Game que usa managerReward y este
+    usa receiveReward de Player para recibir el arma
 ******************************************************************************************************
 ELIMINAR ARMA:
     public void quitWeapons() 
