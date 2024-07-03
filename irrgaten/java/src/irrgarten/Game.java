@@ -197,6 +197,14 @@ public class Game {
         currentPlayer = players.get(currentPlayerIndex); /****************************************************************************************/
     }
 
+     public void earthquake(Player p) {
+       for (int i = 0; i < players.size(); i++) {
+         Player p = players.get(i);
+         labyrinth.earthquake(p);
+       }
+     }
+
+
     /**
      * Registra que el jugador ha ganado el duelo.
      */
