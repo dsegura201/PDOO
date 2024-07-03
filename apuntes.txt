@@ -29,15 +29,10 @@ NEXTSTEP, mover un jugador:
 MOVER UN MONSTER:
     public void moveMonsterTo(Monster monster) 
         int[] pos = randomEmptyPos();
-        int newRow = pos[0];
-        int newCol = pos[1];
-        int oldRow = monster.getRow();
-        int oldCol = monster.getCol();
-        updateOldPos(oldRow, oldCol);
-        monsters[oldRow][oldCol] = null;
-        labyrinth[newRow][newCol] = MONSTER_CHAR;
-        monsters[newRow][newCol] = monster;
-        monster.setPos(newRow, newCol);
+        int newRow = pos[ROW]; int newCol = pos[COL];
+        int oldRow = monster.getRow(); int oldCol = monster.getCol();
+        updateOldPos(oldRow, oldCol); monsters[oldRow][oldCol] = null;
+        addMonster(newRow, newCol, monster);
 ******************************************************************************************************
 PARA ACTUALIZAR POS:
     updateOldPos(oldRow, oldCol);
