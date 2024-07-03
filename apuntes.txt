@@ -1,5 +1,11 @@
-nextSTEP V2
+EN VEZ DE USAR EL BOOLEAN EN GAME HACER:
+    public void quitWeapons()
+            currentPlayer.quitWeapon();
+            currentPlayer.setWeapon(true); // en vez de simplemente poner: variable = true;
+y en gameState de Game:
+    currentPlayer.getErase() al final
 
+nextSTEP V2
 NO OLVIDAR: 
     ->CTE!
     -> ...
