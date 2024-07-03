@@ -3,7 +3,7 @@ nextSTEP V2
 NO OLVIDAR: 
     ->CTE!
     -> ...
-
+******************************************************************************************************
 EXAMEN OTRO GRUPO:
     ArrayList<CombatElement> elementosCombate = new ArrayList<>();
             elementosCombate.add(new Weapon(Dice.weaponPower(), Dice.usesLeft()));
@@ -16,16 +16,16 @@ EXAMEN MI GRUPO:
     player = Irrgarten::Player.new(0, Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)  
     lab.putPlayer2D(-1, -1, 2, 2, player)
     puts lab.to_string
-
+******************************************************************************************************
 REWARDS:
     Game::manageReward(winner); 
     en nextStep de Game que usa managerReward y este
     usa receiveReward de Player para recibir el arma
-
+******************************************************************************************************
 NEXTSTEP, mover un jugador:
     direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
     labyrinth.putPlayer(direction, currentPlayer);
-
+******************************************************************************************************
 PARA ACTUALIZAR POS:
     updateOldPos(oldRow, oldCol);
     players[oldRow][oldCol] = null;
@@ -34,7 +34,7 @@ PARA ACTUALIZAR FUZZYPLAYERS:
             currentPlayer = new FuzzyPlayer(currentPlayer);
             players.set(currentPlayerIndex, currentPlayer);
             labyrinth.updatePlayers(currentPlayer);
-
+******************************************************************************************************
 PARA ACTUALIZAR PLAYER EN MONSTER:
     LAB:
         public void updatePlayers2(Player player, int row, int col) 
@@ -43,7 +43,11 @@ PARA ACTUALIZAR PLAYER EN MONSTER:
                     updateOldPos(row, col);   
                 else 
                     players[player.getRow()][player.getCol()] = player;
-    MOSNTER:
+
+        public void removeMonster(int row, int col){
+            if (posOK(row, col) && monsterPos(row, col)) 
+                labyrinth[row][col] = EMPTY_CHAR;
+    MONSTER:
         public Monster(Player player) 
             super(String.valueOf(player.getNumber()), player.getIntelligence(), player.getStrength(), player.getHealth());
     GAME:
@@ -55,6 +59,15 @@ PARA ACTUALIZAR PLAYER EN MONSTER:
             monsters.add(monster);      
             labyrinth.updatePlayers2(null, player.getRow(), player.getCol());  
             labyrinth.addMonster(player.getRow(), player.getCol(), monster);  
+
+        public void transformMonsterToPlayer(int monsterIndex) 
+            if (monsterIndex >= 0 && monsterIndex < monsters.size()) 
+                Monster monster = monsters.get(monsterIndex);
+                Player player = new Player((char) (0 + '0'), monster.getIntelligence(), monster.getStrength());
+                monsters.remove(monsterIndex);  // Eliminar el monstruo de la lista
+                players.add(player);            // Agregar el nuevo jugador a la lista
+                labyrinth.updatePlayers2(player, player.getRow(), player.getCol()); // Actualizar el jugador en el laberinto
+                labyrinth.removeMonster(player.getRow(), player.getCol()); // Eliminar el monstruo del laberinto
 ******************************************************************************************************
 ELIMINAR ARMA:
     public void quitWeapons() 
@@ -96,7 +109,7 @@ MOVER UN JUGADOR (OPCIONES):
     dir2Pos                                                                                // dada una fila, col y direccion (A/A/I/D) me devuelve la nueva fila y col
     private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player)   // mueve el jugador a una coordenada
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+******************************************************************************************************
 
 CONSTRUCTORES y copiaaaaaaaaaaaaaaaaaaaaaaa
 Point (int x, int y, int z)
@@ -163,7 +176,7 @@ RUBY PRIVATE
     private : metodoInstanciaPrivado
     private_class_method : metodoClasePrivado
 
-***********************************************************
+******************************************************************************************************
 // METODOS ARRAYLIST (NO []!!!!)
 ArrayList<Directions> validMoves
     boolean contained = validMoves.contains(direction)
@@ -184,7 +197,7 @@ private int[] dir2Pos(...) {
 // DEVOLVER OBJ (JAVA/RUBY)
 return new Shield(Dice.shieldPower(), Dice.usesLeft());
 Weapon.new(Dice.weapon_power, Dice.uses_left)
-***********************************************************
+******************************************************************************************************
 
 WEAPON / SHIELD                                        MONSTER
     -POWER / PROTECTION                                 -DEAD
