@@ -1,4 +1,3 @@
-
 LABYRINTH:
 // o bien llamar a ranbdomemptypos directamente con pos[ROW] importante! cte!!!!!!
   public void earthquake(Player p) {  
@@ -36,6 +35,14 @@ GAME:
         earthquake = true;
     }
     o metodo de fuzzy
+
+(opcion de manu)
+  EN VEZ DE USAR EL BOOLEAN EN GAME HACER:
+      public void quitWeapons()
+              currentPlayer.quitWeapon();
+              currentPlayer.setWeapon(true); // en vez de simplemente poner: variable = true;
+  y en gameState de Game:
+      currentPlayer.getErase() al final
 
 MENU2 (igual que cursors):
   private boolean pressed;
