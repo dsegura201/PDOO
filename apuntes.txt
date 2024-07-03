@@ -44,9 +44,12 @@ PARA ACTUALIZAR PLAYER EN MONSTER:
                 else 
                     players[player.getRow()][player.getCol()] = player;
 
-        public void removeMonster(int row, int col){
-            if (posOK(row, col) && monsterPos(row, col)) 
-                labyrinth[row][col] = EMPTY_CHAR;
+        public void updatePlayers2(Monster monster, int row, int col) 
+            if (monster == null) 
+                monsters[row][col] = null;
+                updateOldPos(row, col);   
+            else 
+                monsters[monster.getRow()][monster.getCol()] = monster;
     MONSTER:
         public Monster(Player player) 
             super(String.valueOf(player.getNumber()), player.getIntelligence(), player.getStrength(), player.getHealth());
@@ -60,14 +63,17 @@ PARA ACTUALIZAR PLAYER EN MONSTER:
             labyrinth.updatePlayers2(null, player.getRow(), player.getCol());  
             labyrinth.addMonster(player.getRow(), player.getCol(), monster);  
 
-        public void transformMonsterToPlayer(int monsterIndex) 
+        public void transformMonsterToPlayer(int monsterIndex) {
             if (monsterIndex >= 0 && monsterIndex < monsters.size()) 
                 Monster monster = monsters.get(monsterIndex);
-                Player player = new Player((char) (0 + '0'), monster.getIntelligence(), monster.getStrength());
+                int row = monster.getRow();
+                int col = monster.getCol();
+                int tam = players.size();
+                Player player = new Player((char) (tam + '0'), monster.getIntelligence(), monster.getStrength());
                 monsters.remove(monsterIndex);  // Eliminar el monstruo de la lista
                 players.add(player);            // Agregar el nuevo jugador a la lista
-                labyrinth.updatePlayers2(player, player.getRow(), player.getCol()); // Actualizar el jugador en el laberinto
-                labyrinth.removeMonster(player.getRow(), player.getCol()); // Eliminar el monstruo del laberinto
+                labyrinth.updatePlayers2(null, monster.getRow(), monster.getCol()); // Actualizar el jugador en el laberinto
+                labyrinth.putPlayer2D(-1, -1, row, col, player);
 ******************************************************************************************************
 ELIMINAR ARMA:
     public void quitWeapons() 
