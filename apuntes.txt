@@ -4,13 +4,6 @@ NO OLVIDAR:
     ->CTE!
     -> ...
 
-LABYRINTH:
-    -PUTPLAYER
-    -PUTPLAYER2D
-    -VALIDMOVES
-    -DIR2POS
-    -RANDOMEMPTYPOS
-
 EXAMEN OTRO GRUPO:
     ArrayList<CombatElement> elementosCombate = new ArrayList<>();
             elementosCombate.add(new Weapon(Dice.weaponPower(), Dice.usesLeft()));
@@ -41,6 +34,27 @@ PARA ACTUALIZAR FUZZYPLAYERS:
             currentPlayer = new FuzzyPlayer(currentPlayer);
             players.set(currentPlayerIndex, currentPlayer);
             labyrinth.updatePlayers(currentPlayer);
+
+PARA ACTUALIZAR PLAYER EN MONSTER:
+    LAB:
+        public void updatePlayers2(Player player, int row, int col) 
+                if (player == null) 
+                    players[row][col] = null;
+                    updateOldPos(row, col);   
+                else 
+                    players[player.getRow()][player.getCol()] = player;
+    MOSNTER:
+        public Monster(Player player) 
+            super(String.valueOf(player.getNumber()), player.getIntelligence(), player.getStrength(), player.getHealth());
+    GAME:
+        public void transformPlayerToMonster(int playerIndex) 
+        if (playerIndex >= 0 && playerIndex < players.size()) 
+            Player player = players.get(playerIndex);
+            Monster monster = new Monster(player);
+            players.remove(playerIndex);  
+            monsters.add(monster);      
+            labyrinth.updatePlayers2(null, player.getRow(), player.getCol());  
+            labyrinth.addMonster(player.getRow(), player.getCol(), monster);  
 ******************************************************************************************************
 ELIMINAR ARMA:
     public void quitWeapons() 
