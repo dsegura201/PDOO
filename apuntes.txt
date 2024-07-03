@@ -9,12 +9,24 @@ NEXTSTEP, mover un jugador:
     labyrinth.putPlayer(direction, currentPlayer);
 ******************************************************************************************************
 MOVER UN MONSTER:
-    public void moveMonsterTo(Monster monster) 
+    public void moveMonsterTo(Monster monster) // random
         int[] pos = randomEmptyPos();
         int newRow = pos[ROW]; int newCol = pos[COL];
         int oldRow = monster.getRow(); int oldCol = monster.getCol();
         updateOldPos(oldRow, oldCol); monsters[oldRow][oldCol] = null;
         addMonster(newRow, newCol, monster);
+    public void moveMonsterTo(Monster monster) // NO random
+            int oldRow = monster.getRow();
+            int oldCol = monster.getCol();
+            ArrayList<Directions> moves = validMoves2(oldRow, oldCol);
+            int randomIndex = Dice.randomPos(moves.size());
+            Directions newDir = moves.get(randomIndex);
+            int [] newPos = dir2Pos(oldRow, oldCol, newDir);
+            int newRow = newPos[ROW];
+            int newCol = newPos[COL];
+            updateOldPos(oldRow, oldCol);
+            monsters[oldRow][oldCol] = null;
+            addMonster(newRow, newCol, monster);
 ******************************************************************************************************
 PARA ACTUALIZAR POS:
     updateOldPos(oldRow, oldCol);
