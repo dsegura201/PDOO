@@ -5,6 +5,8 @@ EN VEZ DE USAR EL BOOLEAN EN GAME HACER:
 y en gameState de Game:
     currentPlayer.getErase() al final
 
+VER GUIA.txt
+
 nextSTEP V2
 NO OLVIDAR: 
     ->CTE!
