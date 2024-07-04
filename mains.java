@@ -1,4 +1,4 @@
-EN VEZ DE USAR EL BOOLEAN EN GAME HACER:
+(manu)EN VEZ DE USAR EL BOOLEAN EN GAME HACER:
     public void quitWeapons()
             currentPlayer.quitWeapon();
             currentPlayer.setWeapon(true); // en vez de simplemente poner: variable = true;
