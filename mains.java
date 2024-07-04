@@ -10,7 +10,7 @@ VER GUIA.txt
 nextSTEP V2
 NO OLVIDAR: 
     ->CTE!
-    -> ...
+    ->@@ ruby!
 ******************************************************************************************************
 NEXTSTEP, mover un jugador:
     direction = actualDirection(preferredDirection); ACTUA COMO FILTRO USANDO MOVE(ver este)
