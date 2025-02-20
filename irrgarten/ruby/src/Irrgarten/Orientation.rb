@@ -3,7 +3,7 @@
 
 module Irrgarten
     module Orientation
-        HORIZONTAL=:horizontal  
-        VERTICAL=:right 
+        VERTICAL=:vertical 
+        HORIZONTAL=:horizontal 
     end
 end

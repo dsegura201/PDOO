@@ -1,0 +1,28 @@
+
+#encoding: UTF-8
+
+module Irrgarten    
+    class Shield
+        def initialize(protection, uses)
+            @protection = protection
+            @uses = uses
+        end
+
+        def attack
+            if @uses > 0
+                @uses -= 1
+                @protection
+            else
+                0.0
+            end
+        end
+
+        def discard
+            Dice.discard_element(@uses)
+        end
+
+        def to_s
+            "[#{@protection}, #{@uses}]"
+        end
+    end
+end 
