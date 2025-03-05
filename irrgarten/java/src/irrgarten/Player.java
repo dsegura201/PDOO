@@ -33,8 +33,8 @@ public class Player {
         this.row = INVALID_POS;
         this.col = INVALID_POS;
         this.consecutiveHits = 0;
-        shields = new ArrayList<>();
-        weapons = new ArrayList<>();
+        this.shields = new ArrayList<>();
+        this.weapons = new ArrayList<>();
     }
     
     public void resurrect() {
