@@ -10,6 +10,7 @@ public class Player {
     private static final int MAX_SHIELDS = 3;
     private static final int INITIAL_HEALTH = 10;
     private static final int HITS2LOSE = 3;
+    private static final int INVALID_POS = -1;
     
     private String name;
     private char number;
@@ -18,7 +19,7 @@ public class Player {
     private float health;
     private int row;
     private int col;
-    private int consecutiveHits = 0;
+    private int consecutiveHits;
     
     private ArrayList<Shield> shields;
     private ArrayList<Weapon> weapons;
@@ -29,10 +30,11 @@ public class Player {
         this.strength = strength;
         this.health = INITIAL_HEALTH;
         this.name = "Player #" + number;
+        this.row = INVALID_POS;
+        this.col = INVALID_POS;
+        this.consecutiveHits = 0;
         shields = new ArrayList<>();
         weapons = new ArrayList<>();
-        this.row = -1;
-        this.col = -1;
     }
     
     public void resurrect() {
