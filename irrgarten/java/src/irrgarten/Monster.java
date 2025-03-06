@@ -48,10 +48,10 @@ public class Monster {
     
     public String toString() {
         return "Nombre: " + name +
-               "Inteligencia: " + intelligence +
-               "Fuerza: " + strength + 
-               "Salud: " + health +
-               "Fila: " + row + 
-               "Columna: " + col + "\n";
+               " Inteligencia: " + intelligence +
+               " Fuerza: " + strength + 
+               " Salud: " + health +
+               " Fila: " + row + 
+               " Columna: " + col + "\n";
     }
 }
