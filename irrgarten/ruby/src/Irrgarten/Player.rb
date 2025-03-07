@@ -19,7 +19,7 @@ module Irrgarten
             @col = nil 
             @shields = Array.new
             @weapons = Array.new
-        end
+        end 
 
         def resurrect
             @shields.clear 
@@ -45,6 +45,66 @@ module Irrgarten
             manage_hit(received_attack)
         end
 
+        # metodo receiveReward
+        # metodo receiveWeapon
+        # metodo receiveShield
+
+        def manage_hit(received_attack)
+            false
+        end
+
+        def new_weapon
+            w = Weapon.new(Dice.weapon_power, Dice.uses_left)
+            w
+        end
+
+        def new_shield
+            s = Shield.new(Dice.shield_power, Dice.uses_left)
+            s
+        end
+
+        def defensive_energy
+            @intelligence + sum_shields
+        end
+
+        def reset_hits
+            @consecutive_hits = 0
+        end
+
+        def got_wounded
+            @health -= 1
+        end
+
+        def inc_consecutive_hits
+            @consecutive_hits += 1
+        end
+
+        def sum_weapons
+            sum = 0.0
+            # ver times
+            (0...@weapons.length).each do |i|
+                sum += @weapons[i].attack
+            end
+            sum
+        end   
+
+        def sum_shields
+            sum = 0.0
+            # ver times
+            (0...@shields.length).each do |i|
+                sum += @shields[i].protect
+            end
+            sum
+        end   
+
+        def to_string
+            str = ""
+            str += "Nombre: #{@name}, " 
+            str += "Inteligencia: #{@intelligence}, " 
+            str += "Fuerza: #{@strength}, " 
+            str += "Salud: #{@health}\n"
+            str 
+        end
 
         attr_reader :number, :row, :col
 

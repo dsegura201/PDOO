@@ -141,8 +141,6 @@ public class Player {
         return "Nombre: " + name +
                "Inteligencia: " + intelligence +
                "Fuerza: " + strength + 
-               "Salud: " + health +
-               "Fila: " + row + 
-               "Columna: " + col + "\n";
+               "Salud: " + health + "\n";
     }
 }

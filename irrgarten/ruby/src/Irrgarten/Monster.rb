@@ -26,7 +26,7 @@ module Irrgarten
             @col = col
         end
         
-        private
+        #private: pone a todos privados
         def got_wounded
             @health -= 1
         end
@@ -45,5 +45,7 @@ module Irrgarten
         end
         
         attr_reader :row, :col 
+        
+        private :got_wounded
     end
 end
