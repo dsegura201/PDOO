@@ -1,4 +1,4 @@
-
+ 
 
 package irrgarten;
 
@@ -35,6 +35,8 @@ public class Player {
         this.consecutiveHits = 0;
         this.shields = new ArrayList<>();
         this.weapons = new ArrayList<>();
+        // para fijo:
+        //Shield[] shields = new Shield[10];
     }
     
     public void resurrect() {

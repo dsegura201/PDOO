@@ -1,16 +1,18 @@
 
 #encoding: UTF-8 
 
-require_relative '../Irrgarten/Shield'
+require_relative '../Irrgarten/Monster'
+require_relative '../Irrgarten/Dice'
  
 module Main
   class MainRuby
     def initialize
       
-      s = Irrgarten::Shield.new(0.5, 2)
-      puts s.to_s
-      puts s.inspect
-
+      m1 = Irrgarten::Monster.new("M1", Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)
+      puts m1.to_string
+      
+      #puts s.to_s
+      #puts s.inspect
     end
   end
 end
