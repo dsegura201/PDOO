@@ -28,7 +28,7 @@ public class Labyrinth {
         this.exitRow = exitRow;
         this.exitCol = exitCol;
         players = new Player[nRows][nCols]; // aqui se inicializa
-        monsters = new Monster[nRows][nCols];
+        monsters = new Monster[nRows][nCols]; 
         labyrinth = new char[nRows][nCols];
         for (int i = 0; i < nRows; i++) {
             for (int j = 0; j < nCols; j++) {

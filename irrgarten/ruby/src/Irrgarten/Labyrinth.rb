@@ -14,7 +14,7 @@ module Irrgarten
         @@COL = 1;
 
         def initialize(nrows, ncols, exitrow, exitcol)
-
+ 
             @nrows = nrows
             @ncols = ncols
             @exitrow = exitrow
@@ -70,14 +70,54 @@ module Irrgarten
         end
 
         def can_step_on(row, col)
-            comprobar = pos_ok(row, col)
+            comprobar = pos_ok(row, col) 
             #revisar parentesis!!!
             comprobar = comprobar && (monster_pos(row, col) || exit_pos(row, col)) ||
                 empty_pos(row, col)
             comprobar
         end
 
+        def update_old_pos
+            if pos_ok(row, col)
+                if combat_pos(row, col)
+                    @labyrinth[row][col] = @@MONSTER_CHAR
+                else
+                    @labyrinth[row][col] = @@EMPTY_CHAR
+                end
+            end
+        end
 
+        def dir2_pos(row_inic, col_inic, direction)
+            case direction
+                when :up
+                row_inic -= 1
+                when :down
+                row_inic += 1
+                when :right
+                col_inic += 1
+                when :left
+                col_inic -= 1
+            end
+            [row_inic, col_inic]
+        end
+
+        def random_empty_pos
+            #!!!!
+            resultado = []
+            # Repetir mientras que NO sea vacia
+            begin
+                row = Dice.random_pos(@nrows)
+                col = Dice.random_pos(@ncols)
+            end while !empty_pos(row, col)
+            #!!!!
+            resultado << row
+            resultado << col
+            resultado
+        end
+          
+          
+
+ 
 
         def to_string
             str = ""

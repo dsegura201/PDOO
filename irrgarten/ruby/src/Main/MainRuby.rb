@@ -1,7 +1,7 @@
 
 #encoding: UTF-8 
 
-require_relative '../Irrgarten/Monster'
+require_relative '../Irrgarten/Player'
 require_relative '../Irrgarten/Dice'
 require_relative '../Irrgarten/Labyrinth'
  
@@ -9,10 +9,14 @@ module Main
   class MainRuby
     def initialize
       
-      m1 = Irrgarten::Monster.new("M1", Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)
-      puts m1.to_string
+      p = Irrgarten::Player.new('1', Irrgarten::Dice.random_intelligence, Irrgarten::Dice.random_strength)
+      lab = Irrgarten::Labyrinth.new(4, 4, 2, 2)
       
-      lab = Irrgarten::Labyrinth.new(5, 5, 2, 2)
+      p.new_weapon
+      p.attack
+      
+      puts p.to_string
+      puts p.attack
       puts lab.to_string
 
       #puts s.to_s

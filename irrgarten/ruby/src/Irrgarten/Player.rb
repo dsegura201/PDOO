@@ -1,9 +1,11 @@
 
 #encoding: UTF-8
 
+require_relative 'Weapon'
+
 module Irrgarten
     class Player
-        @@MAX_WEAPONS = 2
+        @@MAX_WEAPONS = 2 
         @@MAX_SHIELDS = 3
         @@INITIAL_HEALTH = 10
         @@HITS2LOSE = 3
@@ -38,7 +40,19 @@ module Irrgarten
         end
 
         def attack
-            @strength + sum_weapons
+            good_luck = Dice.luck
+            factor = 0
+            if good_luck
+                factor = Dice.good_luck
+            else
+                factor = Dice.bad_luck
+            end
+            if factor < 0
+                factor = 0
+            end
+            puts "Factor: "
+            puts factor
+            @strength + sum_weapons + factor
         end
 
         def defend(received_attack)
@@ -55,6 +69,7 @@ module Irrgarten
 
         def new_weapon
             w = Weapon.new(Dice.weapon_power, Dice.uses_left)
+            @weapons << w
             w
         end
 
@@ -101,14 +116,15 @@ module Irrgarten
             str = ""
             str += "Nombre: #{@name}, " 
             str += "Inteligencia: #{@intelligence}, " 
-            str += "Fuerza: #{@strength}, " 
+            str += "Fuerza: #{@strength}, "
+            str += "Suma armas: #{sum_weapons}, " 
             str += "Salud: #{@health}\n"
             str 
         end
 
         attr_reader :number, :row, :col
 
-        private :receive_weapon, :receive_shields, :new_weapon, :new_shield, 
-        :sum_weapons, :sum_shields, :manage_hit, :reset_hits, :got_wounded, :in_conquested
+        #private :receive_weapon, :receive_shields, :new_weapon, :new_shield, 
+        #:sum_weapons, :sum_shields, :manage_hit, :reset_hits, :got_wounded, :in_conquested
     end
 end
