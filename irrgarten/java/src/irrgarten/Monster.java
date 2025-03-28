@@ -1,12 +1,8 @@
 
-
-
-
 package irrgarten;
 
 public class Monster {
-    
-    
+     
     private static final int INITIAL_HEALTH = 5;
     private String name;
     private float intelligence;
@@ -42,8 +38,15 @@ public class Monster {
     }
     
     public boolean defend(float receivedAttack) {
-        //
-        return false;
+        boolean isDead = dead();
+        if (!isDead) {
+            float defensiveEnergy = Dice.intensity(intelligence);
+            if (defensiveEnergy < receivedAttack) {
+                gotWounded();
+                isDead = dead();
+            }
+        }
+        return isDead;
     }
     
     public String toString() {

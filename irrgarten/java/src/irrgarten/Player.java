@@ -13,7 +13,7 @@ public class Player {
     private static final int INVALID_POS = -1;
     
     private String name;
-    private char number;
+    private char number; 
     private float intelligence;
     private float strength;
     private float health;
@@ -51,6 +51,8 @@ public class Player {
         contains(Object o) → Verifica si un elemento está en la lista.
         clear() → Elimina todos los elementos de la lista.
         isEmpty() → Verifica si la lista está vacía.
+
+        que metodos hay para []?
         */
         shields.clear();
         weapons.clear();
@@ -79,7 +81,19 @@ public class Player {
         return health <= 0;
     }
     
-    // metodo move
+    // PR3
+    public Directions move(Directions direction, ArrayList<Directions> validMoves) {
+        int size = validMoves.size();
+        boolean contained = validMoves.contains(direction);
+        Directions dir;
+        if (size > 0 && !contained) {
+            dir = validMoves.get(0);
+        }
+        else {
+            dir = direction;
+        }
+        return dir;
+    }
     
     public float attack() {
         return strength + sumWeapons();
@@ -89,12 +103,69 @@ public class Player {
         return manageHit(receivedAttack);
     }
     
-    // metodo receiveReward
-    // metodo receiveWeapon
-    // metodo receiveShield
+    // PR3
+    private void receiveWeapon (Weapon w) {
+        for (int i = 0; i < weapons.size(); i++) {
+            Weapon wi = weapons.get(i);
+            boolean discard = wi.discard();
+            if (discard) {
+                weapons.remove(wi);
+            }
+        }
+        int size = weapons.size();
+        if (size < MAX_WEAPONS) {
+            weapons.add(w);
+        }
+    }
+
+    // PR3
+    private void receiveShield (Shield s) {
+        for (int i = 0; i < shields.size(); i++) {
+            Shield si = shields.get(i);
+            boolean discard = si.discard();
+            if (discard) {
+                shields.remove(si);
+            }
+        }
+        int size = shields.size();
+        if (size < MAX_SHIELDS) {
+            shields.add(s);
+        } 
+    }
     
+    // PR3
+    private void receiveReward() {
+        int wReward = Dice.weaponsReward();
+        int sReward = Dice.shieldsReward();
+        for (int i = 0; i < wReward; i++) {
+            Weapon wnew = newWeapon();
+            receiveWeapon(wnew);
+        }
+        for (int i = 0; i < sReward; i++) {
+            Shield snew = newShield();
+            receiveShield(snew);
+        }
+        int extraHealth = Dice.healthReward();
+        health += extraHealth;
+    }
+    
+    // PR3
     private boolean manageHit(float receivedAttack) {
-        return false;
+        float defense = defensiveEnergy();
+        boolean lose = false;
+        boolean dead = dead();
+        if (defense < receivedAttack) {
+            gotWounded();
+            incConsecutiveHits();
+        }
+        else {
+            resetHits();
+        }
+        if (consecutiveHits == HITS2LOSE || dead) {
+            resetHits();
+            lose = true;
+        }
+        return lose;
     }
     
     private Weapon newWeapon() {
@@ -138,9 +209,20 @@ public class Player {
     }
     
     public String toString() {
+        String armas = "";
+        String escudos = "";
+        for (int i = 0; i < weapons.size(); i++) {
+            armas += weapons.get(i).toString();
+        }
+        for (int i = 0; i < shields.size(); i++) {
+            escudos += shields.get(i).toString();
+        }
         return "Nombre: " + name +
+               "ID: " + number +
+               "Fuerza: " + strength +
                "Inteligencia: " + intelligence +
-               "Fuerza: " + strength + 
-               "Salud: " + health + "\n";
+               "Salud: " + health +
+               "Armas: " + armas + 
+               "Escudos: " + escudos + "\n";
     }
 }

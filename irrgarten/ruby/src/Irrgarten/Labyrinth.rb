@@ -36,9 +36,66 @@ module Irrgarten
 
         def have_a_winner
             @players[@exitrow][@exitcol] != nil
+        end 
+ 
+        def spread_players(players)
+            (0...@players.size).each do |i|
+                p = @players[i]
+                pos = random_empty_pos
+                put_player2D(-1, -1, pos[@@ROW], pos[@@COL], p)
+            end
         end
 
-        def spread_players(players)
+        def add_block(orientation, start_row, start_col, length)
+            inc_row = -1
+            inc_col = -1
+            if orientation == Orientation::VERTICAL  
+                incRow = 1
+                incCol = 0
+            else
+                inc_row = 0
+                inc_col = 1
+            end
+            row = start_row
+            col = start_col
+            while pos_ok(row, col) && empty_pos(row, col) && length > 0
+                @labyrinth[row][col] = @@BLOCK_CHAR
+                length -= 1
+                row += inc_col
+                col += inc_col
+            end
+        end
+
+        def put_player2D(old_row, old_col, row, col, player)
+            output = nil
+            if can_step_on(row, col)
+                if pos_ok(old_row, old_col)
+                    p = @players[old_row][old_col]
+                    if p == player
+                        update_old_pos(old_row, old_col)
+                        @players[old_row][old_col] = nil
+                    end
+                end
+                monster_position = monster_pos(row, col)
+                if (monster_position)
+                    @labyrinth[row][col] = @@COMBAT_CHAR
+                    output = @monsters[row][col]
+                else
+                    number = player.getNumber
+                    @labyrinth[row][col] = number
+                end
+                @players[row][col] = player
+                player.set_pos(row, col)
+            end
+            output
+        end
+
+        def put_player(direction, player)
+            old_row = player.row
+            old_col = player.col 
+            new_pos = dir2_pos(old_row, old_col, direction)
+            monster = put_player2D(old_row, old_col, new_pos[@@ROW], new_pos[@@COL], player)
+            monster
         end
 
         def add_monster(row, col, monster)
@@ -114,10 +171,6 @@ module Irrgarten
             resultado << col
             resultado
         end
-          
-          
-
- 
 
         def to_string
             str = ""
@@ -129,6 +182,9 @@ module Irrgarten
                 str += "\n"
             end 
             str
-        end
+        end 
+
+        private :pos_ok, :empty_pos, :monster_pos, :empty_pos, 
+        :combat_pos, :can_step_on, :update_old_pos, :dir2pos, :random_empty_pos, :put_player2D
     end
 end 

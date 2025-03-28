@@ -3,6 +3,8 @@ package irrgarten;
 
 import java.util.ArrayList;
 
+// revisar en todas las clases java y ruby la visibliadad !!!!!!!!!!!!1
+
 public class Game {
     
     private static final int MAX_ROUNDS = 10;
@@ -14,7 +16,6 @@ public class Game {
     private ArrayList<Monster> monsters;  
     private Labyrinth labyrinth; 
             
-    
     public Game(int nPlayers) {
         players = new ArrayList<>();
         monsters = new ArrayList<>();
@@ -41,10 +42,62 @@ public class Game {
     }
     
     public void configureLabyrinth() {
-        
+        // cambiarlo
+        labyrinth.addBlock(Orientation.HORIZONTAL, 2, 1, 3);
+        Monster m1 = new Monster("M1", Dice.randomIntelligence(), Dice.randomStrength());
+        Monster m2 = new Monster("M2", Dice.randomIntelligence(), Dice.randomStrength());
+        labyrinth.addMonster(0, 2, m1);
+        labyrinth.addMonster(3, 1, m2);
+        monsters.add(m1);
+        monsters.add(m2);
     }
     
-    // Actualizar los *2 atributos que indican el jugador actual
+    public Directions actualDirection(Directions prefDirection) {
+        return prefDirection;
+    }
+
+    public GameCharacter combat(Monster monster) {
+        return GameCharacter.MONSTER;
+    }
+
+    public void manageReward(GameCharacter c) {
+
+    }
+
+    public void manageResurrection() {
+
+    }
+
+    
+
+    // QUE ES ESTO?
+    public boolean nextStep(Directions prefDirection) {
+        log = "";
+        boolean isDead = currentPlayer.dead();
+        if (!isDead) {
+            Directions direction = actualDirection(prefDirection);
+            if (direction != prefDirection) {
+                logPlayerNoOrders();
+            }
+            Monster monster = labyrinth.putPlayer(direction, currentPlayer);
+            if (monster ==  null) {
+                logNoMonster();
+            }
+            else {
+                GameCharacter winner = combat(monster);
+                manageReward(winner);
+            }
+        }
+        else {
+            manageResurrection();
+        }
+        boolean endGame = finished();
+        if (!endGame) {
+            nextPlayer();
+        }
+        return endGame;
+    }
+    
     private void nextPlayer() {
         if (currentPlayerIndex == players.size() - 1) {
             currentPlayerIndex = 0;
@@ -52,6 +105,7 @@ public class Game {
         else {
             currentPlayerIndex++;
         } 
+        // Actualizar los *2 atributos que indican el jugador actual
         // importante!: siempre que actualicemos el index, 
         // hay que actualiz current
         currentPlayer = players.get(currentPlayerIndex); 
