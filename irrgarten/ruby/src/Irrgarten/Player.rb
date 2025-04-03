@@ -28,7 +28,7 @@ module Irrgarten
             @shields.clear
             @weapons.clear  # <-- Error corregido aquí
             @health = @@INITIAL_HEALTH
-            @consecutive_hits = 0
+            reset_hits
         end
 
         def move(direction, valid_moves)
@@ -163,5 +163,5 @@ module Irrgarten
         private :receive_weapon, :receive_shield, :new_weapon, :new_shield, 
                 :sum_weapons, :sum_shields, :defensive_energy, :manage_hit, 
                 :reset_hits, :got_wounded, :inc_consecutive_hits
-    end
+    end 
 end

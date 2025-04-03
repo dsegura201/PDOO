@@ -27,7 +27,7 @@ public class Game {
             players.add(i, player);
         }
         currentPlayer = players.get(currentPlayerIndex);
-        labyrinth = new Labyrinth(12, 12, 2, 10);
+        labyrinth = new Labyrinth(5, 5, 2, 2);
         configureLabyrinth();
         labyrinth.spreadPlayers(players);
     }
@@ -79,12 +79,12 @@ public class Game {
         }
         logRounds(rounds, MAX_ROUNDS);
         return winner;
-    }
+    } 
 
     public void manageReward(GameCharacter winner) {
         if (winner == GameCharacter.PLAYER) {
             currentPlayer.receiveReward();
-            logResurrected();
+            logPlayerWon();
         } else {
             logMonsterWon();
         }

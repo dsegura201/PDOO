@@ -100,7 +100,7 @@ module Irrgarten
                 @monsters[row][col] = monster
                 monster.set_pos(row, col) # importante
             end
-        end
+        end 
 
         def valid_moves(row, col)
             output = Array.new

@@ -6,7 +6,7 @@ module Irrgarten
         def initialize(power, uses)
             @power = power
             @uses = uses
-        end
+        end 
 
         def attack
             if @uses > 0

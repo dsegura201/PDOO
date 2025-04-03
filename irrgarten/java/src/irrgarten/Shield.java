@@ -7,7 +7,7 @@
 package irrgarten;
 
 public class Shield {
-
+ 
     private float protection;  /**< Protección del escudo */
     private int uses;          /**< Número de usos restantes del escudo */
 

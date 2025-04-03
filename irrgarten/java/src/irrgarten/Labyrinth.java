@@ -3,7 +3,7 @@ package irrgarten;
 
 import java.util.ArrayList;
 
-public class Labyrinth {
+public class Labyrinth { 
 
     private static final char BLOCK_CHAR = 'X';
     private static final char EMPTY_CHAR = '-';

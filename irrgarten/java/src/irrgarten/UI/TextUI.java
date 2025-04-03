@@ -50,12 +50,17 @@ public class TextUI {
         return direction;
     }
     
-    public void showGame(GameState gameState) {   
-        System.out.println(gameState.getLabyrinth());
+    public void showGame(GameState gameState) {    
+        System.out.println("Jugadores: ");
         System.out.println(gameState.getPlayers());
+        System.out.println("Turno: ");
         System.out.println(gameState.getCurrentPlayer());
+        System.out.println("Monstruos: ");
         System.out.println(gameState.getMonsters());
+        System.out.println("Laberinto: ");
+        System.out.println(gameState.getLabyrinth());
+        System.out.println("Log: ");
         System.out.println(gameState.getLog());
-        System.out.println("Hay ganador" + gameState.getWinner());
+        System.out.println("Hay ganador: " + gameState.getWinner());
     }
 }

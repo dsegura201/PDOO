@@ -1,7 +1,7 @@
 
 #encoding: UTF-8
 
-module Irrgarten    
+module Irrgarten     
     class Shield
         def initialize(protection, uses)
             @protection = protection

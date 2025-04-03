@@ -10,7 +10,7 @@ public class Weapon {
 
     private float power;  /**< Potencia del arma */
     private int uses;     /**< Número de usos restantes del arma */
-
+ 
     /**
      * Constructor para inicializar el arma con su potencia y número de usos.
      * 

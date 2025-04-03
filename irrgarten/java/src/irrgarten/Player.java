@@ -85,14 +85,14 @@ public class Player {
     public Directions move(Directions direction, ArrayList<Directions> validMoves) {
         int size = validMoves.size();
         boolean contained = validMoves.contains(direction);
-        Directions dir;
+        Directions firstElement;
         if (size > 0 && !contained) {
-            dir = validMoves.get(0);
+            firstElement = validMoves.get(0);
         }
         else {
-            dir = direction;
+            firstElement = direction;
         }
-        return dir;
+        return firstElement;
     }
     
     public float attack() {
@@ -174,8 +174,7 @@ public class Player {
     }
     
     private Shield newShield() {
-        Shield s = new Shield(Dice.shieldPower(), Dice.usesLeft());
-        return s;
+        return new Shield(Dice.shieldPower(), Dice.usesLeft());
     }
     
     private float defensiveEnergy() {
@@ -218,11 +217,10 @@ public class Player {
             escudos += shields.get(i).toString();
         }
         return "Nombre: " + name +
-               "ID: " + number +
-               "Fuerza: " + strength +
-               "Inteligencia: " + intelligence +
-               "Salud: " + health +
-               "Armas: " + armas + 
-               "Escudos: " + escudos + "\n";
+               ", Fuerza: " + strength +
+               ", Inteligencia: " + intelligence +
+               ", Salud: " + health +
+               ", Armas: " + armas + 
+               ", Escudos: " + escudos + "\n";
     }
-}
+} 
