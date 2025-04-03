@@ -1,10 +1,10 @@
 
 #encoding: UTF-8
 
+require_relative './Player'
+
 module Irrgarten    
     class Labyrinth
-
- 
         @@BLOCK_CHAR = 'X';
         @@EMPTY_CHAR = '-';
         @@MONSTER_CHAR = 'M';
@@ -12,22 +12,17 @@ module Irrgarten
         @@EXIT_CHAR = 'E';
         @@ROW = 0;
         @@COL = 1;
-
         def initialize(nrows, ncols, exitrow, exitcol)
- 
             @nrows = nrows
             @ncols = ncols
             @exitrow = exitrow
             @exitcol = exitcol
-
             @players = Array.new(@nrows) {
                 Array.new(@ncols, nil)
             }
-
             @monsters = Array.new(@nrows) {
                 Array.new(@ncols, nil)
             }
-
             @labyrinth = Array.new(@nrows) {
                 Array.new(@ncols, @@EMPTY_CHAR)
             }
@@ -35,23 +30,24 @@ module Irrgarten
         end
 
         def have_a_winner
-            @players[@exitrow][@exitcol] != nil
+            winner = false
+            if @players[@exitrow][@exitcol] != nil
+                winner = true 
+            end
+            winner
         end 
  
         def spread_players(players)
-            (0...@players.size).each do |i|
-                p = @players[i]
+            players.each do |player|   
                 pos = random_empty_pos
-                put_player2D(-1, -1, pos[@@ROW], pos[@@COL], p)
+                put_player2D(-1, -1, pos[@@ROW], pos[@@COL], player)
             end
         end
-
+        
         def add_block(orientation, start_row, start_col, length)
-            inc_row = -1
-            inc_col = -1
             if orientation == Orientation::VERTICAL  
-                incRow = 1
-                incCol = 0
+                inc_row = 1
+                inc_col = 0
             else
                 inc_row = 0
                 inc_col = 1
@@ -61,7 +57,7 @@ module Irrgarten
             while pos_ok(row, col) && empty_pos(row, col) && length > 0
                 @labyrinth[row][col] = @@BLOCK_CHAR
                 length -= 1
-                row += inc_col
+                row += inc_row
                 col += inc_col
             end
         end
@@ -81,7 +77,7 @@ module Irrgarten
                     @labyrinth[row][col] = @@COMBAT_CHAR
                     output = @monsters[row][col]
                 else
-                    number = player.getNumber
+                    number = player.number 
                     @labyrinth[row][col] = number
                 end
                 @players[row][col] = player
@@ -106,6 +102,23 @@ module Irrgarten
             end
         end
 
+        def valid_moves(row, col)
+            output = Array.new
+            if can_step_on(row + 1, col)
+                output << (Directions::DOWN) 
+            end
+            if can_step_on(row - 1, col)
+                output << (Directions::UP) 
+            end
+            if can_step_on(row, col + 1)
+                output << (Directions::RIGHT)
+            end
+            if can_step_on(row, col - 1)
+                output << (Directions::LEFT)
+            end
+
+        end
+
         def pos_ok(row, col) 
             (row >= 0 && row < @nrows) && (col >= 0 && col < @ncols)
         end
@@ -127,11 +140,7 @@ module Irrgarten
         end
 
         def can_step_on(row, col)
-            comprobar = pos_ok(row, col) 
-            #revisar parentesis!!!
-            comprobar = comprobar && (monster_pos(row, col) || exit_pos(row, col)) ||
-                empty_pos(row, col)
-            comprobar
+            pos_ok(row, col) && empty_pos(row, col) || monster_pos(row, col) || exit_pos(row, col)
         end
 
         def update_old_pos
@@ -144,32 +153,35 @@ module Irrgarten
             end
         end
 
+        def update_players(old_player)
+            @players[old_player.row][old_player.col] = old_player
+        end
+
         def dir2_pos(row_inic, col_inic, direction)
             case direction
-                when :up
-                row_inic -= 1
-                when :down
-                row_inic += 1
-                when :right
-                col_inic += 1
-                when :left
-                col_inic -= 1
+                when Directions::UP
+                    row_inic -= 1
+                when Directions::DOWN
+                    row_inic += 1
+                when Directions::RIGHT
+                    col_inic += 1
+                when Directions::LEFT
+                    col_inic -= 1
             end
             [row_inic, col_inic]
         end
 
         def random_empty_pos
-            #!!!!
-            resultado = []
+            #resultado = []
             # Repetir mientras que NO sea vacia
             begin
                 row = Dice.random_pos(@nrows)
                 col = Dice.random_pos(@ncols)
-            end while !empty_pos(row, col)
-            #!!!!
-            resultado << row
-            resultado << col
-            resultado
+            end until empty_pos(row, col)
+            #resultado << row
+            #resultado << col
+            #resultado
+            [row, col]
         end
 
         def to_string
@@ -184,7 +196,7 @@ module Irrgarten
             str
         end 
 
-        private :pos_ok, :empty_pos, :monster_pos, :empty_pos, 
-        :combat_pos, :can_step_on, :update_old_pos, :dir2pos, :random_empty_pos, :put_player2D
+        private :pos_ok, :empty_pos, :monster_pos, :exit_pos, :combat_pos, 
+        :can_step_on, :update_old_pos, :dir2_pos, :random_empty_pos, :put_player2D
     end
 end 

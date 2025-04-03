@@ -86,7 +86,7 @@ public class Labyrinth {
     }
 
     // PR3
-    private ArrayList<Directions> validMoves(int row, int col) {
+    public ArrayList<Directions> validMoves(int row, int col) {
         ArrayList<Directions> output = new ArrayList<>();
         if (canStepOn(row + 1, col)) {
             output.add(Directions.DOWN);
@@ -114,6 +114,7 @@ public class Labyrinth {
     }
 
     public boolean monsterPos(int row, int col) {
+        // o monsters[row][col] != null (verlo en el resuelto)
         return posOK(row, col) && labyrinth[row][col] == MONSTER_CHAR;
     }
 

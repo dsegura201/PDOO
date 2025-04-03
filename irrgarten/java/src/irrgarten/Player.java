@@ -134,7 +134,7 @@ public class Player {
     }
     
     // PR3
-    private void receiveReward() {
+    public void receiveReward() {
         int wReward = Dice.weaponsReward();
         int sReward = Dice.shieldsReward();
         for (int i = 0; i < wReward; i++) {

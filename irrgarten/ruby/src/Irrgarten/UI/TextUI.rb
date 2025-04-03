@@ -1,6 +1,6 @@
 
 require 'io/console'
-require_relative 'directions'
+require_relative '../Directions'
 
 module UI
 
@@ -57,11 +57,18 @@ module UI
     end
 
     def show_game(game_state)
-
+      puts "Current Player: "
+      puts game_state.current_player
+      puts "Players: "
+      puts game_state.players
+      puts "Monsters: "
+      puts game_state.monsters
+      puts "Labyrinth: "
+      puts game_state.labyrinth
+      puts "Log: "
+      puts game_state.log
     end
-
   end # class   
-
 end # module   
 
 

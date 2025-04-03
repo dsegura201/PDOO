@@ -33,11 +33,12 @@ module Irrgarten
         def move (direction, valid_moves) 
             size = valid_moves.size
             contained = valid_moves.include?(direction)
-            dir = direction
             if size > 0 || !contained
-                dir = valid_moves[0]
+                first_element = valid_moves[0]
+                first_element
+            else
+                direction 
             end
-            dir
         end
 
         def set_pos(row, col)
@@ -75,7 +76,7 @@ module Irrgarten
         def receive_weapon(w)
             (0...@weapons.size).each do |i|
                 wi = @weapons[i]
-                discard = wi.discard
+                discard = wi&.discard
                 if discard
                     @weapons.delete(wi)
                 end
@@ -89,7 +90,7 @@ module Irrgarten
         def receive_shield(s)
             (0...@shields.size).each do |i|
                 si = @shields[i]
-                discard = si.discard
+                discard = si&.discard
                 if discard
                     @shields.delete(si)
                 end
@@ -102,30 +103,28 @@ module Irrgarten
 
         def manage_hit(received_attack)
             defense = defensive_energy
-            lose = false
-            is_dead = dead
             if defense < received_attack
                 got_wounded
                 inc_consecutive_hits
             else
                 reset_hits
             end
-            if consecutive_hits == @@HITS2LOSE || is_dead 
+            lose = false
+            if @consecutive_hits == @@HITS2LOSE || dead 
                 reset_hits
                 lose = true 
+            else
+                lose = false
             end
             lose
         end
 
         def new_weapon
-            w = Weapon.new(Dice.weapon_power, Dice.uses_left)
-            @weapons << w
-            w
+            Weapon.new(Dice.weapon_power, Dice.uses_left)
         end
 
         def new_shield
-            s = Shield.new(Dice.shield_power, Dice.uses_left)
-            s
+            Shield.new(Dice.shield_power, Dice.uses_left)
         end
 
         def defensive_energy
@@ -145,7 +144,7 @@ module Irrgarten
         end
 
         def sum_weapons
-            sum = 0.0
+            sum = 0
             # ver times
             (0...@weapons.length).each do |i|
                 sum += @weapons[i].attack
@@ -154,55 +153,33 @@ module Irrgarten
         end   
 
         def sum_shields
-            sum = 0.0
-            # ver times
+            sum = 0
             (0...@shields.length).each do |i|
                 sum += @shields[i].protect
             end
             sum
         end   
-
-
-        public String toString() {
-        String armas = "";
-        String escudos = "";
-        for (int i = 0; i < weapons.size(); i++) {
-            armas += weapons.get(i).toString();
-        }
-        for (int i = 0; i < shields.size(); i++) {
-            escudos += shields.get(i).toString();
-        }
-        return "Nombre: " + name +
-               "ID: " + number +
-               "Fuerza: " + strength +
-               "Inteligencia: " + intelligence +
-               "Salud: " + health +
-               "Armas: " + armas + 
-               "Escudos: " + escudos +"\n";
-
+        
         def to_string
             str = ""
-            armas = ""
-            escudos = ""
-            (0...@weapons.size).each do |i|
-                armas += @weapons[i].to_s
-            end
-            (0...@shields.size).each do |i|
-                escudos += @shields[i].to_s
-            end
+            weapons = ""
+            shields = ""
+            @weapons.each { |weapon| weapons += weapon.to_s }
+            @shields.each { |shield| shields += shield.to_s }
             str += "Nombre: #{@name}, " 
             str += "ID: #{@number}, " 
             str += "Fuerza: #{@strength}, "
             str += "Salud: #{@health}, "
             str += "Inteligencia: #{@intelligence}, " 
-            str += "Armas: #{armas}, " 
-            str += "Escudos: #{escudos} \n" 
+            str += "Armas: #{weapons}, " 
+            str += "Escudos: #{shields} \n" 
             str 
         end
 
-        attr_reader :number, :row, :col
+        attr_reader :number, :row, :col, :shields, :weapons, :consecutive_hits
 
         private :receive_weapon, :receive_shield, :new_weapon, :new_shield, 
-        :sum_weapons, :sum_shields, :manage_hit, :reset_hits, :got_wounded, :inc_consecutive_hits
+        :sum_weapons, :sum_shields, :defensive_energy, :manage_hit, :reset_hits, 
+        :got_wounded, :inc_consecutive_hits
     end
 end
