@@ -27,24 +27,19 @@ module Irrgarten
         end
 
         def defend (received_attack)
-            is_deaad = isDead
-            if !is_dead
+            id_dead = dead
+            if !id_dead
                 defensive_energy = Dice.intensity(@intelligence)
                 if defensive_energy < received_attack
                     got_wounded
-                    is_dead = dead 
+                    is_dead = dead
                 end
             end
             is_dead
         end
         
-        #private: pone a todos privados que haya por abajo
         def got_wounded
             @health -= 1
-        end
-
-        def defend(received_attack)
-            true
         end
 
         def to_string

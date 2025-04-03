@@ -8,7 +8,7 @@ module Irrgarten
             @uses = uses
         end
 
-        def attack
+        def protect
             if @uses > 0
                 @uses -= 1
                 @protection

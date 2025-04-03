@@ -61,7 +61,7 @@ module Irrgarten
             @@generator.rand(competence)
         end
 
-        def self.dicard_element(uses_left)
+        def self.discard_element(uses_left)
             probabilidad = uses_left.to_f / @@MAX_USES.to_f
             return (@@generator.rand >= probabilidad)
         end

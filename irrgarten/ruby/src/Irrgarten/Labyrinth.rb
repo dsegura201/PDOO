@@ -116,7 +116,7 @@ module Irrgarten
             if can_step_on(row, col - 1)
                 output << (Directions::LEFT)
             end
-
+            output
         end
 
         def pos_ok(row, col) 
@@ -143,7 +143,7 @@ module Irrgarten
             pos_ok(row, col) && empty_pos(row, col) || monster_pos(row, col) || exit_pos(row, col)
         end
 
-        def update_old_pos
+        def update_old_pos(row, col)
             if pos_ok(row, col)
                 if combat_pos(row, col)
                     @labyrinth[row][col] = @@MONSTER_CHAR

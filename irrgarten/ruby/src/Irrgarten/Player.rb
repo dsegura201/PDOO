@@ -1,7 +1,8 @@
-
 #encoding: UTF-8
 
+require_relative 'Dice'
 require_relative 'Weapon'
+require_relative 'Shield'
 
 module Irrgarten
     class Player
@@ -19,25 +20,25 @@ module Irrgarten
             @health = @@INITIAL_HEALTH
             @row = nil
             @col = nil 
-            @shields = Array.new
-            @weapons = Array.new
+            @shields = []
+            @weapons = []
         end 
 
         def resurrect
-            @shields.clear 
-            @wepons.clear
+            @shields.clear
+            @weapons.clear  # <-- Error corregido aquí
             @health = @@INITIAL_HEALTH
             @consecutive_hits = 0
         end
 
-        def move (direction, valid_moves) 
-            size = valid_moves.size
+        def move(direction, valid_moves)
+            size = valid_moves.size 
             contained = valid_moves.include?(direction)
-            if size > 0 || !contained
+            if size > 0 && !contained 
                 first_element = valid_moves[0]
                 first_element
             else
-                direction 
+                direction
             end
         end
 
@@ -59,18 +60,9 @@ module Irrgarten
         end
 
         def receive_reward
-            w_reward = Dice.weapons_reward
-            s_reward = Dice.shields_reward
-            (0...wreward).each do |i|
-                wnew = new_weapon
-                receive_weapon(wnew)
-            end
-            (0...s_reward).each do |i|
-                snew = new_shield
-                receive_shield(snew)
-            end
-            extra_health = Dice.health_reward
-            health += extra_health
+            Dice.weapons_reward.times { receive_weapon(new_weapon) }
+            Dice.shields_reward.times { receive_shield(new_shield) }
+            @health += Dice.health_reward
         end
 
         def receive_weapon(w)
@@ -110,9 +102,9 @@ module Irrgarten
                 reset_hits
             end
             lose = false
-            if @consecutive_hits == @@HITS2LOSE || dead 
+            if @consecutive_hits == @@HITS2LOSE || dead
                 reset_hits
-                lose = true 
+                lose = true
             else
                 lose = false
             end
@@ -158,28 +150,18 @@ module Irrgarten
                 sum += @shields[i].protect
             end
             sum
-        end   
+        end    
         
         def to_string
-            str = ""
-            weapons = ""
-            shields = ""
-            @weapons.each { |weapon| weapons += weapon.to_s }
-            @shields.each { |shield| shields += shield.to_s }
-            str += "Nombre: #{@name}, " 
-            str += "ID: #{@number}, " 
-            str += "Fuerza: #{@strength}, "
-            str += "Salud: #{@health}, "
-            str += "Inteligencia: #{@intelligence}, " 
-            str += "Armas: #{weapons}, " 
-            str += "Escudos: #{shields} \n" 
-            str 
+            weapons = @weapons.map(&:to_s).join(", ")
+            shields = @shields.map(&:to_s).join(", ")
+            "Nombre: #{@name}, Fuerza: #{@strength}, Salud: #{@health}, Inteligencia: #{@intelligence}, Armas: [#{weapons}], Escudos: [#{shields}]\n"
         end
 
         attr_reader :number, :row, :col, :shields, :weapons, :consecutive_hits
 
         private :receive_weapon, :receive_shield, :new_weapon, :new_shield, 
-        :sum_weapons, :sum_shields, :defensive_energy, :manage_hit, :reset_hits, 
-        :got_wounded, :inc_consecutive_hits
+                :sum_weapons, :sum_shields, :defensive_energy, :manage_hit, 
+                :reset_hits, :got_wounded, :inc_consecutive_hits
     end
 end
