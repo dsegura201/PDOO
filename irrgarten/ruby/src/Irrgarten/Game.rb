@@ -158,7 +158,7 @@ module Irrgarten
         end
 
         def log_no_monster
-            @log += "El jugador se ha movido a una celda vacia o ha sido posible moverse!\n"
+            @log += "El jugador se ha movido a una celda vacia o no ha sido posible moverse!\n"
         end
 
         def log_rounds(rounds, max)
