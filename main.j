@@ -2,6 +2,8 @@ NO OLVIDAR:
     ->CTE! -> EN RUBY
     ->@@ -> ruby!
     -CrazyPlayer < Irrgarten::Player
+
+**********borrar comentarios del que hay en turing***************
     
 DICE
     -randomPos
