@@ -5,8 +5,22 @@ NO OLVIDAR:
 
 **********borrar comentarios del que hay en turing***************
     
+MONSTER 
+    -defend y attack aleatorios
+
+PLAYER 
+    -MOVE -> si me quiero mover a UP y UP es valida dentro de mis opciones
+    -attack y defend con sums
+    -receiveWeapon/Shield -> descartar las armas que ya no sirven y añadir otra
+
+LABYRINTH
+    -
+
+GAME
+    -
+
 DICE
-    -randomPos
+    -randomPos 
     -whoStarts
     -random-Intelligence/strength
     -resurrectPlayer
