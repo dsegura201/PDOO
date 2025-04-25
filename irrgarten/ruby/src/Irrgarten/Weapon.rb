@@ -22,7 +22,7 @@ module Irrgarten
         end
 
         def to_s
-            "[#{@effect}, #{@uses}]"
+            "[#{@power}, #{@uses}]"
         end
     end
 end 
