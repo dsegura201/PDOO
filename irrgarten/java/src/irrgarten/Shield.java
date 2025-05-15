@@ -6,11 +6,8 @@
 
 package irrgarten;
 
-public class Shield {
+public class Shield extends CombatElement { 
  
-    private float protection;  /**< Protección del escudo */
-    private int uses;          /**< Número de usos restantes del escudo */
-
     /**
      * Constructor para inicializar el escudo con su nivel de protección 
      * y número de usos.
@@ -19,10 +16,9 @@ public class Shield {
      * @param uses Número de usos del escudo.
      */
     public Shield(float protection, int uses) {
-        this.protection = protection;
-        this.uses = uses;
+        super(protection, uses);
     }
-
+    
     /**
      * Método para activar el escudo y proteger al jugador.
      * Si el escudo tiene usos restantes, disminuye su número de usos 
@@ -33,21 +29,7 @@ public class Shield {
      * o 0 si no tiene.
      */
     public float protect() {
-        if (uses > 0) {
-            uses--;  
-            return protection;  
-        } else {
-            return 0;  
-        }
-    }
-    
-    /**
-     * Método que indice si se descarta el escudo en función de sus usos.
-     * 
-     * @return devuelve true o flase si es descartado o no.
-     */
-    public boolean discard() {
-        return Dice.discardElement(this.uses);
+        return produceEffect();
     }
 
     /**
@@ -56,7 +38,8 @@ public class Shield {
      * @return Una cadena que representa el escudo con su nivel de protección 
      * y usos restantes.
      */
+    @Override
     public String toString() {
-        return "S[" + protection + ", " + uses + "]";  
+        return "S[" + super.toString() + "]" + ",";
     }
 }

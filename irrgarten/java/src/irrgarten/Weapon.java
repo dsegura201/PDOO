@@ -6,11 +6,8 @@
 
 package irrgarten;
 
-public class Weapon {
+public class Weapon extends CombatElement { 
 
-    private float power;  /**< Potencia del arma */
-    private int uses;     /**< Número de usos restantes del arma */
- 
     /**
      * Constructor para inicializar el arma con su potencia y número de usos.
      * 
@@ -18,8 +15,7 @@ public class Weapon {
      * @param uses Número de usos del arma.
      */
     public Weapon(float power, int uses) {
-        this.power = power;
-        this.uses = uses;
+        super(power, uses);
     }
 
     /**
@@ -31,21 +27,7 @@ public class Weapon {
      * o 0 si no tiene.
      */
     public float attack() {
-        if (uses > 0) {
-            uses--;   
-            return power;    
-        } else {
-            return 0;   
-        }
-    }
-    
-    /**
-     * Método que indice si se descarta el arma en función de sus usos.
-     * 
-     * @return devuelve true o flase si es descartada o no.
-     */
-    public boolean discard() {
-        return Dice.discardElement(this.uses);
+        return produceEffect();
     }
     
     /**
@@ -54,7 +36,8 @@ public class Weapon {
      * @return Una cadena que representa el arma con su potencia 
      * y usos restantes.
      */
+    @Override
     public String toString() {
-        return "W[" + power + ", " + uses + "]";   
+        return "W[" + super.toString() + "]" + ",";  
     }
 }

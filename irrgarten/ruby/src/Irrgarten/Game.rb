@@ -105,7 +105,7 @@ module Irrgarten
             lose = monster.defend(player_attack)
             while !lose && (rounds < @@MAX_ROUNDS)
                 winner = GameCharacter::MONSTER
-                rounds += 1 logRes
+                rounds += 1 
                 monster_attack = monster.attack 
                 lose = @current_player.defend(monster_attack)
                 if !lose

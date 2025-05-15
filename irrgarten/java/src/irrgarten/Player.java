@@ -12,25 +12,21 @@ import java.util.ArrayList;
  * @class Player
  * @brief Representa un jugador con atributos de combate, posición, y equipo.
  */
-public class Player {
+public class Player extends LabyrinthCharacter {
 
-    private static final int MAX_WEAPONS = 2; /**< Número máximo de armas que puede portar */
-     private static final int MAX_SHIELDS = 3; /**< Número máximo de escudos que puede portar */
-     private static final int INITIAL_HEALTH = 10; /**< Salud inicial del jugador */
-     private static final int HITS2LOSE = 3; /**< Golpes consecutivos que provocan pérdida */
-     private static final int INVALID_POS = -1; /**< Valor para posición inválida */
- 
-     private String name; /**< Nombre del jugador */
-     private char number; /**< Identificador del jugador */
-     private float intelligence; /**< Nivel de inteligencia del jugador */
-     private float strength; /**< Nivel de fuerza del jugador */
-     private float health; /**< Salud actual del jugador */
-     private int row; /**< Fila en el laberinto */
-     private int col; /**< Columna en el laberinto */
-     private int consecutiveHits; /**< Golpes consecutivos recibidos */
- 
-     private ArrayList<Shield> shields; /**< Lista de escudos en posesión */
-     private ArrayList<Weapon> weapons; /**< Lista de armas en posesión */
+    private static final int MAX_WEAPONS = 2;
+    private static final int MAX_SHIELDS = 3;
+    private static final int INITIAL_HEALTH = 10;
+    private static final int HITS2LOSE = 3;
+
+    private char number;
+    private int consecutiveHits;
+
+    private ArrayList<Shield> shields;
+    private ArrayList<Weapon> weapons;
+
+    private CardDeckShield carDeckShield;
+    private CardDeckWeapon carDeckWeapon;
 
     /**
      * @brief Constructor de Player.
@@ -40,16 +36,22 @@ public class Player {
      * @param strength     Nivel de fuerza.
      */
     public Player(char number, float intelligence, float strength) {
+        super("Player #" + number, intelligence, strength, INITIAL_HEALTH);
         this.number = number;
-        this.intelligence = intelligence;
-        this.strength = strength;
-        this.health = INITIAL_HEALTH;
-        this.name = "Player #" + number;
-        this.row = INVALID_POS;
-        this.col = INVALID_POS;
-        this.consecutiveHits = 0;
-        this.shields = new ArrayList<>();
-        this.weapons = new ArrayList<>();
+        shields = new ArrayList<>();
+        weapons = new ArrayList<>();
+
+        carDeckShield = new CardDeckShield();
+        carDeckWeapon = new CardDeckWeapon();
+    }
+
+    public Player(Player other) {
+        super(other);
+        this.number = other.number;
+        this.weapons = other.weapons;
+        this.shields = other.shields;
+        this.carDeckShield = other.carDeckShield;
+        this.carDeckWeapon = other.carDeckWeapon;
     }
 
     /**
@@ -58,24 +60,8 @@ public class Player {
     public void resurrect() {
         shields.clear();
         weapons.clear();
-        health = INITIAL_HEALTH;
+        setHealth(INITIAL_HEALTH);
         resetHits();
-    }
-
-    /**
-     * @brief Obtiene la fila actual del jugador.
-     * @return Fila.
-     */
-    public int getRow() {
-        return row;
-    }
-
-     /**
-     * @brief Obtiene la columna actual del jugador.
-     * @return Columna.
-     */
-    public int getCol() {
-        return col;
     }
 
     /**
@@ -87,28 +73,9 @@ public class Player {
     }
 
     /**
-     * @brief Establece la posición del jugador.
-     * 
-     * @param row Fila.
-     * @param col Columna.
-     */
-    public void setPos(int row, int col) {
-        this.row = row;
-        this.col = col;
-    }
-
-    /**
-     * @brief Indica si el jugador ha muerto.
-     * @return Verdadero si la salud es 0 o menor.
-     */
-    public boolean dead() {
-        return health <= 0;
-    }
-
-    /**
      * @brief Determina el movimiento del jugador.
      * 
-     * @param direction Dirección deseada.
+     * @param direction  Dirección deseada.
      * @param validMoves Lista de movimientos válidos.
      * @return Dirección que se usará realmente.
      */
@@ -128,8 +95,9 @@ public class Player {
      * @brief Calcula el poder de ataque total del jugador.
      * @return Valor de ataque.
      */
+    @Override
     public float attack() {
-        return strength + sumWeapons();
+        return getStrength() + sumWeapons();
     }
 
     /**
@@ -137,6 +105,7 @@ public class Player {
      * @param receivedAttack Ataque recibido.
      * @return Verdadero si el jugador pierde por el ataque.
      */
+    @Override
     public boolean defend(float receivedAttack) {
         return manageHit(receivedAttack);
     }
@@ -192,7 +161,7 @@ public class Player {
             receiveShield(snew);
         }
         int extraHealth = Dice.healthReward();
-        health += extraHealth;
+        setHealth(getHealth() + extraHealth);
     }
 
     /**
@@ -223,8 +192,7 @@ public class Player {
      * @return Instancia de Weapon.
      */
     private Weapon newWeapon() {
-        Weapon w = new Weapon(Dice.weaponPower(), Dice.usesLeft());
-        return w;
+        return carDeckWeapon.nextCard();
     }
 
     /**
@@ -232,7 +200,7 @@ public class Player {
      * @return Instancia de Shield.
      */
     private Shield newShield() {
-        return new Shield(Dice.shieldPower(), Dice.usesLeft());
+        return carDeckShield.nextCard();
     }
 
     /**
@@ -240,7 +208,7 @@ public class Player {
      * @return Energía defensiva.
      */
     private float defensiveEnergy() {
-        return intelligence + sumShields();
+        return getIntelligence() + sumShields();
     }
 
     /**
@@ -251,13 +219,6 @@ public class Player {
     }
 
     /**
-     * @brief Resta un punto de salud al jugador.
-     */
-    private void gotWounded() {
-        health--;
-    }
-
-    /**
      * @brief Incrementa el contador de golpes consecutivos.
      */
     private void incConsecutiveHits() {
@@ -265,10 +226,10 @@ public class Player {
     }
 
     /**
-     * @brief Suma el poder de todas las armas del jugador.
-     * @return Suma de poder ofensivo.
+     * @brief Calcula la suma de los ataques de todas las armas del personaje.
+     * @return Suma de los ataques de las armas.
      */
-    private float sumWeapons() {
+    protected float sumWeapons() {
         float sum = 0.0f;
         for (int i = 0; i < weapons.size(); i++)
             sum += weapons.get(i).attack();
@@ -276,10 +237,10 @@ public class Player {
     }
 
     /**
-     * @brief Suma la protección total de los escudos del jugador.
-     * @return Suma de poder defensivo.
+     * @brief Calcula la suma todos los escudos del personaje.
+     * @return Suma de los escudos.
      */
-    private float sumShields() {
+    protected float sumShields() {
         float sum = 0.0f;
         for (int i = 0; i < shields.size(); i++)
             sum += shields.get(i).protect();
@@ -290,6 +251,7 @@ public class Player {
      * @brief Representación textual del jugador.
      * @return Cadena con todos los datos del jugador.
      */
+    @Override
     public String toString() {
         String armas = "";
         String escudos = "";
@@ -299,11 +261,8 @@ public class Player {
         for (int i = 0; i < shields.size(); i++) {
             escudos += shields.get(i).toString();
         }
-        return "Nombre: " + name +
-                ", Fuerza: " + strength +
-                ", Inteligencia: " + intelligence +
-                ", Salud: " + health +
-                ", Armas: " + armas +
-                ", Escudos: " + escudos + "\n";
+        return super.toString() + "\n" +
+           "Armas: " + armas + "\n" +
+           "Escudos: " + escudos;
     }
 }

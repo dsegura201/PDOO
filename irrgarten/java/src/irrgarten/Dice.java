@@ -7,6 +7,7 @@
 
 package irrgarten;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Dice {
@@ -154,5 +155,26 @@ public class Dice {
         return generator.nextFloat() >= prob;
         // SI usesLeft == 0, siempre devuelve true
         // SI usesLeft == MAX_USES, siempre devuelve false
+    }
+
+    /**
+     * Método para determinar la siguiente dirección que tomará un jugador.
+     * 
+     * Si la inteligencia aleatoria generada supera la inteligencia del jugador, se elige 
+     * una dirección aleatoria de entre las válidas. En caso contrario, se sigue la 
+     * dirección de preferencia proporcionada.
+     * 
+     * @param preference Dirección preferida por el jugador.
+     * @param validMoves Lista de movimientos válidos disponibles.
+     * @param intelligence Valor de inteligencia del jugador.
+     * @return La dirección seleccionada para el siguiente paso.
+     */
+    public static Directions nextStep(Directions preference, ArrayList<Directions> validMoves, float intelligence){
+        Directions result = preference;
+        if(Dice.randomIntelligence() > intelligence){
+            int random = generator.nextInt(validMoves.size());
+            result = validMoves.get(random);          
+        }
+        return result;    
     }
 }
