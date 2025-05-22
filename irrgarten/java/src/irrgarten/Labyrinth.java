@@ -308,6 +308,14 @@ public class Labyrinth {
         }
     }
 
+    public void convertToFuzzy(FuzzyPlayer other) {
+        int row = other.getRow();
+        int col = other.getCol();
+        if (players[row][col].getNumber() == other.getNumber()) {
+            players[row][col] = other;
+        }
+    }
+
     /**
      * @brief Devuelve la representación textual del laberinto.
      * @return Cadena con el estado del laberinto.

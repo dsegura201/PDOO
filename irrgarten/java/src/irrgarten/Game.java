@@ -133,6 +133,14 @@
          if (resurrect) {
              currentPlayer.resurrect();
              logResurrected();
+
+
+             //////////////////////////////////////////////////////////////////
+             FuzzyPlayer fuzzy = new FuzzyPlayer(currentPlayer);
+             players.set(currentPlayerIndex, fuzzy);
+             //////////////////////////////////////////////////////////////////
+             
+
          } else {
              logPlayerSkipTurn();
          }
