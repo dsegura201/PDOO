@@ -11,8 +11,8 @@ public class FuzzyPlayer extends Player {
 
     @Override
     public Directions move(Directions direction, ArrayList<Directions> validMoves) {
-        Directions preference = super.move(direction, validMoves);
-        return Dice.nextStep(preference, validMoves, getIntelligence());
+        Directions dir = super.move(direction, validMoves);
+        return Dice.nextStep(dir, validMoves, getIntelligence());
     }
 
     @Override
@@ -20,7 +20,7 @@ public class FuzzyPlayer extends Player {
         return sumWeapons() + Dice.intensity(getStrength());
     }
 
-    // q es esto?
+    @Override
     protected float defensiveEnergy() {
         return sumShields() + Dice.intensity(getIntelligence());
     }

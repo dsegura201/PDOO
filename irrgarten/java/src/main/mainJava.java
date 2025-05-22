@@ -7,7 +7,7 @@ import irrgarten.controller.Controller;
 
 
 public class mainJava {
-    public static void main(String[] args) {
+    public static void main(String[] args) { 
         int nPlayers = 1;
         Game game = new Game(nPlayers);
         TextUI textUI = new TextUI();

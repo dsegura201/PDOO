@@ -207,7 +207,7 @@ public class Player extends LabyrinthCharacter {
      * @brief Calcula la energía defensiva total del jugador.
      * @return Energía defensiva.
      */
-    private float defensiveEnergy() {
+    protected float defensiveEnergy() {
         return getIntelligence() + sumShields();
     }
 

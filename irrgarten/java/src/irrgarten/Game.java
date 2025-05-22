@@ -132,12 +132,13 @@
          boolean resurrect = Dice.resurrectPlayer();
          if (resurrect) {
              currentPlayer.resurrect();
-             logResurrected();
+             logResurrected(); 
 
 
              //////////////////////////////////////////////////////////////////
              FuzzyPlayer fuzzy = new FuzzyPlayer(currentPlayer);
              players.set(currentPlayerIndex, fuzzy);
+             labyrinth.updatePlayers(currentPlayer);  
              //////////////////////////////////////////////////////////////////
              
 
@@ -201,7 +202,7 @@
      private void logMonsterWon() {
          log += "El monstruo ha ganado el combate!\n";
      }
- 
+  
      /**
       * @brief Añade al log que el jugador resucitó.
       */

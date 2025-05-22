@@ -308,12 +308,12 @@ public class Labyrinth {
         }
     }
 
-    public void convertToFuzzy(FuzzyPlayer other) {
-        int row = other.getRow();
-        int col = other.getCol();
-        if (players[row][col].getNumber() == other.getNumber()) {
-            players[row][col] = other;
-        }
+    /**
+     * @brief Actualiza un jugador del laberinto por un fuzzy.
+     * @param p El jugador a actualizar.
+     */
+    public void updatePlayers(Player p) {
+        players[p.getRow()][p.getCol()] = p;
     }
 
     /**
