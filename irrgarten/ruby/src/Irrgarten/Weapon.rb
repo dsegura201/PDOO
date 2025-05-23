@@ -1,28 +1,20 @@
 
 #encoding: UTF-8
 
+require_relative 'CombatElement'
+
 module Irrgarten    
-    class Weapon
+    class Weapon < CombatElement
         def initialize(power, uses)
-            @power = power
-            @uses = uses
+            super(power, uses)
         end 
 
         def attack
-            if @uses > 0
-                @uses -= 1
-                @power
-            else
-                0.0
-            end
-        end
-
-        def discard
-            Dice.discard_element(@uses)
+            produce_effect
         end
 
         def to_s
-            "[#{@power}, #{@uses}]"
+            "W[#{super}]," 
         end
     end
 end 

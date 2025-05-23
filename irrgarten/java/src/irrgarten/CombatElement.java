@@ -4,7 +4,7 @@ package irrgarten;
 public abstract class CombatElement {
 
     private float effect;
-    private int uses;
+    private int uses; 
 
     public CombatElement(float effect, int uses) {
         this.effect = effect;

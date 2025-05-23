@@ -59,12 +59,16 @@ module UI
     def show_game(game_state)
       puts "Jugador actual: "
       puts game_state.current_player
+      puts 
       puts "Jugadores: "
       puts game_state.players
+      puts
       puts "Monstruos: "
       puts game_state.monsters
+      puts
       puts "Laberinto: "
       puts game_state.labyrinth
+      puts 
       puts "Log: "
       puts game_state.log
     end

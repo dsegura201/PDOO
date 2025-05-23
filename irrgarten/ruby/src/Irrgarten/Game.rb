@@ -11,6 +11,7 @@ require_relative './GameState'
 require_relative './Monster'
 require_relative './Orientation'
 require_relative './GameCharacter'
+require_relative './FuzzyPlayer'
 
 module Irrgarten
     class Game
@@ -74,9 +75,9 @@ module Irrgarten
         def configure_labyrinth 
             @labyrinth.add_block(Orientation::VERTICAL, 2, 2, 1)
             @labyrinth.add_block(Orientation::VERTICAL, 3, 1, 2)
-            @labyrinth.add_block(Orientation::HORIZONTAL, 5, 0, 1)
+            @labyrinth.add_block(Orientation::HORIZONTAL, 5, 0, 1) 
             @labyrinth.add_block(Orientation::HORIZONTAL, 0, 4, 1)
-            monster1 = Monster.new("Monster1", Dice.random_intelligence, Dice.random_strength)  
+            monster1 = Monster.new("Monster1", Dice.random_intelligence, Dice.random_strength)   
             @labyrinth.add_monster(3, 6, monster1)
             @monsters << monster1
         end
@@ -132,6 +133,9 @@ module Irrgarten
             if resurrect
                 @current_player.resurrect
                 log_resurrected
+                @current_player = FuzzyPlayer.new(@current_player)
+                @players[@current_player_index] = @current_player
+                @labyrinth.update_players(@current_player) 
             else
                 log_player_skip_turn
             end

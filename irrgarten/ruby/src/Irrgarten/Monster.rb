@@ -1,32 +1,20 @@
 
 #encoding: UTF-8
 
+require_relative 'LabyrinthCharacter'   
+
 module Irrgarten
-    class Monster
+    class Monster < LabyrinthCharacter
         @@INITIAL_HEALTH = 5
         def initialize(name, intelligence, strength)
-            @name = name
-            @intelligence = intelligence
-            @strength = strength
-            @health = @@INITIAL_HEALTH
-            @row = nil
-            @col = nil
-        end
-
-        def dead
-            @health <= 0
+            super(name, intelligence, strength, @@INITIAL_HEALTH)
         end
 
         def attack
             Dice.intensity(@strength)
         end
 
-        def set_pos(row, col)
-            @row = row
-            @col = col
-        end
-
-        def defend (received_attack)
+        def defend (received_attack) 
             id_dead = dead
             if !id_dead
                 defensive_energy = Dice.intensity(@intelligence)
@@ -37,22 +25,5 @@ module Irrgarten
             end
             is_dead
         end
-        
-        def got_wounded
-            @health -= 1
-        end
-
-        def to_string
-            str = ""
-            str += "Nombre: #{@name}, " 
-            str += "Inteligencia: #{@intelligence}, " 
-            str += "Fuerza: #{@strength}, " 
-            str += "Salud: #{@health}\n"
-            str 
-        end
-        
-        attr_reader :row, :col 
-        
-        private :got_wounded
     end
 end

@@ -2,7 +2,7 @@
 package irrgarten;
 
 public abstract class LabyrinthCharacter {
-
+ 
     private String name;
     private float intelligence;
     private float strength;

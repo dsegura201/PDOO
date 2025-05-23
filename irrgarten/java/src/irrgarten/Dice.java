@@ -155,7 +155,7 @@ public class Dice {
         return generator.nextFloat() >= prob;
         // SI usesLeft == 0, siempre devuelve true
         // SI usesLeft == MAX_USES, siempre devuelve false
-    }
+    } 
 
     /**
      * Método para determinar la siguiente dirección que tomará un jugador.

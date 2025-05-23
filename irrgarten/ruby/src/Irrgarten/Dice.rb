@@ -11,7 +11,7 @@ module Irrgarten
         @@HEALTH_REWARD = 5
         @@MAX_ATTACK = 3
         @@MAX_SHIELD = 2
-        @@generator = Random.new
+        @@generator = Random.new 
 
         def self.random_pos(max)
             @@generator.rand(max)
@@ -64,6 +64,15 @@ module Irrgarten
         def self.discard_element(uses_left)
             probabilidad = uses_left.to_f / @@MAX_USES.to_f
             return (@@generator.rand >= probabilidad)
+        end
+
+        def self.next_step(preference, valid_moves, intelligence)
+            result = preference;
+            if Dice.random_intelligence > intelligence
+                random = @@generator.rand(valid_moves.size)
+                result = valid_moves[random]        
+            end
+            result
         end
     end
 end
