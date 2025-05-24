@@ -138,7 +138,7 @@
              //////////////////////////////////////////////////////////////////
              FuzzyPlayer fuzzy = new FuzzyPlayer(currentPlayer);
              players.set(currentPlayerIndex, fuzzy);
-             labyrinth.updatePlayers(currentPlayer);  
+             labyrinth.updatePlayers(fuzzy);  
              //////////////////////////////////////////////////////////////////
              
 

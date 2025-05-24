@@ -42,7 +42,7 @@ public class Player extends LabyrinthCharacter {
         weapons = new ArrayList<>();
 
         carDeckShield = new CardDeckShield();
-        carDeckWeapon = new CardDeckWeapon();
+        carDeckWeapon = new CardDeckWeapon(); 
     }
 
     public Player(Player other) {

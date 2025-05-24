@@ -154,7 +154,11 @@ module Irrgarten
         end
 
         def update_players(old_player)
-            @players[old_player.row][old_player.col] = old_player
+            row = old_player.row
+            col = old_player.col
+            if(@players[row][col].number == old_player.number)
+                @players[row][col] = old_player
+            end
         end
 
         def dir2_pos(row_inic, col_inic, direction)

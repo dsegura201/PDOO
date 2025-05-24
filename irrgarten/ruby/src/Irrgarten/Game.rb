@@ -133,9 +133,11 @@ module Irrgarten
             if resurrect
                 @current_player.resurrect
                 log_resurrected
-                @current_player = FuzzyPlayer.new(@current_player)
-                @players[@current_player_index] = @current_player
-                @labyrinth.update_players(@current_player) 
+
+                fuzzy = FuzzyPlayer.new(@current_player)
+                @players[@current_player_index] = fuzzy
+                @labyrinth.update_players(fuzzy) 
+
             else
                 log_player_skip_turn
             end

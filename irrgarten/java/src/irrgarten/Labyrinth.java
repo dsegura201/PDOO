@@ -312,8 +312,11 @@ public class Labyrinth {
      * @brief Actualiza un jugador del laberinto por un fuzzy.
      * @param p El jugador a actualizar.
      */
-    public void updatePlayers(Player p) {
-        players[p.getRow()][p.getCol()] = p;
+    public void updatePlayers(FuzzyPlayer p) {
+        int row = p.getRow();
+        int col = p.getCol();
+        if(players[row][col].getNumber() == p.getNumber())
+            players[row][col] = p;
     }
 
     /**
