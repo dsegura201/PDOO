@@ -3,7 +3,26 @@ NO OLVIDAR:
     ->@@ -> ruby!
     -CrazyPlayer < Irrgarten::Player
 
-**********borrar comentarios del que hay en turing***************
+- PROTECTED java:
+    - son públicos dentro del mismo paquete
+    - son accesibles desde subclases de otros paquetes 
+    - pero no vale a.metodoProtegido!!
+- PROTECTED ruby: 
+    - todo vale mientras estés dentro de la clase o subclases
+
+- Pato extends Animal implements a, b 
+
+- abstract class Estudiante 
+- class EstudianteUniversitario extends Estudiante
+- class Curso<T extends Estudiante> con public Curso(T estudiante)
+- Curso<EstudianteUniversitario> curso = new Curso<>(e);
+
+- class Persona: andar, hablar
+- class Profesor < Persona: hablar, explicar
+- Persona p = new Profesor()
+- ((Profesor)p).explicar(); // en realidad p es una persona
+
+// cambiar todo lo de abajo!!
     
 MONSTER 
     -defend y attack aleatorios
