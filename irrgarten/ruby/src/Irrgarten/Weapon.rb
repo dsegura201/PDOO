@@ -16,5 +16,7 @@ module Irrgarten
         def to_s
             "W[#{super}]," 
         end
+
+        public_class_method :new
     end
 end 

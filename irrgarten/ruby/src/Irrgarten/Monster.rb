@@ -25,5 +25,8 @@ module Irrgarten
             end
             is_dead
         end
+        
+        public_class_method :new
+        
     end
 end

@@ -26,5 +26,7 @@ module Irrgarten
                 0
             end
         end
+
+        private_class_method :new
     end
 end

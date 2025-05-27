@@ -165,6 +165,7 @@ module Irrgarten
             result
         end
 
+        public_class_method :new
 
         attr_reader :number, :row, :col, :shields, :weapons, :consecutive_hits
 

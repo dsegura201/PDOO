@@ -56,6 +56,16 @@ module Irrgarten
             @health -= 1
         end
 
+        def attack 
+            raise NotImplementedError
+        end
+
+        def defend 
+            raise NotImplementedError
+        end
+
+        private_class_method :new
+
         attr_reader :name, :intelligence, :strength, :health, :row, :col
     end
 end
