@@ -243,6 +243,7 @@ public class Player extends LabyrinthCharacter {
     protected float sumShields() {
         float sum = 0.0f;
         for (int i = 0; i < shields.size(); i++)
+            // sum += ((Shield)shields.get(i)).protect();
             sum += shields.get(i).protect();
         return sum;
     }
