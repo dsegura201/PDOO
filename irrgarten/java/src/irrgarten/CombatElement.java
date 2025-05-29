@@ -25,7 +25,7 @@ public abstract class CombatElement {
     }
 
     public String toString() {
-        return effect + ", " + uses;
+        return String.format("[%f,%d]",this.effect,this.uses);
     }
 
 }

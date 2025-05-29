@@ -38,6 +38,6 @@ public class Weapon extends CombatElement {
      */
     @Override
     public String toString() {
-        return "W[" + super.toString() + "]" + ",";  
+        return "W" + super.toString(); 
     }
 }

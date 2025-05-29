@@ -100,7 +100,10 @@ public abstract class LabyrinthCharacter {
      * @return Cadena que representa al objeto LabyrinthCharacter.
      */
     public String toString() {
-        return "nombre: " + name + ", vida: " + health + ", inteligencia: " + intelligence + ", fuerza: " + strength
-                + ", fila: " + row + ", columna: " + col;
+        final String FORMAT = "%.6f";
+        String toReturn=this.name+"["+"i:"+ String.format(FORMAT, this.intelligence) + ", s:"+String.format(FORMAT, this.strength);
+        toReturn+=", h:"+String.format(FORMAT, this.health)+", p:("+this.row+", "+this.col+")]";
+        
+        return toReturn;
     }
 }

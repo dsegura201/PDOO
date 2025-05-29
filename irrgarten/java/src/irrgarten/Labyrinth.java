@@ -324,14 +324,14 @@ public class Labyrinth {
      * @return Cadena con el estado del laberinto.
      */
     public String toString() {
-        String str = "";
-        for (int i = 0; i < nRows; i++) {
-            for (int j = 0; j < nCols; j++) {
-                str += labyrinth[i][j];
-                str += " ";
+        String cadena="";
+        for (int i=0; i < nRows; i++){
+            for (int j=0; j < nCols; j++){
+                cadena += this.labyrinth[i][j] + "\t ";
             }
-            str += "\n";
+            cadena += "\n\n";
         }
-        return str;
+
+        return cadena;
     }
 }

@@ -8,7 +8,7 @@ import irrgarten.controller.Controller;
 
 public class mainJava {
     public static void main(String[] args) { 
-        int nPlayers = 1;
+        int nPlayers = 2;
         Game game = new Game(nPlayers);
         GraphicalUI vista = new GraphicalUI();
         Controller controller = new Controller(game, vista);

@@ -264,6 +264,6 @@ public class Player extends LabyrinthCharacter {
         }
         return super.toString() + "\n" +
            "Armas: " + armas + "\n" +
-           "Escudos: " + escudos;
+           "Escudos: " + escudos + "\n" + "\n";
     }
 }
